@@ -9,17 +9,17 @@
     "link_youtube": "Watch on YouTube"
   },
   "featured": {
-    "ep": "Episode 8",
+    "ep": "Episode 9",
     "tag": "Responsible AI",
     "topic": "rai",
-    "title": "Can an AI spot what's missing from a GDPR contract?",
-    "body": "We look at DERECHA, an approach that automatically checks data processing agreements (DPAs) against the GDPR. Instead of searching for keywords, it breaks legal requirements and contract clauses down into semantic frames (actor, action, object, conditions). On 30 real DPAs it detects violations with 89.1% precision and 82.4% recall, and a manual review of about 6% of the clauses raises recall to 93.9%.",
+    "title": "Every fairness test passes. Why is the system still unfair?",
+    "body": "We look at a survey of 100 studies on fairness testing, published in ACM TOSEM. A system can satisfy one definition of fairness and violate another, or use a fair model and still discriminate through its data, business rules or interface. The field is growing but still concentrated: 91% of the work comes from software engineering and AI venues, and 55% of studies use tabular data (79% in software engineering venues).",
     "date_prefix": "Aired",
-    "date_iso": "2026-11-19",
-    "duration": "23:05",
+    "date_iso": "2026-11-26",
+    "duration": "29:07",
     "cta": "Watch the episode",
     "video_label": "Play featured episode",
-    "video_url": "https://youtu.be/LzBXFDzQXUg"
+    "video_url": "https://youtu.be/SMecwgP50zM"
   },
   "episodes": {
     "eyebrow": "Recent episodes",
@@ -33,6 +33,15 @@
     "next": "Older episodes »",
     "filters_label": "Filter by topic",
     "items": [
+      {
+        "no": "EP. 9",
+        "topic": "rai",
+        "tag": "Responsible AI",
+        "title": "Every fairness test passes. Why is the system still unfair?",
+        "date_iso": "2026-11-26",
+        "duration": "29:07",
+        "video_url": "https://youtu.be/SMecwgP50zM"
+      },
       {
         "no": "EP. 8",
         "topic": "rai",
