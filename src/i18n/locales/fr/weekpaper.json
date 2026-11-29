@@ -9,17 +9,17 @@
     "link_youtube": "Voir sur YouTube"
   },
   "featured": {
-    "ep": "Épisode 8",
+    "ep": "Épisode 9",
     "tag": "IA responsable",
     "topic": "rai",
-    "title": "Une IA peut-elle détecter ce qui manque dans un contrat RGPD ?",
-    "body": "Nous analysons DERECHA, une approche qui vérifie automatiquement les accords de traitement des données (DPA) au regard du RGPD. Plutôt que de chercher des mots-clés, elle décompose exigences juridiques et clauses contractuelles en cadres sémantiques (acteur, action, objet, conditions). Sur 30 DPA réels, elle détecte les violations avec 89,1 % de précision et 82,4 % de rappel, et une révision manuelle d'environ 6 % des clauses fait passer le rappel à 93,9 %.",
+    "title": "Tous les tests d'équité passent. Pourquoi le système reste-t-il injuste ?",
+    "body": "Nous analysons une revue de 100 études sur le fairness testing, publiée dans ACM TOSEM. Un système peut respecter une définition de l'équité et en violer une autre, ou utiliser un modèle équitable puis discriminer à travers ses données, ses règles métier ou son interface. Le domaine grandit mais reste concentré : 91 % des travaux viennent du génie logiciel et de l'IA, et 55 % portent sur des données tabulaires (79 % dans les venues de génie logiciel).",
     "date_prefix": "Diffusé",
-    "date_iso": "2026-11-19",
-    "duration": "23:05",
+    "date_iso": "2026-11-26",
+    "duration": "29:07",
     "cta": "Regarder l'épisode",
     "video_label": "Lire la vidéo, épisode vedette",
-    "video_url": "https://youtu.be/LzBXFDzQXUg"
+    "video_url": "https://youtu.be/SMecwgP50zM"
   },
   "episodes": {
     "eyebrow": "Épisodes récents",
@@ -33,6 +33,15 @@
     "next": "Épisodes plus anciens »",
     "filters_label": "Filtres par thème",
     "items": [
+      {
+        "no": "EP. 9",
+        "topic": "rai",
+        "tag": "IA responsable",
+        "title": "Tous les tests d'équité passent. Pourquoi le système reste-t-il injuste ?",
+        "date_iso": "2026-11-26",
+        "duration": "29:07",
+        "video_url": "https://youtu.be/SMecwgP50zM"
+      },
       {
         "no": "EP. 8",
         "topic": "rai",
