@@ -15,7 +15,7 @@
 //   --recap=YYYY-MM        welcome-existing: add that month's recap (public/email/recap/YYYY-MM-{fr,en}.jpg
 //                          and the month's episodes) after the latest episode
 //
-// Env: RESEND_API_KEY, RESEND_AUDIENCE_ID, NEWSLETTER_FROM ("Gama Institute <infolettre@…>"),
+// Env: RESEND_API_KEY, NEWSLETTER_FROM ("Gama Institute <infolettre@…>"),
 //      optional NEWSLETTER_REPLY_TO, SITE_URL (overrides --env),
 //      SEND_AT (Resend schedule, default "in 1 hour" for alerts, "in 10 minutes" otherwise).
 //
@@ -25,7 +25,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Resend } from 'resend'
-import { renderWeekpaperAlert, renderWelcome, renderMonthlyRecap, pickThumbnail, recapEpisodes, recapImageUrl, SITE_URLS } from '../functions/_lib/newsletter.ts'
+import { renderWeekpaperAlert, renderWelcome, renderMonthlyRecap, NEWSLETTER_SEGMENT_ID, pickThumbnail, recapEpisodes, recapImageUrl, SITE_URLS } from '../functions/_lib/newsletter.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const MAX_EPISODE_AGE_DAYS = 3
@@ -120,7 +120,7 @@ if (dryRun) {
 }
 
 // ── Send ────────────────────────────────────────────────────────────
-const missing = ['RESEND_API_KEY', 'NEWSLETTER_FROM', ...(testTo ? [] : ['RESEND_AUDIENCE_ID'])].filter(k => !env[k])
+const missing = ['RESEND_API_KEY', 'NEWSLETTER_FROM'].filter(k => !env[k])
 if (missing.length) {
   if (flag('skip-if-unconfigured')) { console.log(`• Newsletter not configured (missing ${missing.join(', ')}). Skipping.`); process.exit(0) }
   fail(`Missing environment variables: ${missing.join(', ')}`)
@@ -167,9 +167,9 @@ const payload = {
   send: true, scheduledAt,
 }
 // Resend renamed audiences to segments; accept either kind of ID
-let { data, error } = await resend.broadcasts.create({ ...payload, segmentId: env.RESEND_AUDIENCE_ID })
+let { data, error } = await resend.broadcasts.create({ ...payload, segmentId: NEWSLETTER_SEGMENT_ID })
 if (error && /segment/i.test(error.message ?? '')) {
-  ;({ data, error } = await resend.broadcasts.create({ ...payload, audienceId: env.RESEND_AUDIENCE_ID }))
+  ;({ data, error } = await resend.broadcasts.create({ ...payload, audienceId: NEWSLETTER_SEGMENT_ID }))
 }
 if (error) fail(`Resend refused the Broadcast: ${error.message ?? JSON.stringify(error)}`)
 console.log(`✓ Broadcast "${email.name}" scheduled ${scheduledAt} (${data.id}).`)

@@ -51,6 +51,10 @@ export type RenderedEmail = { name: string; subject: string; previewText: string
 
 type Lang = 'fr' | 'en'
 
+// The Resend segment (formerly "audience") of newsletter subscribers: every site signup joins it
+// (functions/api/newsletter.ts) and every Broadcast goes to it (scripts/newsletter.mjs). An ID, not a secret.
+export const NEWSLETTER_SEGMENT_ID = '32c30272-0954-476d-8612-274f29106305'
+
 const UNSUBSCRIBE_PLACEHOLDER = '{{{RESEND_UNSUBSCRIBE_URL}}}'
 
 // Every link and image in an email points to the environment that sent it.
