@@ -1,4 +1,4 @@
-// Newsletter emails: the Thursday WeekPaper alert and the welcome email.
+// Newsletter emails: the Thursday WeekPaper alert, the monthly recap and the welcome email.
 //
 // Shared by the signup Function (welcome email, functions/api/newsletter.ts) and the
 // GitHub Actions sender (scripts/newsletter.mjs), which runs this file directly with
@@ -135,6 +135,9 @@ const STR = {
       title: 'Le mois en recherche',
       episodes: (n: number) => `Les ${n} épisodes du mois`,
       alt: (month: string, n: number) => `Le mois en recherche, ${month} : le récapitulatif des ${n} épisodes WeekPaper du mois.`,
+      intro: (month: string, n: number) => `Voici le récapitulatif de ${month} : ${n} épisodes WeekPaper, chacun un article de recherche décortiqué en vidéo. Vous en avez manqué un ? C'est le moment de le rattraper.`,
+      cta: 'Tous les épisodes',
+      sign: ['Bon visionnement,', "L'équipe Gama Institute"],
     },
   },
   en: {
@@ -171,6 +174,9 @@ const STR = {
       title: 'The Month in Research',
       episodes: (n: number) => `This month's ${n} episodes`,
       alt: (month: string, n: number) => `The Month in Research, ${month}: a recap of the month's ${n} WeekPaper episodes.`,
+      intro: (month: string, n: number) => `Here is the ${month} recap: ${n} WeekPaper episodes, each one a research paper broken down on video. Missed one? Now's the time to catch up.`,
+      cta: 'All episodes',
+      sign: ['Happy watching,', 'The Gama Institute team'],
     },
   },
 } as const
@@ -299,16 +305,18 @@ export function recapEpisodes(c: Content, r: Recap, lang: Lang): EpisodeItem[] {
 
 const itemEpisodeUrl = (siteUrl: string, e: EpisodeItem) => `${siteUrl}/week-paper#ep-${Number(e.no.match(/\d+/)?.[0])}`
 
-function recapBlock(c: Content, r: Recap, lang: Lang, siteUrl: string): string {
+/** The infographic, then the same episodes as links: readable when images are blocked, and each opens its card. */
+function recapContent(c: Content, r: Recap, lang: Lang, siteUrl: string): string {
   const s = STR[lang].recap, month = monthLabel(r.month, lang), eps = recapEpisodes(c, r, lang)
-  // Under the image, the same episodes as links: readable when images are blocked, and each opens its card
   const list = eps.map(e => `<tr><td style="padding:0 0 8px;font-family:${FONT_BODY};font-size:14px;line-height:1.45;">
 <span style="font-family:Menlo,Consolas,monospace;font-size:12px;font-weight:700;color:${C.muted};">${esc(e.no)}</span>&nbsp;&nbsp;<a href="${esc(itemEpisodeUrl(siteUrl, e))}" style="color:${C.ink};text-decoration:none;font-weight:600;">${esc(e.title)}</a></td></tr>`).join('')
-  return rule()
-    + eyebrow(`${s.title} · ${month}`)
-    + `<a href="${siteUrl}/week-paper" style="display:block;text-decoration:none;margin:0 0 18px;"><img src="${esc(recapImageUrl(siteUrl, r, lang))}" width="536" alt="${esc(s.alt(month, eps.length))}" style="display:block;width:100%;max-width:536px;height:auto;border:0;border-radius:6px;"></a>`
+  return `<a href="${siteUrl}/week-paper" style="display:block;text-decoration:none;margin:0 0 18px;"><img src="${esc(recapImageUrl(siteUrl, r, lang))}" width="536" alt="${esc(s.alt(month, eps.length))}" style="display:block;width:100%;max-width:536px;height:auto;border:0;border-radius:6px;"></a>`
     + h2(s.episodes(eps.length))
     + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;">${list}</table>`
+}
+
+function recapBlock(c: Content, r: Recap, lang: Lang, siteUrl: string): string {
+  return rule() + eyebrow(`${STR[lang].recap.title} · ${monthLabel(r.month, lang)}`) + recapContent(c, r, lang, siteUrl)
 }
 
 const section = (inner: string, lang: Lang) =>
@@ -456,4 +464,40 @@ export function renderWelcome(c: Content, o: { siteUrl: string; thumbnailUrl: st
     o.unsubscribe === 'broadcast' ? `${STR.fr.unsub} / ${STR.en.unsub}: ${UNSUBSCRIBE_PLACEHOLDER}` : `${STR.fr.unsubReply}\n${STR.en.unsubReply}`}\nGama Institute`
 
   return { name: o.existing ? 'welcome-existing-subscribers' : 'welcome', subject, previewText, html, text }
+}
+
+// ── Monthly recap email ──────────────────────────────────────────────
+
+/** "Le mois en recherche": the month's infographic and links to its episodes, sent once per month. */
+export function renderMonthlyRecap(c: Content, o: { siteUrl: string; unsubscribe: Unsubscribe; recap: Recap }): RenderedEmail {
+  const r = o.recap
+  const half = (lang: Lang) => {
+    const s = STR[lang].recap, month = monthLabel(r.month, lang), n = recapEpisodes(c, r, lang).length
+    return eyebrow(`WeekPaper · ${month}`)
+      + h1(s.title)
+      + p(esc(s.intro(month, n)))
+      + recapContent(c, r, lang, o.siteUrl)
+      + button(`${o.siteUrl}/week-paper`, s.cta)
+      + rule()
+      + presentBox(lang, o.siteUrl)
+      + p(`${esc(s.sign[0])}<br>${esc(s.sign[1])}`, 'margin-bottom:26px;')
+  }
+
+  const frMonth = monthLabel(r.month, 'fr'), n = recapEpisodes(c, r, 'fr').length
+  const subject = `${STR.fr.recap.title} · ${frMonth}`
+  const previewText = `${STR.fr.recap.episodes(n)} · English version below. ${STR.en.recap.title}, ${monthLabel(r.month, 'en')}`
+  const html = layout({
+    previewText, kicker: frMonth, siteUrl: o.siteUrl, fr: half('fr'), en: half('en'), unsubscribe: o.unsubscribe,
+  })
+
+  const textHalf = (lang: Lang) => {
+    const s = STR[lang].recap, month = monthLabel(r.month, lang), eps = recapEpisodes(c, r, lang)
+    return [`${s.title} · ${month}`, '', s.intro(month, eps.length), '',
+      ...eps.map(e => `- ${e.no} ${e.title}: ${itemEpisodeUrl(o.siteUrl, e)}`), '',
+      `${s.cta}: ${o.siteUrl}/week-paper`, '', ...s.sign].join('\n')
+  }
+  const text = `${textHalf('fr')}\n\n----- English version -----\n\n${textHalf('en')}\n\n--\n${STR.fr.why}\n${STR.en.why}\n${
+    o.unsubscribe === 'broadcast' ? `${STR.fr.unsub} / ${STR.en.unsub}: ${UNSUBSCRIBE_PLACEHOLDER}` : `${STR.fr.unsubReply}\n${STR.en.unsubReply}`}\nGama Institute`
+
+  return { name: `recap-${r.month}`, subject, previewText, html, text }
 }

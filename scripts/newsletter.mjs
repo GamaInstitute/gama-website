@@ -1,6 +1,8 @@
 // Sends newsletter emails as Resend Broadcasts to the newsletter audience.
 //
 //   node scripts/newsletter.mjs alert             Thursday WeekPaper alert for the featured episode
+//   node scripts/newsletter.mjs recap             monthly recap "Le mois en recherche" for last month
+//                                                 (or --recap=YYYY-MM), needs public/email/recap/YYYY-MM-{fr,en}.jpg
 //   node scripts/newsletter.mjs welcome-existing  one-time email to people who signed up before any newsletter
 //
 // Options:
@@ -23,7 +25,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Resend } from 'resend'
-import { renderWeekpaperAlert, renderWelcome, pickThumbnail, recapEpisodes, recapImageUrl, SITE_URLS } from '../functions/_lib/newsletter.ts'
+import { renderWeekpaperAlert, renderWelcome, renderMonthlyRecap, pickThumbnail, recapEpisodes, recapImageUrl, SITE_URLS } from '../functions/_lib/newsletter.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const MAX_EPISODE_AGE_DAYS = 3
@@ -54,13 +56,15 @@ const content = Object.fromEntries(['fr', 'en'].map(lang => [lang, {
   research:  readJson(`src/i18n/locales/${lang}/research.json`),
 }]))
 
-if (!['alert', 'welcome-existing'].includes(command)) fail('Usage: node scripts/newsletter.mjs <alert|welcome-existing> [--dry-run] [--test=<email>] [--force]')
+if (!['alert', 'recap', 'welcome-existing'].includes(command)) fail('Usage: node scripts/newsletter.mjs <alert|recap|welcome-existing> [--dry-run] [--test=<email>] [--force]')
 
-// Monthly recap (welcome-existing only): the images must be in public/email/recap/ and the month must have episodes
-const recapMonth = option('recap')
+// Monthly recap (recap, or optional in welcome-existing): the images must be in public/email/recap/
+// and the month must have episodes. `recap` defaults to last month.
+const lastMonth = () => { const d = new Date(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7) }
+const recapMonth = option('recap') || (command === 'recap' ? lastMonth() : undefined)
 let recap
 if (recapMonth) {
-  if (command !== 'welcome-existing') fail('--recap only applies to welcome-existing')
+  if (command === 'alert') fail('--recap only applies to recap and welcome-existing')
   if (!/^\d{4}-\d{2}$/.test(recapMonth)) fail('--recap must look like 2026-10')
   recap = { month: recapMonth }
   for (const lang of ['fr', 'en']) {
@@ -71,7 +75,7 @@ if (recapMonth) {
 
 // ── Render ──────────────────────────────────────────────────────────
 const featured = content.fr.weekpaper.featured
-const thumbnailUrl = await pickThumbnail(featured.video_url)
+const thumbnailUrl = command === 'recap' ? null : await pickThumbnail(featured.video_url)
 const unsubscribe = 'broadcast'
 let email
 if (command === 'alert') {
@@ -81,6 +85,8 @@ if (command === 'alert') {
     process.exit(0)
   }
   email = renderWeekpaperAlert(content, { siteUrl: SITE_URL, thumbnailUrl, unsubscribe })
+} else if (command === 'recap') {
+  email = renderMonthlyRecap(content, { siteUrl: SITE_URL, unsubscribe, recap })
 } else {
   email = renderWelcome(content, { siteUrl: SITE_URL, thumbnailUrl, unsubscribe, existing: true, recap })
 }
@@ -90,7 +96,7 @@ if (recap) console.log(`• Recap ${recap.month}: ${recapEpisodes(content, recap
 // The images are loaded from the live site and YouTube when the email is opened. Check they
 // exist before sending: e.g. public/email/logo.png only exists once the release that added
 // it is deployed. A real send refuses; a test or dry run only warns.
-const images = [`${SITE_URL}/email/logo.png`, thumbnailUrl, ...(recap ? ['fr', 'en'].map(l => recapImageUrl(SITE_URL, recap, l)) : [])]
+const images = [`${SITE_URL}/email/logo.png`, ...(thumbnailUrl ? [thumbnailUrl] : []), ...(recap ? ['fr', 'en'].map(l => recapImageUrl(SITE_URL, recap, l)) : [])]
 const missingImages = []
 for (const url of images) {
   try {
@@ -154,7 +160,7 @@ if (existing) {
   process.exit(0)
 }
 
-const scheduledAt = env.SEND_AT || (command === 'alert' ? 'in 1 hour' : 'in 10 minutes')
+const scheduledAt = env.SEND_AT || (command === 'welcome-existing' ? 'in 10 minutes' : 'in 1 hour')
 const payload = {
   name: email.name, from: env.NEWSLETTER_FROM, replyTo,
   subject: email.subject, html: email.html, text: email.text,
