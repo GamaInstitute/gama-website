@@ -32,18 +32,6 @@ jobs:
         env:
           VITE_TURNSTILE_SITE_KEY: ${{ secrets.VITE_TURNSTILE_SITE_KEY }}
 
-      # The signup Function adds each new subscriber to this segment, so Cloudflare needs the same
-      # value as the GitHub secret. Copied on every deploy: GitHub stays the one place to change it.
-      # A Pages secret applies from the next deployment, which is the one created just below.
-      - name: Copy RESEND_AUDIENCE_ID to Cloudflare
-        run: |
-          if [ -z "$RESEND_AUDIENCE_ID" ]; then echo "RESEND_AUDIENCE_ID secret not set, skipping."; exit 0; fi
-          printf '%s' "$RESEND_AUDIENCE_ID" | npx wrangler pages secret put RESEND_AUDIENCE_ID --project-name=gamainstitute
-        env:
-          RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:
@@ -75,6 +63,5 @@ jobs:
         run: node scripts/newsletter.mjs alert --skip-if-unconfigured
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
           NEWSLETTER_FROM: ${{ secrets.NEWSLETTER_FROM }}
           NEWSLETTER_REPLY_TO: ${{ secrets.NEWSLETTER_REPLY_TO }}
