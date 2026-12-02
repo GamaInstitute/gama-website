@@ -41,7 +41,7 @@ npm run type-check   # must pass; covers tsconfig.json + tsconfig.functions.json
 | `CLOUDFLARE_API_TOKEN` | GitHub Actions secret | Production deploy via Wrangler |
 | `CLOUDFLARE_ACCOUNT_ID` | GitHub Actions secret | Production deploy via Wrangler |
 | `RESEND_API_KEY` | GitHub Actions secret (as well as Cloudflare) | Newsletter Broadcasts from `deploy-production.yml` / `newsletter.yml`; Full access |
-| `RESEND_AUDIENCE_ID` | GitHub Actions secret | The Resend audience (segment) the newsletter is sent to |
+| `RESEND_AUDIENCE_ID` | GitHub Actions secret (copied to Cloudflare Pages by `deploy-production.yml` on each deploy; don't set it in the Cloudflare dashboard) | The Resend segment the newsletter is sent to; the signup Function adds every new subscriber to it ([D-3](DECISIONS.md)) |
 | `NEWSLETTER_FROM` | GitHub Actions secret **and** Cloudflare Pages dashboard | Newsletter sender, e.g. `Gama Institute <infolettre@news.gamainstitute.ca>` (domain verified in Resend); in Cloudflare it falls back to `CONTACT_EMAIL_FROM` for the welcome email |
 | `SITE_URL` | Cloudflare Pages (optional) | Site the welcome email's links and images point to; by default the one that received the request (staging when local) |
 | `NEWSLETTER_REPLY_TO` | GitHub Actions secret + Cloudflare (optional) | Where replies to newsletters go; the welcome email asks people to reply to unsubscribe. Cloudflare falls back to `EDITORIAL_EMAIL_TO` |

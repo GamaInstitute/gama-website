@@ -32,6 +32,8 @@ See [docs/adr/](docs/adr/) for decisions that are expensive to reverse and would
 
 **Signing up twice (2026-11-13):** the endpoint looks the address up first (`contacts.get`). Already subscribed: nothing happens and no second welcome email. Had unsubscribed: the form is a new explicit request, so `contacts.update({ unsubscribed: false })` and a welcome email. The visitor gets the same `{ ok: true }` in every case, so the form never reveals whether an address is on the list.
 
+**Update (2026-12-02):** the "Verified (2026-11-12)" note no longer holds: Broadcasts now go to a segment set by `RESEND_AUDIENCE_ID`, and a contact created without `segments` is not in it. So the signup Function now adds every subscriber to that segment: `segments: [{ id }]` on `contacts.create`, and `contacts.segments.add` for a known contact (one who had unsubscribed, or who signed up before the segment existed). The value lives in one place, the GitHub secret; `deploy-production.yml` copies it to the Cloudflare Pages project (`wrangler pages secret put`) before each production deploy. Unset, signups still work but join no segment (logged as a warning). Contacts who subscribed before this change must be added to the segment once, in the Resend dashboard.
+
 **Revisit when:** Subscribers need to be organized into segments for targeted sends (e.g. WeekPaper-only vs. general newsletter) — at that point, create the relevant segment(s) in the Resend dashboard and pass `segments: [{ id }]` in the `contacts.create` call.
 
 ---
