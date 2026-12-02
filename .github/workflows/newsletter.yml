@@ -3,6 +3,7 @@ name: Newsletter
 # Manual runs (Actions tab → Newsletter → Run workflow):
 # - test: sends one copy of an email to the address you enter, nothing goes to subscribers
 # - send: schedules a Broadcast to the whole newsletter audience (never twice for the same email)
+# - recap: the monthly "Le mois en recherche" email, for last month unless a month is entered
 # The Thursday alert itself is sent automatically by the production deploy; use "send alert"
 # here only to retry it. See DECISIONS.md D-23.
 
@@ -14,6 +15,7 @@ on:
         type: choice
         options:
           - alert
+          - recap
           - welcome-existing
         default: alert
       mode:
@@ -39,7 +41,7 @@ on:
         type: boolean
         default: false
       recap:
-        description: welcome-existing only - add a month's recap, e.g. 2026-10 (images in public/email/recap/). Leave empty for none
+        description: Month to recap, e.g. 2026-11 (images in public/email/recap/). recap - empty means last month; welcome-existing - empty means no recap
         type: string
         required: false
 
