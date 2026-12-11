@@ -9,17 +9,17 @@
     "link_youtube": "Watch on YouTube"
   },
   "featured": {
-    "ep": "Episode 9",
-    "tag": "Responsible AI",
-    "topic": "rai",
-    "title": "Every fairness test passes. Why is the system still unfair?",
-    "body": "We look at a survey of 100 studies on fairness testing, published in ACM TOSEM. A system can satisfy one definition of fairness and violate another, or use a fair model and still discriminate through its data, business rules or interface. The field is growing but still concentrated: 91% of the work comes from software engineering and AI venues, and 55% of studies use tabular data (79% in software engineering venues).",
+    "ep": "Episode 10",
+    "tag": "Cybersecurity",
+    "topic": "sec",
+    "title": "Are you downloading a model, or running someone else's code?",
+    "body": "We look at MalHug, an approach that detects malicious code hidden in pre-trained models and dataset loading scripts. Depending on their format (Pickle, Keras Lambda layers), these artifacts can run code as soon as they are loaded. Monitoring an industrial Hugging Face mirror for over three months (705,991 models, 176,386 datasets), the study identified and confirmed 100 malicious artifacts: 91 models and 9 loading scripts.",
     "date_prefix": "Aired",
-    "date_iso": "2026-11-26",
-    "duration": "29:07",
+    "date_iso": "2026-12-10",
+    "duration": "28:20",
     "cta": "Watch the episode",
     "video_label": "Play featured episode",
-    "video_url": "https://youtu.be/SMecwgP50zM"
+    "video_url": "https://youtu.be/4rmb9ZSft_c"
   },
   "episodes": {
     "eyebrow": "Recent episodes",
@@ -33,6 +33,15 @@
     "next": "Older episodes »",
     "filters_label": "Filter by topic",
     "items": [
+      {
+        "no": "EP. 10",
+        "topic": "sec",
+        "tag": "Cybersecurity",
+        "title": "Are you downloading a model, or running someone else's code?",
+        "date_iso": "2026-12-10",
+        "duration": "28:20",
+        "video_url": "https://youtu.be/4rmb9ZSft_c"
+      },
       {
         "no": "EP. 9",
         "topic": "rai",
