@@ -9,17 +9,17 @@
     "link_youtube": "Voir sur YouTube"
   },
   "featured": {
-    "ep": "Épisode 9",
-    "tag": "IA responsable",
-    "topic": "rai",
-    "title": "Tous les tests d'équité passent. Pourquoi le système reste-t-il injuste ?",
-    "body": "Nous analysons une revue de 100 études sur le fairness testing, publiée dans ACM TOSEM. Un système peut respecter une définition de l'équité et en violer une autre, ou utiliser un modèle équitable puis discriminer à travers ses données, ses règles métier ou son interface. Le domaine grandit mais reste concentré : 91 % des travaux viennent du génie logiciel et de l'IA, et 55 % portent sur des données tabulaires (79 % dans les venues de génie logiciel).",
+    "ep": "Épisode 10",
+    "tag": "Cybersécurité",
+    "topic": "sec",
+    "title": "Téléchargez-vous un modèle, ou exécutez-vous le code de quelqu'un d'autre ?",
+    "body": "Nous analysons MalHug, une approche qui détecte le code malveillant caché dans les modèles préentraînés et les scripts de chargement de datasets. Selon leur format (Pickle, couches Lambda de Keras), ces artefacts peuvent exécuter du code dès leur chargement. En surveillant plus de trois mois un miroir industriel de Hugging Face (705 991 modèles, 176 386 datasets), l'étude a identifié et validé 100 artefacts malveillants : 91 modèles et 9 scripts de chargement.",
     "date_prefix": "Diffusé",
-    "date_iso": "2026-11-26",
-    "duration": "29:07",
+    "date_iso": "2026-12-10",
+    "duration": "28:20",
     "cta": "Regarder l'épisode",
     "video_label": "Lire la vidéo, épisode vedette",
-    "video_url": "https://youtu.be/SMecwgP50zM"
+    "video_url": "https://youtu.be/4rmb9ZSft_c"
   },
   "episodes": {
     "eyebrow": "Épisodes récents",
@@ -33,6 +33,15 @@
     "next": "Épisodes plus anciens »",
     "filters_label": "Filtres par thème",
     "items": [
+      {
+        "no": "EP. 10",
+        "topic": "sec",
+        "tag": "Cybersécurité",
+        "title": "Téléchargez-vous un modèle, ou exécutez-vous le code de quelqu'un d'autre ?",
+        "date_iso": "2026-12-10",
+        "duration": "28:20",
+        "video_url": "https://youtu.be/4rmb9ZSft_c"
+      },
       {
         "no": "EP. 9",
         "topic": "rai",
