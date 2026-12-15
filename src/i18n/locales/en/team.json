@@ -14,7 +14,6 @@
     "members": [
       {
         "name": "Dr. Patrick Loic Foalem",
-        "affiliation": "Polytechnique Montréal",
         "role": "Founder and Principal Research Scientist",
         "bio": "PhD in software engineering from Polytechnique Montréal, specializing in machine learning systems engineering and AI software reliability.",
         "photo": "/team/patrick-foalem.jpg",
@@ -60,7 +59,6 @@
     "members": [
       {
         "name": "Dr. Patrick Loic Foalem",
-        "affiliation": "Polytechnique Montréal",
         "role": "Instructor",
         "photo": "/team/patrick-foalem.jpg",
         "linkedin": "https://ca.linkedin.com/in/foalem"
