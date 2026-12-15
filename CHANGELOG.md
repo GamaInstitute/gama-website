@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 ### Added
 
 - Newsletter: a monthly recap email, "Le mois en recherche" / "The Month in Research", sent to all subscribers from Actions → Newsletter (email `recap`): the month's infographic and links to each of that month's WeekPaper episodes. Sent once per month
+- Team: the Conseil consultatif (advisory board) section, with Pr. Mohammad Hamdaqa, Pr. Heng Li, Pr. Emad Shihab and Dr. Dmytro Humeniuk; team cards now show each member's university or organization under their name
 
 ### Fixed
 

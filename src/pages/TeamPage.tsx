@@ -12,7 +12,7 @@ import type { ContactSubject } from '@/types/contact'
 // TODO: hidden pending real researchers/contributors — restore along with the RESEARCHERS and CONTRIBUTORS sections below
 // import { AdvisorRow }     from '@/components/team/AdvisorRow'
 
-type Member    = { name: string; role: string; bio?: string; photo?: string; photoPosition?: string; linkedin?: string }
+type Member    = { name: string; role: string; affiliation?: string; bio?: string; photo?: string; photoPosition?: string; linkedin?: string }
 type JoinItem  = { no: string; title: string; body: string; link: string }
 
 const JOIN_SUBJECTS: Record<string, ContactSubject> = {
@@ -25,12 +25,11 @@ export default function TeamPage() {
   const { t } = useTranslation('team')
 
   const leadership   = t('leadership.members',   { returnObjects: true }) as Member[]
+  const advisory     = t('advisory.members',     { returnObjects: true }) as Member[]
   const staff        = t('staff.members',        { returnObjects: true }) as Member[]
   // TODO: hidden pending real researchers/contributors — restore along with the RESEARCHERS and CONTRIBUTORS sections below
   // const researchers  = t('researchers.members',  { returnObjects: true }) as Member[]
   // const contributors = t('contributors.members', { returnObjects: true }) as Member[]
-  // TODO: hidden pending real advisory board members — restore along with the ADVISORY BOARD section below
-  // const advisory     = t('advisory.members',     { returnObjects: true }) as Member[]
   const joinItems    = t('join.items',            { returnObjects: true }) as JoinItem[]
 
   return (
@@ -67,41 +66,14 @@ export default function TeamPage() {
             >
               {leadership.map(m => (
                 <motion.div key={m.name} variants={revealItem}>
-                  <MemberCard name={m.name} role={m.role} photo={m.photo} photoPosition={m.photoPosition} linkedin={m.linkedin} />
+                  <MemberCard name={m.name} role={m.role} affiliation={m.affiliation} photo={m.photo} photoPosition={m.photoPosition} linkedin={m.linkedin} />
                 </motion.div>
               ))}
             </motion.div>
           </div>
         </SectionWrapper>
 
-        {/* ── TECHNICAL STAFF ───────────────────────────────── */}
-        <SectionWrapper>
-          <div className="wrap">
-            <Reveal className="mb-[clamp(32px,4vw,48px)]">
-              <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
-              <h2 className="font-display font-semibold text-[clamp(1.9rem,3.4vw,2.9rem)] tracking-[-0.02em] text-ink mt-3">
-                {t('staff.h2')}
-              </h2>
-            </Reveal>
-            <motion.div
-              className="grid grid-cols-3 gap-[clamp(18px,2.5vw,32px)] max-[800px]:grid-cols-2 max-[520px]:grid-cols-1"
-              variants={revealContainer}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: '-8% 0px' }}
-            >
-              {staff.map(m => (
-                <motion.div key={m.name} variants={revealItem}>
-                  <MemberCard name={m.name} role={m.role} photo={m.photo} photoPosition={m.photoPosition} linkedin={m.linkedin} />
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </SectionWrapper>
-
-        {/* TODO: ADVISORY BOARD hidden pending real advisory board members — current `advisory.members`
-            in team.json is an empty array. Restore this section (and the `advisory` hook above)
-            once real advisory members are confirmed.
+        {/* ── ADVISORY BOARD ────────────────────────────────── */}
         <SectionWrapper>
           <div className="wrap">
             <Reveal className="mb-[clamp(32px,4vw,48px)]">
@@ -119,18 +91,43 @@ export default function TeamPage() {
             >
               {advisory.map(m => (
                 <motion.div key={m.name} variants={revealItem}>
-                  <MemberCard name={m.name} role={m.role} photo={m.photo} photoPosition={m.photoPosition} linkedin={m.linkedin} />
+                  <MemberCard name={m.name} role={m.role} affiliation={m.affiliation} photo={m.photo} photoPosition={m.photoPosition} linkedin={m.linkedin} />
                 </motion.div>
               ))}
             </motion.div>
           </div>
         </SectionWrapper>
-        */}
+
+        {/* ── TECHNICAL STAFF ───────────────────────────────── */}
+        <SectionWrapper alt>
+          <div className="wrap">
+            <Reveal className="mb-[clamp(32px,4vw,48px)]">
+              <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
+              <h2 className="font-display font-semibold text-[clamp(1.9rem,3.4vw,2.9rem)] tracking-[-0.02em] text-ink mt-3">
+                {t('staff.h2')}
+              </h2>
+            </Reveal>
+            <motion.div
+              className="grid grid-cols-3 gap-[clamp(18px,2.5vw,32px)] max-[800px]:grid-cols-2 max-[520px]:grid-cols-1"
+              variants={revealContainer}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: '-8% 0px' }}
+            >
+              {staff.map(m => (
+                <motion.div key={m.name} variants={revealItem}>
+                  <MemberCard name={m.name} role={m.role} affiliation={m.affiliation} photo={m.photo} photoPosition={m.photoPosition} linkedin={m.linkedin} />
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </SectionWrapper>
+
 
         {/* TODO: RESEARCHERS and CONTRIBUTORS sections hidden pending real researchers/contributors
             to list — current entries in team.json are placeholder data. Restore both sections
             (and the researchers/contributors hooks above) once real people are confirmed.
-        <SectionWrapper alt>
+        <SectionWrapper>
           <div className="wrap">
             <Reveal className="mb-[clamp(32px,4vw,48px)]">
               <Eyebrow>{t('researchers.eyebrow')}</Eyebrow>
@@ -154,7 +151,7 @@ export default function TeamPage() {
           </div>
         </SectionWrapper>
 
-        <SectionWrapper>
+        <SectionWrapper alt>
           <div className="wrap">
             <Reveal className="mb-[clamp(32px,4vw,48px)]">
               <Eyebrow>{t('contributors.eyebrow')}</Eyebrow>
@@ -181,7 +178,7 @@ export default function TeamPage() {
         */}
 
         {/* ── JOIN US ───────────────────────────────────────── */}
-        <SectionWrapper alt id="join">
+        <SectionWrapper id="join">
           <div className="wrap">
             <Reveal className="mb-[clamp(32px,4vw,48px)]">
               <Eyebrow>{t('join.eyebrow')}</Eyebrow>
