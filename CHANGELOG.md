@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 ### Added
 
 - Newsletter: a monthly recap email, "Le mois en recherche" / "The Month in Research", sent to all subscribers from Actions → Newsletter (email `recap`): the month's infographic and links to each of that month's WeekPaper episodes. Sent once per month
+- Team: the leadership section is now the Comité de pilotage (steering committee), with three new Scientific Advisors, Pr. Mohammad Hamdaqa, Pr. Heng Li and Pr. Emad Shihab; a new Formateurs (instructors) section below it; team cards now show each member's university or organization under their name
 
 ### Fixed
 

@@ -6,12 +6,13 @@ import { LinkedInIcon } from '@/components/ui/icons'
 interface MemberCardProps {
   name: string
   role: string
+  affiliation?: string
   photo?: string
   photoPosition?: string
   linkedin?: string
 }
 
-export function MemberCard({ name, role, photo, photoPosition, linkedin }: MemberCardProps) {
+export function MemberCard({ name, role, affiliation, photo, photoPosition, linkedin }: MemberCardProps) {
   return (
     <motion.article
       className="relative flex flex-col items-center justify-center text-center gap-3 p-6 aspect-square rounded-lg border border-hairline bg-surface shadow-[var(--sh-1)]"
@@ -34,6 +35,7 @@ export function MemberCard({ name, role, photo, photoPosition, linkedin }: Membe
       </div>
       <div className="flex flex-col gap-1">
         <h3 className="font-display font-bold text-[1.15rem] text-ink m-0">{name}</h3>
+        {affiliation && <span className="text-[0.85rem] text-ink-muted -mt-0.5">{affiliation}</span>}
         <span className="text-[0.95rem] text-[var(--accent-ink)]">{role}</span>
       </div>
     </motion.article>

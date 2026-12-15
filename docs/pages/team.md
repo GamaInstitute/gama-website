@@ -1,22 +1,22 @@
 # Team page
 
-_Last verified: 2026-11-09_
+_Last verified: 2026-12-14_
 
 - **Route:** `/team`
 - **File:** [src/pages/TeamPage.tsx](../../src/pages/TeamPage.tsx)
 - **i18n namespace:** `team` → [src/i18n/locales/{fr,en}/team.json](../../src/i18n/locales/fr/team.json)
 - **Shared components used:** see [README.md](README.md) for `PageHero`, `Reveal`/`revealContainer`/`revealItem`, `SectionWrapper`, `Eyebrow` — only what's specific to Team is covered below.
 
-Three of this page's four member-listing sections are currently hidden. Read [Hidden sections](#hidden-sections--the-part-worth-understanding-first) before editing team data — it explains exactly what's live vs. commented-out vs. empty, since those are three different states here, not one.
+Two of this page's five member-listing sections (Researchers, Contributors) are currently hidden. Read [Hidden sections](#hidden-sections--the-part-worth-understanding-first) before editing team data.
 
 ## Section-by-section (rendering order)
 
 | # | Section | Anchor id | Live? | Component | Data |
 |---|---|---|---|---|---|
 | 1 | Hero | — | Yes | `PageHero` | `hero.*` |
-| 2 | Leadership | — | Yes | `MemberCard` grid | `leadership.members[]` |
+| 2 | Steering committee (Comité de pilotage) | — | Yes | `MemberCard` grid | `leadership.members[]` |
+| 2b | Instructors (Formateurs) | — | Yes | `MemberCard` grid | `instructors.members[]` |
 | 3 | Technical staff | — | Yes | `MemberCard` grid | `staff.members[]` |
-| 3b | Advisory board | — | **No** (commented out) | `MemberCard` grid | `advisory.members` (empty `[]`) |
 | 4 | Researchers | — | **No** (commented out) | `AdvisorRow` grid | `researchers.members[]` (placeholder data) |
 | 5 | Contributors | — | **No** (commented out) | `AdvisorRow` grid | `contributors.members[]` (placeholder data) |
 | 6 | Join us | `#join` | Yes | inline cards | `join.items[]` |
@@ -25,17 +25,21 @@ Three of this page's four member-listing sections are currently hidden. Read [Hi
 
 Standard `PageHero`, no page-specific behavior.
 
-### 2. Leadership
+### 2. Steering committee (Comité de pilotage)
 
-`SectionWrapper alt`. A 3-column grid (collapsing to 2, then 1) of `MemberCard`s, `revealContainer`/`revealItem` staggered. Data: `leadership.members[]`, typed `{ name, role, bio?, photo?, photoPosition?, linkedin? }`. Currently populated with three real members. **`bio` is read into the data type but never actually rendered by `MemberCard`** — it's reserved for a possible future detail view/modal, not a bug in the current card.
+`SectionWrapper alt`. A 3-column grid (collapsing to 2, then 1) of `MemberCard`s, `revealContainer`/`revealItem` staggered. Data: `leadership.members[]`, typed `{ name, role, affiliation?, bio?, photo?, photoPosition?, linkedin? }`. `affiliation` (university or organization) shows in small muted text right under the name; leave it out for members without one. The JSON key is still `leadership`, but the heading reads "Le comité de pilotage" / "The steering committee": the founder and the four Scientific Advisors. **`bio` is read into the data type but never actually rendered by `MemberCard`** — it's reserved for a possible future detail view/modal, not a bug in the current card.
+
+### 2b. Instructors (Formateurs)
+
+`SectionWrapper` (no `alt`). Same grid, `MemberCard` and `Member` shape as the steering committee; data: `instructors.members[]`. A person can appear in both sections (Dr. Foalem does): each section has its own entry, with the `role` that fits that section ("Formateur" / "Instructor" here). There used to be a hidden Advisory board (`advisory.members`); it was removed on 2026-12-14 in favour of these two sections.
 
 ### 3. Technical staff
 
-`SectionWrapper` (no `alt`, so the backgrounds keep alternating with Leadership above and Join below). Same grid and `MemberCard` as Leadership; data: `staff.members[]`, same `Member` shape. Photos are 400×400 `.webp` in `public/team/`. To add someone, add an entry to `staff.members` in both locale files (the `role` is translated).
+`SectionWrapper alt` (backgrounds alternate: Steering committee alt, Instructors plain, Staff alt, Join plain). Same grid and `MemberCard` as Leadership; data: `staff.members[]`, same `Member` shape. Photos are 400×400 `.webp` in `public/team/`. To add someone, add an entry to `staff.members` in both locale files (the `role` is translated).
 
 ### 6. Join us
 
-`SectionWrapper alt id="join"` (the `id` is what makes `/team#join` a valid anchor link — used by the Footer's "Careers" link). Three cards from `join.items[]` (`{ no, title, body, link }`), each linking to the Contact page with a pre-selected subject:
+`SectionWrapper id="join"` (the `id` is what makes `/team#join` a valid anchor link — used by the Footer's "Careers" link). Three cards from `join.items[]` (`{ no, title, body, link }`), each linking to the Contact page with a pre-selected subject:
 
 ```
 <Link to={`/contact?subject=${JOIN_SUBJECTS[item.no] ?? 'other'}`}>
@@ -53,25 +57,17 @@ Standard `PageHero`, no page-specific behavior.
 
 ## Hidden sections — the part worth understanding first
 
-Unlike Home or WeekPaper (where a hidden section is blocked on content that doesn't exist yet), Team's three hidden sections are each in a genuinely different state — worth checking before assuming "just uncomment and fill in the JSON":
+Unlike Home or WeekPaper (where a hidden section is blocked on content that doesn't exist yet), Team's two hidden sections are in a different state — worth checking before assuming "just uncomment and fill in the JSON":
 
 | Section | Hook commented out? | JSX commented out? | Data in `team.json` today | Renders with |
 |---|---|---|---|---|
-| Advisory board | Yes | Yes | `advisory.members = []` — genuinely empty in both languages | `MemberCard` |
 | Researchers | Yes | Yes | 4 entries present, but placeholder (generic single-initial names, `randomuser.me` stock photos) | `AdvisorRow` |
 | Contributors | Yes | Yes | 6 entries present, same kind of placeholder data | `AdvisorRow` |
-
-**One inconsistency worth knowing about before you go looking for it:** the `AdvisorRow` import comment near the top of `TeamPage.tsx` reads as if it covers all three hidden sections, but the Advisory board's own commented-out JSX actually calls `MemberCard`, not `AdvisorRow` — only Researchers and Contributors use `AdvisorRow`. If you're restoring Advisory alone, you don't need that import; if you're restoring Researchers/Contributors, you do.
-
-### To restore Advisory board
-1. Uncomment its hook (`const advisory = t('advisory.members', ...) as Member[]`) near the top of the file.
-2. Uncomment its `SectionWrapper` JSX block (uses `MemberCard`, same shape as Leadership).
-3. Populate `advisory.members` with real people (`{ name, role, photo?, linkedin? }`) in both locale files — it's currently `[]`, so there's nothing to see even once uncommented.
 
 ### To restore Researchers and Contributors
 1. Uncomment the `AdvisorRow` import.
 2. Uncomment both hooks (`researchers`, `contributors`).
-3. Uncomment both `SectionWrapper` JSX blocks (they sit together in one comment block — Researchers first with `alt`, Contributors second without, preserving the alternating-background rhythm with Leadership above and Join below — see `SectionWrapper`'s `alt` prop in [README.md](README.md)).
+3. Uncomment both `SectionWrapper` JSX blocks (they sit together in one comment block — Researchers first without `alt`, Contributors second with it, preserving the alternating-background rhythm with Technical staff (alt) above and Join (plain) below — see `SectionWrapper`'s `alt` prop in [README.md](README.md)).
 4. **Replace the placeholder data first** — `researchers.members` and `contributors.members` in both locale files currently hold fake single-initial names with `randomuser.me` stock photos, not real people. Don't ship this section with that data live.
 5. Once every placeholder `randomuser.me` photo is replaced with a real one, remove `https://randomuser.me` from the `img-src` directive in `public/_headers` — it's only there for these dev placeholders (see D-10 in [DECISIONS.md](../../DECISIONS.md)).
 
