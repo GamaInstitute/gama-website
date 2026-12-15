@@ -14,8 +14,8 @@ Two of this page's five member-listing sections (Researchers, Contributors) are 
 | # | Section | Anchor id | Live? | Component | Data |
 |---|---|---|---|---|---|
 | 1 | Hero | — | Yes | `PageHero` | `hero.*` |
-| 2 | Leadership | — | Yes | `MemberCard` grid | `leadership.members[]` |
-| 2b | Advisory board (Conseil consultatif) | — | Yes | `MemberCard` grid | `advisory.members[]` |
+| 2 | Steering committee (Comité de pilotage) | — | Yes | `MemberCard` grid | `leadership.members[]` |
+| 2b | Instructors (Formateurs) | — | Yes | `MemberCard` grid | `instructors.members[]` |
 | 3 | Technical staff | — | Yes | `MemberCard` grid | `staff.members[]` |
 | 4 | Researchers | — | **No** (commented out) | `AdvisorRow` grid | `researchers.members[]` (placeholder data) |
 | 5 | Contributors | — | **No** (commented out) | `AdvisorRow` grid | `contributors.members[]` (placeholder data) |
@@ -25,17 +25,17 @@ Two of this page's five member-listing sections (Researchers, Contributors) are 
 
 Standard `PageHero`, no page-specific behavior.
 
-### 2. Leadership
+### 2. Steering committee (Comité de pilotage)
 
-`SectionWrapper alt`. A 3-column grid (collapsing to 2, then 1) of `MemberCard`s, `revealContainer`/`revealItem` staggered. Data: `leadership.members[]`, typed `{ name, role, affiliation?, bio?, photo?, photoPosition?, linkedin? }`. `affiliation` (university or organization) shows in small muted text right under the name; leave it out for members without one. Currently the founder and Pr. Foutse Khomh only; the other advisors are in the Advisory board. **`bio` is read into the data type but never actually rendered by `MemberCard`** — it's reserved for a possible future detail view/modal, not a bug in the current card.
+`SectionWrapper alt`. A 3-column grid (collapsing to 2, then 1) of `MemberCard`s, `revealContainer`/`revealItem` staggered. Data: `leadership.members[]`, typed `{ name, role, affiliation?, bio?, photo?, photoPosition?, linkedin? }`. `affiliation` (university or organization) shows in small muted text right under the name; leave it out for members without one. The JSON key is still `leadership`, but the heading reads "Le comité de pilotage" / "The steering committee": the founder and the four Scientific Advisors. **`bio` is read into the data type but never actually rendered by `MemberCard`** — it's reserved for a possible future detail view/modal, not a bug in the current card.
 
-### 2b. Advisory board
+### 2b. Instructors (Formateurs)
 
-`SectionWrapper` (no `alt`). Same grid, `MemberCard` and `Member` shape as Leadership; data: `advisory.members[]`. Scientific advisors and the instructor, each with an `affiliation`. Restored 2026-12-14; it used to be hidden with an empty list.
+`SectionWrapper` (no `alt`). Same grid, `MemberCard` and `Member` shape as the steering committee; data: `instructors.members[]`. A person can appear in both sections (Dr. Foalem does): each section has its own entry, with the `role` that fits that section ("Formateur" / "Instructor" here). There used to be a hidden Advisory board (`advisory.members`); it was removed on 2026-12-14 in favour of these two sections.
 
 ### 3. Technical staff
 
-`SectionWrapper alt` (backgrounds alternate: Leadership alt, Advisory plain, Staff alt, Join plain). Same grid and `MemberCard` as Leadership; data: `staff.members[]`, same `Member` shape. Photos are 400×400 `.webp` in `public/team/`. To add someone, add an entry to `staff.members` in both locale files (the `role` is translated).
+`SectionWrapper alt` (backgrounds alternate: Steering committee alt, Instructors plain, Staff alt, Join plain). Same grid and `MemberCard` as Leadership; data: `staff.members[]`, same `Member` shape. Photos are 400×400 `.webp` in `public/team/`. To add someone, add an entry to `staff.members` in both locale files (the `role` is translated).
 
 ### 6. Join us
 

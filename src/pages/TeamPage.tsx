@@ -25,7 +25,7 @@ export default function TeamPage() {
   const { t } = useTranslation('team')
 
   const leadership   = t('leadership.members',   { returnObjects: true }) as Member[]
-  const advisory     = t('advisory.members',     { returnObjects: true }) as Member[]
+  const instructors  = t('instructors.members',  { returnObjects: true }) as Member[]
   const staff        = t('staff.members',        { returnObjects: true }) as Member[]
   // TODO: hidden pending real researchers/contributors — restore along with the RESEARCHERS and CONTRIBUTORS sections below
   // const researchers  = t('researchers.members',  { returnObjects: true }) as Member[]
@@ -73,13 +73,13 @@ export default function TeamPage() {
           </div>
         </SectionWrapper>
 
-        {/* ── ADVISORY BOARD ────────────────────────────────── */}
+        {/* ── INSTRUCTORS ──────────────────────────────────── */}
         <SectionWrapper>
           <div className="wrap">
             <Reveal className="mb-[clamp(32px,4vw,48px)]">
-              <Eyebrow>{t('advisory.eyebrow')}</Eyebrow>
+              <Eyebrow>{t('instructors.eyebrow')}</Eyebrow>
               <h2 className="font-display font-semibold text-[clamp(1.9rem,3.4vw,2.9rem)] tracking-[-0.02em] text-ink mt-3">
-                {t('advisory.h2')}
+                {t('instructors.h2')}
               </h2>
             </Reveal>
             <motion.div
@@ -89,7 +89,7 @@ export default function TeamPage() {
               whileInView="show"
               viewport={{ once: true, margin: '-8% 0px' }}
             >
-              {advisory.map(m => (
+              {instructors.map(m => (
                 <motion.div key={m.name} variants={revealItem}>
                   <MemberCard name={m.name} role={m.role} affiliation={m.affiliation} photo={m.photo} photoPosition={m.photoPosition} linkedin={m.linkedin} />
                 </motion.div>

@@ -44,7 +44,7 @@ Several pages ship intentionally incomplete sections — this is documented, del
 | Item | Where | Blocked on |
 |---|---|---|
 | Training page built but not routed — not reachable by any visitor | [docs/pages/training.md](../pages/training.md) | Business decision to hold the page back for a later release |
-| Team page: Researchers, Contributors, and Advisory board sections hidden | [docs/pages/team.md](../pages/team.md) | Real people to list — Researchers/Contributors currently hold placeholder stock-photo data that must not ship as-is |
+| Team page: Researchers and Contributors sections hidden | [docs/pages/team.md](../pages/team.md) | Real people to list — Researchers/Contributors currently hold placeholder stock-photo data that must not ship as-is |
 | Home page: Partners and Featured Papers sections hidden | [docs/pages/home.md](../pages/home.md) | Confirmed partnerships; a dedicated Research page |
 | About page: History timeline has translated copy but no component to render it | [docs/pages/about.md](../pages/about.md) | Someone needs to write the section — the JSX was deleted, not just hidden |
 | WeekPaper: episodes grid built but hidden | [docs/pages/weekpaper.md](../pages/weekpaper.md) | Real episode data — currently placeholder |

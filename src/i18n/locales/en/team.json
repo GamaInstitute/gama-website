@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Team | Gama Institute",
-    "description": "The Gama Institute team: leadership, researchers, contributors and advisory board."
+    "description": "The Gama Institute team: steering committee, instructors and technical staff."
   },
   "hero": {
     "eyebrow": "Our team",
@@ -10,7 +10,7 @@
   },
   "leadership": {
     "eyebrow": "Leadership",
-    "h2": "The leadership team",
+    "h2": "The steering committee",
     "members": [
       {
         "name": "Dr. Patrick Loic Foalem",
@@ -27,6 +27,50 @@
         "bio": "Professor of software engineering at Polytechnique Montréal and Canada CIFAR AI Chair on trustworthy machine learning systems.",
         "photo": "/team/foutse-khomh.webp",
         "linkedin": "https://ca.linkedin.com/in/khomh"
+      },
+      {
+        "name": "Pr. Mohammad Hamdaqa",
+        "affiliation": "Polytechnique Montréal",
+        "role": "Scientific Advisor",
+        "bio": "Professor at Polytechnique Montréal.",
+        "photo": "/team/mohammad-hamdaqa.webp",
+        "linkedin": "https://www.linkedin.com/in/hamdaqa/"
+      },
+      {
+        "name": "Pr. Heng Li",
+        "affiliation": "Polytechnique Montréal",
+        "role": "Scientific Advisor",
+        "bio": "Professor at Polytechnique Montréal, working on the performance and reliability of modern software systems.",
+        "photo": "/team/heng-li.webp",
+        "linkedin": "https://www.linkedin.com/in/heng-li-9b91611b/"
+      },
+      {
+        "name": "Pr. Emad Shihab",
+        "affiliation": "Concordia University",
+        "role": "Scientific Advisor",
+        "bio": "Professor at Concordia University, working on software quality.",
+        "photo": "/team/emad-shihab.webp",
+        "linkedin": "https://www.linkedin.com/in/emad-shihab-8099523/"
+      }
+    ]
+  },
+  "instructors": {
+    "eyebrow": "Training",
+    "h2": "The instructors",
+    "members": [
+      {
+        "name": "Dr. Patrick Loic Foalem",
+        "affiliation": "Polytechnique Montréal",
+        "role": "Instructor",
+        "photo": "/team/patrick-foalem.jpg",
+        "linkedin": "https://ca.linkedin.com/in/foalem"
+      },
+      {
+        "name": "Dr. Dmytro Humeniuk",
+        "affiliation": "SkyReach Aerospace",
+        "role": "Instructor",
+        "photo": "/team/dmytro-humeniuk.webp",
+        "linkedin": "https://www.linkedin.com/in/dmytro-humeniuk-ai/"
       }
     ]
   },
@@ -60,43 +104,6 @@
       { "name": "M. Rossi",    "role": "Research engineer",        "photo": "https://randomuser.me/api/portraits/women/6.jpg" },
       { "name": "O. Nkemelu", "role": "Research intern",           "photo": "https://randomuser.me/api/portraits/men/6.jpg" },
       { "name": "C. Gauthier", "role": "Community lead",           "photo": "https://randomuser.me/api/portraits/women/7.jpg" }
-    ]
-  },
-  "advisory": {
-    "eyebrow": "Advisory board",
-    "h2": "An expert advisory board",
-    "members": [
-      {
-        "name": "Pr. Mohammad Hamdaqa",
-        "affiliation": "Polytechnique Montréal",
-        "role": "Scientific Advisor",
-        "bio": "Professor at Polytechnique Montréal.",
-        "photo": "/team/mohammad-hamdaqa.webp",
-        "linkedin": "https://www.linkedin.com/in/hamdaqa/"
-      },
-      {
-        "name": "Pr. Heng Li",
-        "affiliation": "Polytechnique Montréal",
-        "role": "Scientific Advisor",
-        "bio": "Professor at Polytechnique Montréal, working on the performance and reliability of modern software systems.",
-        "photo": "/team/heng-li.webp",
-        "linkedin": "https://www.linkedin.com/in/heng-li-9b91611b/"
-      },
-      {
-        "name": "Pr. Emad Shihab",
-        "affiliation": "Concordia University",
-        "role": "Scientific Advisor",
-        "bio": "Professor at Concordia University, working on software quality.",
-        "photo": "/team/emad-shihab.webp",
-        "linkedin": "https://www.linkedin.com/in/emad-shihab-8099523/"
-      },
-      {
-        "name": "Dr. Dmytro Humeniuk",
-        "affiliation": "SkyReach Aerospace",
-        "role": "Instructor",
-        "photo": "/team/dmytro-humeniuk.webp",
-        "linkedin": "https://www.linkedin.com/in/dmytro-humeniuk-ai/"
-      }
     ]
   },
   "join": {
