@@ -89,6 +89,10 @@ To edit an existing course's text (title, description, etc.), you only need `tra
 
 Team photos and partner logos are plain URLs (`photo` / `logo` fields) pointing at external hosts (e.g. Wikimedia, randomuser.me placeholders). To swap an image, replace the URL string, there's no local image pipeline to run. If you want to use a locally-hosted image instead, drop the file in `public/` and reference it as `/your-file.png`.
 
+### The festive logo
+
+From 1 December to 6 January the header and footer show `public/logo-icon-festive.png` instead of `public/logo-icon.png`, every year, without a deploy. To change the dates, edit `FESTIVE_FROM` and `FESTIVE_TO` in `src/lib/season.ts`; to change the image, replace the file (a transparent PNG, about 240px wide). The favicon (browser tab) stays the usual logo.
+
 ## Publication guidelines and slide template
 
 The contributor guide ("GAMA Institute Publication Guidelines", `/publication-guidelines`) is a single web page. Its text is a plain Markdown file per language: `src/content/publication-guidelines/fr.md` and `en.md`. Edit both, like any other text. The supported formatting is listed in [docs/pages/publication-guidelines.md](../pages/publication-guidelines.md).

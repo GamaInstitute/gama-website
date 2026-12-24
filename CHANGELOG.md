@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
 ### Added
 
+- A festive logo in the header and footer from 1 December to 6 January, every year (the network wearing a Santa hat, with lights and baubles)
 - Opportunités / Opportunities page (`/opportunities`): academic and professional opportunities in AI and software engineering, filtered by category, each linking to the original offer and hidden once its deadline has passed; anyone can share one with the "Partager une opportunité" form, which emails it to the editors for review. Launches with one opportunity, PhD and MSc positions in software quality at the University of Manitoba
 - Newsletter: a monthly recap email, "Le mois en recherche" / "The Month in Research", sent to all subscribers from Actions → Newsletter (email `recap`): the month's infographic and links to each of that month's WeekPaper episodes. Sent once per month
 - Team: the leadership section is now the Comité de pilotage (steering committee), with three new Scientific Advisors, Pr. Mohammad Hamdaqa, Pr. Heng Li and Pr. Emad Shihab; a new Formateurs (instructors) section below it; team cards now show each member's university or organization under their name
