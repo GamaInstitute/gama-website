@@ -118,12 +118,27 @@ VITE_TURNSTILE_SITE_KEY=your_site_key_here
 - [docs/arc42/](docs/arc42/README.md) — full arc42 architecture documentation for a mixed technical/non-technical audience: goals, constraints, context, quality requirements, risks/technical debt (including a verified diff against the original SRS), building blocks, runtime and deployment views. Keep in sync with reality the same way as everything else here — when a decision, constraint, or known gap changes, update the matching section.
 - [docs/pages/](docs/pages/README.md) — one file per page: section-by-section anatomy, which component renders what, exact i18n/data-file sources, and how-to recipes for common changes. Update the matching page doc whenever you add/remove/restructure a section, not just when you add a whole new page.
 - [docs/guides/content-editing.md](docs/guides/content-editing.md) — the existing `docs/guides/` entry: everyday content changes (text, photos, courses) with no code required. See the rule below for when to add another.
+- [GLOSSARY.md](GLOSSARY.md) — the domain terms (contribution, episode, research area, subscriber…), the words to use in copy, docs and tickets
 - [CHANGELOG.md](CHANGELOG.md) — user- and contributor-facing changes; Keep a Changelog 1.1.0
 - [DECISIONS.md](DECISIONS.md) — short-form rationale for non-obvious choices (D-1 through D-25)
 - [docs/adr/](docs/adr/) — full ADRs for the three heaviest architectural choices
 - [docs/sessions/](docs/sessions/) — session logs (write only when warranted; see rule below)
 
 README is for humans; CLAUDE.md is for AI context — keep them distinct. Update CLAUDE.md and ARCHITECTURE.md when conventions or structure change; stale routing docs are worse than none. Add a guide to `docs/guides/` when answering the same "how to" question for the second time. Prefer generated reference where possible; mark hand-written reference with a "last verified" date.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are local markdown files under `.scratch/<feature>/` (gitignored, so they stay on this machine). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default roles, as `Status:` lines: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` (the domain terms, English with their French equivalents) and `docs/adr/` at the repo root, plus the short-form `DECISIONS.md`. Code identifiers that predate the glossary (`topic`, `leadership`…) stay; the mapping is in `docs/agents/domain.md`.
 
 ## Keeping CHANGELOG.md current
 

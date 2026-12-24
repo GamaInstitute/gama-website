@@ -38,3 +38,6 @@ npm-debug.log*
 
 # TypeScript
 *.tsbuildinfo
+
+# Local issue tracker (docs/agents/issue-tracker.md)
+.scratch/

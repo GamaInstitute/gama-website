@@ -1,7 +1,7 @@
 ---
 title: GAMA Institute Publication Guidelines
-description: Comment contribuer à GAMA Institute : Research Summaries, tutoriels fondés sur la recherche et présentations GAMA WeekPaper, trouver un article, nos normes éditoriales et notre politique sur l'IA générative.
-lead: Research Summaries, tutoriels fondés sur la recherche et GAMA WeekPaper. Ce que nous publions, comment trouver un article, les normes que nous appliquons et comment utiliser l'IA générative de façon responsable. Version 1.1, novembre 2026.
+description: Comment contribuer à GAMA Institute : Research Summaries (tutoriels fondés sur la recherche compris) et présentations GAMA WeekPaper, trouver un article, nos normes éditoriales et notre politique sur l'IA générative.
+lead: Research Summaries (tutoriels fondés sur la recherche compris) et GAMA WeekPaper. Ce que nous publions, comment trouver un article, les normes que nous appliquons et comment utiliser l'IA générative de façon responsable. Version 1.1, novembre 2026.
 ---
 
 ## 1. Notre mission et nos principes éditoriaux {#introduction}
