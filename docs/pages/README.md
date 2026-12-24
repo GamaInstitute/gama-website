@@ -11,6 +11,7 @@ Each page of the site has its own file here, written for someone who has never t
 | Training | not routed | [training.md](training.md) | Built, held back — see doc |
 | WeekPaper | `/week-paper` | [weekpaper.md](weekpaper.md) | Live |
 | Research Summaries | `/research-summaries`, `/research-summaries/:id` | [research-summaries.md](research-summaries.md) | Live |
+| Opportunities | `/opportunities` | [opportunities.md](opportunities.md) | Live |
 | Team | `/team` | [team.md](team.md) | Live (some sections hidden — see doc) |
 | Contact | `/contact` | [contact.md](contact.md) | Live |
 | Publication Guidelines | `/publication-guidelines` | [publication-guidelines.md](publication-guidelines.md) | Live |
@@ -32,7 +33,7 @@ RootLayout (eager, not code-split)
 ```
 
 - **Routing.** Each page is registered as a route object using React Router v6's `lazy` loader (`{ path: 'about', lazy: () => import('@/pages/AboutPage').then(m => ({ Component: m.default })) }`), **not** `React.lazy()`. The difference matters: `lazy` resolves before render, so `vite-react-ssg` (the build tool that pre-renders every route to static HTML) still produces full HTML per page. If you ever see a page rendering a blank Suspense fallback in the static build output, check that it's using this `lazy` pattern and not `React.lazy`.
-- **Why this matters for adding a new page.** Copy the pattern of an existing route entry in `routes.tsx`, plus a matching nav entry in `Header.tsx`'s `NAV_ITEMS` array and a link in `Footer.tsx`. Forgetting the `Header`/`Footer` entries is the most common way a new page ends up live but unreachable from navigation — this exact situation currently applies to the Training page (see [training.md](training.md)).
+- **Why this matters for adding a new page.** Copy the pattern of an existing route entry in `routes.tsx`, plus a matching nav entry in `Header.tsx`'s `NAV_ITEMS` array (a link, or an item of a group such as `community`, which renders as a dropdown on desktop and needs a `nav.<key>_desc` line) and a link in `Footer.tsx`. Forgetting the `Header`/`Footer` entries is the most common way a new page ends up live but unreachable from navigation — this exact situation currently applies to the Training page (see [training.md](training.md)).
 - **Each page owns one i18n namespace.** `src/i18n/locales/{fr,en}/<namespace>.json`, loaded via `useTranslation('<namespace>')`. `common.json` is shared (nav, footer, shared button labels, form fallbacks). **Gotcha:** all namespaces are imported eagerly in [src/i18n/index.ts](../../src/i18n/index.ts) and bundled into the main eager chunk, not lazy-loaded per page — a very large namespace file bloats every page's initial load, not just its own page's chunk.
 - **Language and theme** are both plain client-side state persisted to `localStorage` (`gama-lang`, `gama-theme`), applied via an anti-FOUC inline script in `index.html` before React hydrates. See [ARCHITECTURE.md](../../ARCHITECTURE.md) for the full flow — this doesn't vary per page.
 

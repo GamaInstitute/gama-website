@@ -33,6 +33,7 @@ const PAGES = [
   { path: '/team',       label: 'Team' },
   { path: '/week-paper', label: 'WeekPaper' },
   { path: '/research-summaries', label: 'Research Summaries' },
+  { path: '/opportunities', label: 'Opportunities' },
   { path: '/contact',    label: 'Contact' },
   { path: '/privacy',    label: 'Privacy' },
   { path: '/open-access', label: 'Open access' },

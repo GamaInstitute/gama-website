@@ -12,7 +12,7 @@
     },
     "eyebrow": "Legal",
     "title": "Privacy Policy",
-    "updated_iso": "2026-11-04",
+    "updated_iso": "2026-12-24",
     "intro": [
       "Gama Institute (\"Gama\", \"we\") respects your privacy. This policy explains what personal information we collect on gamainstitute.ca, why, who we share it with, how long we keep it and how to exercise your rights.",
       "It is based on Quebec's Act respecting the protection of personal information in the private sector (Law 25) and, where it applies, Canada's federal privacy law (PIPEDA)."
@@ -36,6 +36,7 @@
           "**Newsletter**: email address.",
           "**Research Summary submission**: name, email, institution, LinkedIn profile (optional), short bio, photo (optional), paper title and link, your summary file, AI-use disclosure.",
           "**WeekPaper submission**: name, email, institution, LinkedIn profile (optional), bio, photo, paper details, link to your video (which contains your voice and, if you choose, your image), slides, YouTube title and description, publication preference, AI-use disclosure.",
+          "**Sharing an opportunity**: your email and the details of the opportunity (title, organization, location, category, field, deadline, link and description).",
           "**Technical data**: IP address, browser type and technical signals processed by Cloudflare to host the site and detect bots (Turnstile). We do not use them to identify or profile you."
         ],
         "p_after": [
@@ -60,7 +61,7 @@
         "id": "consentement",
         "h": "Consent",
         "p": [
-          "By sending a form, you consent to the use of your information for the purposes stated. For Research Summary and WeekPaper submissions, a separate box, unticked by default, records your express consent to publication.",
+          "By sending a form, you consent to the use of your information for the purposes stated. For Research Summary and WeekPaper submissions and shared opportunities, a separate box, unticked by default, records your express consent to publication.",
           "You can withdraw your consent at any time (see [Your rights](#droits)). Withdrawal applies going forward.",
           "If you are under 14, a parent or guardian must consent before you send us any information."
         ]
@@ -69,7 +70,7 @@
         "id": "publication",
         "h": "What becomes public",
         "p": [
-          "If your contribution is published, the following become public: your name, bio, institution, photo and the content of the contribution. For WeekPaper, the video (your voice and, if you chose, your image) is published on YouTube and, depending on your preference, shared on LinkedIn.",
+          "If your contribution is published, the following become public: your name, bio, institution, photo and the content of the contribution. For WeekPaper, the video (your voice and, if you chose, your image) is published on YouTube and, depending on your preference, shared on LinkedIn. For a shared opportunity, only the details of the opportunity are published, never your email.",
           "Your email is never published. Once online, content can be copied or indexed by third parties; we remove our own publications on request, but we cannot control those copies."
         ]
       },
@@ -82,7 +83,7 @@
         "list": [
           "**Cloudflare, Inc.** (United States): site hosting, form processing and Turnstile bot protection.",
           "**Resend** (United States): delivering form submissions to our inbox, managing the newsletter list and sending the newsletter.",
-          "**Our email provider**, which hosts the contact@gamainstitute.ca (contact form) and editoriale@gamainstitute.ca (WeekPaper and Research Summary proposals) inboxes where messages and attachments arrive.",
+          "**Our email provider**, which hosts the contact@gamainstitute.ca (contact form) and editoriale@gamainstitute.ca (WeekPaper and Research Summary proposals, shared opportunities) inboxes where messages and attachments arrive.",
           "**YouTube (Google)**: streaming WeekPaper episodes. The embedded player only loads when you click Play, in privacy-enhanced mode. In the newsletter, the episode thumbnail is loaded from YouTube's servers when you open the email, like any online image.",
           "**LinkedIn**: sharing episodes, if you chose it.",
           "**Google Drive, Wikimedia Commons and partner websites**: some images (team photos, logos) load from their servers; your browser then sends them your IP address, as with any image online."
@@ -99,6 +100,7 @@
           "**Contact messages**: as long as needed to handle your request, then at most 2 years.",
           "**Newsletter**: until you unsubscribe.",
           "**Submissions not accepted**: deleted no later than 12 months after our decision.",
+          "**Published opportunities**: until their deadline, then removed from the site; the email of the person who shared one is deleted no later than 12 months after our decision.",
           "**Published contributions**: as long as they are online, or until you ask us to remove them.",
           "**Technical data**: according to Cloudflare's retention periods."
         ],

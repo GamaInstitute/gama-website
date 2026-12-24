@@ -25,7 +25,7 @@ A written contribution explaining one paper for practitioners, in English, with 
 _Avoid_: résumé de recherche, RS, article, tutorial (as a format of its own)
 
 **Submission**:
-The act of sending a contribution through the site's form, for editorial review. FR: soumission.
+The act of sending a contribution or an opportunity through the site's form, for editorial review. FR: soumission.
 _Avoid_: proposal, application
 
 **Editor**:
@@ -65,6 +65,16 @@ _Avoid_: latest episode, current episode
 **Archived episode**:
 A published episode older than the ones listed on the WeekPaper page, still reachable by its own link. FR: épisode des archives.
 _Avoid_: old episode, deleted episode
+
+## Opportunities
+
+**Opportunity**:
+A position or programme offered by an organisation (graduate study, postdoc, internship, job, faculty post or other), listed on the site after editorial review until its deadline. FR: opportunité.
+_Avoid_: offer (as a term), job, posting, annonce
+
+**Opportunity category**:
+One of the six kinds of opportunity: PhD & MSc, postdoc, internship, industry, faculty, other. FR: catégorie.
+_Avoid_: type, research area
 
 ## Newsletter
 

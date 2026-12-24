@@ -96,6 +96,6 @@ The build creates the new page automatically. Run `npm test`: it checks the reco
 
 The design belongs to a larger planned site, so some of its pieces don't exist here yet:
 
-- Its header has "Research" and "Community" dropdowns, plus Research Fellows, Bootcamps, Opportunities and Donate pages. Here the page is a single top-level nav item, and the "Community / Research Summaries" breadcrumb is dropped (the eyebrow carries the same context).
+- Its header has "Research" and "Community" dropdowns, plus Research Fellows, Bootcamps and Donate pages. Here only the "Communauté" dropdown exists, holding this page and [Opportunities](opportunities.md); the "Community / Research Summaries" breadcrumb is dropped (the eyebrow carries the same context).
 - Its "Read more" links and contributor-name links point to `#`, because summary detail pages and contributor profiles don't exist yet. Here the "Read the research summary" link temporarily points to the original paper (see above) and contributor names are plain text.
 - Its pagination was a static mock-up. Here it's real client-side pagination.

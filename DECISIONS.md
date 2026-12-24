@@ -158,6 +158,8 @@ When a supplied photo doesn't meet spec (e.g. a tall full-body portrait instead 
 
 **Revisit when:** another large, single-page namespace appears. At that point, generalize this into a small per-page namespace loader rather than repeating the pattern.
 
+**Update 2026-12-24:** the `opportunities` namespace (Opportunities page, about 3 KB per language) repeats the pattern in `OpportunitiesPage.tsx`. Two copies of four lines don't call for a loader yet; a third single-page namespace would.
+
 ## D-17. Original content and published contributions are licensed CC BY 4.0
 
 **Why:** The Open Access Policy (`/open-access`, modelled on the [Montreal AI Ethics Institute's](https://montrealethics.ai/our-open-access-policy/)) puts the site's original content, Research Summaries, WeekPaper episodes and the downloadable guides and templates under Creative Commons Attribution 4.0. The Institute's goal is reach, including translations, and CC BY allows any reuse with credit without anyone having to ask. Contributors keep their copyright and agree to CC BY publication through the submission consent box and the Terms' Contributions section, so every published item can carry the same licence. Brand elements, photos of people, partner logos, third-party figures, the summarized papers and course materials are excluded.
@@ -211,6 +213,8 @@ When a supplied photo doesn't meet spec (e.g. a tall full-body portrait instead 
 **Alternative considered:** prerender each page twice (`/en/...`) and pick the language by URL. No flash of French for English visitors and better SEO for English, but it doubles the pages and changes every URL; out of scope for a bug fix.
 
 **Revisit when:** English visitors notice the brief French flash on load, or English SEO matters: then move to per-language URLs.
+
+**Update 2026-12-24:** "the build date" is a constant, `__BUILD_DATE__` (YYYY-MM-DD, local time of the build, set once by `define` in `vite.config.ts`, typed in `src/types/build.d.ts`), so the prerender and the client bundle render the same date. The Opportunities page judges deadlines against it until `useHydrated()` turns true, then against today. A page that needs the date before hydration uses this constant, never `new Date()`.
 
 ## D-23. Newsletter emails are Resend Broadcasts sent from the production deploy workflow, bilingual, 1 hour after the episode goes live
 

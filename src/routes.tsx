@@ -73,6 +73,7 @@ export const routes: RouteRecord[] = [
         // whole file (loadSummaries) when it loads during the build, and keeps the check out of this bundle
         getStaticPaths: () => summaryData.map(s => `research-summaries/${s.id}`),
       },
+      { path: 'opportunities', lazy: () => import('@/pages/OpportunitiesPage').then(m => ({ Component: m.default })) },
       { path: 'team',       lazy: () => import('@/pages/TeamPage').then(m => ({ Component: m.default })) },
       { path: 'publication-guidelines', lazy: () => import('@/pages/PublicationGuidelinesPage').then(m => ({ Component: m.default })) },
       { path: 'privacy',    lazy: () => import('@/pages/PrivacyPage').then(m => ({ Component: m.default })) },

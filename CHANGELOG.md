@@ -8,11 +8,14 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
 ### Added
 
+- Opportunités / Opportunities page (`/opportunities`): academic and professional opportunities in AI and software engineering, filtered by category, each linking to the original offer and hidden once its deadline has passed; anyone can share one with the "Partager une opportunité" form, which emails it to the editors for review. Launches with one opportunity, PhD and MSc positions in software quality at the University of Manitoba
 - Newsletter: a monthly recap email, "Le mois en recherche" / "The Month in Research", sent to all subscribers from Actions → Newsletter (email `recap`): the month's infographic and links to each of that month's WeekPaper episodes. Sent once per month
 - Team: the leadership section is now the Comité de pilotage (steering committee), with three new Scientific Advisors, Pr. Mohammad Hamdaqa, Pr. Heng Li and Pr. Emad Shihab; a new Formateurs (instructors) section below it; team cards now show each member's university or organization under their name
 
 ### Changed
 
+- Header: Research Summaries and Opportunities are grouped under a "Communauté" / "Community" menu, each with a one-line description; in the mobile menu they appear under a "Communauté" heading
+- Privacy Policy: describes the opportunity sharing form (what it collects, that only the opportunity is published, never the sender's email, and how long it's kept)
 - WeekPaper: publishing an episode is now one entry at the top of `src/content/weekpaper/episodes.json`, for both languages, instead of four blocks in the two `weekpaper.json` files; the newest entry is the featured episode and the subject of the email alert, and a malformed entry fails the build with a list of what's wrong
 - Research Summaries: a published summary is one record in `src/content/research-summaries/summaries.json`, for both languages, instead of an entry in each `research.json`; a malformed record, or one without its `en.md` text, fails the build
 - Research Summary and WeekPaper submission forms: when the server refuses a file, the message now appears under that file's field, not only as a general error

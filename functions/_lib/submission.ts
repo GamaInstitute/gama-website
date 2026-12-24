@@ -21,7 +21,7 @@ export type SubmissionSpec<S extends z.AnyZodObject> = {
   /** Text fields: every key of the schema is read from the multipart body */
   schema: S
   files: readonly FileSlot[]
-  /** The notification to the editorial inbox. The "Pièces jointes" and "Consentement" rows are added after `rows`. */
+  /** The notification to the editorial inbox. The "Pièces jointes" row (when the spec has file slots) and the "Consentement" row are added after `rows`. */
   email(data: z.infer<S>): { subject: string; title: string; replyTo: string; replyName: string; rows: [label: string, valueHtml: string][] }
 }
 
@@ -81,7 +81,7 @@ export async function handleSubmission<S extends z.AnyZodObject>(request: Reques
   const e = spec.email(parsed.data)
   const rows = [
     ...e.rows,
-    ['Pièces jointes', attachments.map(a => esc(a.filename)).join('<br>')],
+    ...(spec.files.length ? [['Pièces jointes', attachments.map(a => esc(a.filename)).join('<br>')]] : []),
     ['Consentement', `Conditions et publication acceptées le ${deps.now().toISOString()}`],
   ].map(([label, value]) => row(label, value)).join('')
 

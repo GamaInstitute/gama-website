@@ -4,7 +4,7 @@ _Last updated: 2026-09-09_
 
 ## Summary
 
-A bilingual (FR default / EN toggle) static marketing website for Gama Institute. Built with Vite + React 18 + TypeScript and pre-rendered at build time by vite-react-ssg. Deployed to Cloudflare Pages; four serverless CF Functions handle the contact form, newsletter subscription, Research Summary submissions and WeekPaper presentation submissions. No database, no auth.
+A bilingual (FR default / EN toggle) static marketing website for Gama Institute. Built with Vite + React 18 + TypeScript and pre-rendered at build time by vite-react-ssg. Deployed to Cloudflare Pages; five serverless CF Functions handle the contact form, newsletter subscription, Research Summary submissions, WeekPaper presentation submissions and shared opportunities. No database, no auth.
 
 ## Components
 
@@ -15,19 +15,19 @@ A bilingual (FR default / EN toggle) static marketing website for Gama Institute
 | Routing | React Router v6 | `RootLayout` wraps all pages via `<Outlet>`; defined in `src/routes.tsx` |
 | i18n | react-i18next | FR default (pages are prerendered in French); EN toggled client-side, stored in `localStorage` (`gama-lang`) and re-applied after hydration ([D-22](DECISIONS.md)) |
 | Animation | Framer Motion | `whileInView` reveals, NetworkArt entrance, card hover |
-| Forms | react-hook-form + Zod | Shared Zod schemas in `src/types/` (`contact.ts`, `researchSummary.ts`, `weekpaperSubmission.ts`); the submission forms' files as file slots, checked by `fileProblem()` in `submissionFiles.ts` on both sides |
-| Content catalogues | JSON + import-free TS modules | WeekPaper episodes (`src/content/weekpaper/episodes.{json,ts}`), Research Summaries (`src/content/research-summaries/{summaries.json,catalogue.ts}`) and team members (`src/content/team/team.{json,ts}`, site only, [D-25](DECISIONS.md)): one record per item for both languages, checked once when loaded (`src/content/weekpaper/index.ts` and `research-summaries/summaries.ts` for the pages, `loadContent()` for the emails, shared checks in `src/content/checks.ts`), read by the pages and the newsletter emails alike ([D-24](DECISIONS.md), [D-20](DECISIONS.md)) |
+| Forms | react-hook-form + Zod | Shared Zod schemas in `src/types/` (`contact.ts`, `researchSummary.ts`, `weekpaperSubmission.ts`, `opportunity.ts`); the submission forms' files as file slots, checked by `fileProblem()` in `submissionFiles.ts` on both sides |
+| Content catalogues | JSON + import-free TS modules | WeekPaper episodes (`src/content/weekpaper/episodes.{json,ts}`), Research Summaries (`src/content/research-summaries/{summaries.json,catalogue.ts}`) team members (`src/content/team/team.{json,ts}`, site only, [D-25](DECISIONS.md)) and opportunities (`src/content/opportunities/opportunities.{json,ts}`, site only; hidden after their deadline, judged against the build date until hydration, then today): one record per item for both languages, checked once when loaded (`src/content/weekpaper/index.ts` and `research-summaries/summaries.ts` for the pages, `loadContent()` for the emails, shared checks in `src/content/checks.ts`), read by the pages and the newsletter emails alike ([D-24](DECISIONS.md), [D-20](DECISIONS.md)) |
 | Tests | Node's built-in test runner (`npm test`) | `tests/*.test.ts`, run as TypeScript by Node itself: catalogues, the episode grid, the Markdown parser, every Function's intake (with fake Turnstile, mailer and Resend Contacts), Turnstile itself, newsletter send plan and email snapshots |
 | Fonts | @fontsource-variable/sora, @fontsource-variable/inter | Self-hosted; `@import` must precede `@tailwind` directives in `base.css` |
 | Meta / SEO | react-helmet-async | Per-page `<title>` and `<meta>`; must be in `ssr.noExternal` in vite.config.ts |
-| Server-side | Cloudflare Pages Functions | `POST /api/contact`, `POST /api/newsletter`, `POST /api/research-summary` and `POST /api/weekpaper-submission` (the last two multipart, emailing the uploaded files as attachments; both are a `SubmissionSpec` run by the intake module `functions/_lib/submission.ts`), all Turnstile-verified; shared verification helper in `functions/_lib/turnstile.ts` |
-| Bot protection | Cloudflare Turnstile — invisible mode | Token obtained client-side on submit for both the contact form and newsletter signup; verified server-side in each CF Function |
+| Server-side | Cloudflare Pages Functions | `POST /api/contact`, `POST /api/newsletter`, `POST /api/research-summary`, `POST /api/weekpaper-submission` and `POST /api/opportunity` (the last three multipart, emailing the uploaded files as attachments, if any; each is a `SubmissionSpec` run by the intake module `functions/_lib/submission.ts`), all Turnstile-verified; shared verification helper in `functions/_lib/turnstile.ts` |
+| Bot protection | Cloudflare Turnstile — invisible mode | Token obtained client-side on submit for every form (contact, newsletter signup, Research Summary and WeekPaper submissions, opportunity sharing); verified server-side in each CF Function |
 | Hosting — production | Cloudflare Pages | Triggered by push to `main`; serves static files + CF Functions |
 | Hosting — staging | GitHub Pages | Triggered by push to `develop`; static files only (no CF Functions) |
 
 ## Pages
 
-`/` Home · `/about` About · `/week-paper` WeekPaper · `/team` Team · `/contact` Contact
+`/` Home · `/about` About · `/week-paper` WeekPaper · `/research-summaries` Research Summaries (and `/research-summaries/:id`) · `/opportunities` Opportunities · `/team` Team · `/contact` Contact · `/publication-guidelines` · `/privacy` · `/terms` · `/open-access`
 
 Training page (`src/pages/TrainingPage.tsx`) is built but not routed — held back for a later release. Route is commented out in `src/routes.tsx`.
 

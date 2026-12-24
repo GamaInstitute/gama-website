@@ -99,6 +99,10 @@ The only downloadable file is the PowerPoint slide template for WeekPaper, in `p
 
 Only validated summaries go on the site. Each one needs a Markdown file with its text (`src/content/research-summaries/<id>/en.md`) and one record at the top of `src/content/research-summaries/summaries.json`, for both languages. Step-by-step: [docs/pages/research-summaries.md](../pages/research-summaries.md#recipes).
 
+## Publishing an opportunity
+
+Each opportunity on `/opportunities` is one record in `src/content/opportunities/opportunities.json`, with both languages: category, organisation, link, deadline (or `"rolling"`), publication date, and the title, field, description and location in French and English. It disappears from the page by itself once its deadline has passed. Step-by-step: [docs/pages/opportunities.md](../pages/opportunities.md#recipes).
+
 ## Navigation, footer, and site-wide labels
 
 Header nav links, footer text, the language toggle labels, and the "get in touch" button all live in `src/i18n/locales/{fr,en}/common.json` under `nav`, `footer`, and similar top-level keys. Same rule applies: edit both languages.

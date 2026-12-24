@@ -1,0 +1,22 @@
+[
+  {
+    "id": "manitoba-sqm-phd-msc-2027",
+    "category": "phd",
+    "organization": "University of Manitoba, SQM Research Lab (Prof. Shaiful Chowdhury)",
+    "url": "https://shaifulc.github.io/SQMResearchLab/SQMResearchLab.html",
+    "deadline": "2027-01-10",
+    "published": "2026-12-24",
+    "fr": {
+      "title": "Doctorat et maîtrise en qualité logicielle",
+      "field": "Qualité et maintenabilité du logiciel",
+      "description": "Postes entièrement financés sur la qualité et la maintenabilité du logiciel : efficacité énergétique, évolution du code et qualité des tests, avec de l'apprentissage automatique appliqué. Début en septembre 2027.",
+      "location": "Winnipeg, Canada"
+    },
+    "en": {
+      "title": "PhD and MSc positions in software quality",
+      "field": "Software quality and maintainability",
+      "description": "Fully funded positions on software quality and maintainability: energy efficiency, code evolution and test code quality, with applied machine learning. Starting September 2027.",
+      "location": "Winnipeg, Canada"
+    }
+  }
+]

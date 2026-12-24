@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Opportunities | Gama Institute",
+    "description": "Academic and professional opportunities in AI and software engineering, shared by the community and reviewed by Gama Institute."
+  },
+  "hero": {
+    "eyebrow": "Community · Opportunities",
+    "title": "Academic and professional opportunities",
+    "lead": "A space to discover and share opportunities in AI and software engineering: graduate studies, postdocs, internships, industry and faculty positions.",
+    "cta": "Share an opportunity"
+  },
+  "steps": {
+    "label": "Publishing",
+    "submission": "Submission",
+    "review": "GAMA review",
+    "publication": "Publication",
+    "note": "Every shared opportunity is reviewed by GAMA before it is published."
+  },
+  "list": {
+    "label": "Category",
+    "all": "All",
+    "location": "Location",
+    "deadline": "Deadline",
+    "rolling": "Rolling applications",
+    "view": "View",
+    "empty": "No opportunity in this category yet.",
+    "none": "No open opportunity right now. Come back soon, or share one."
+  },
+  "categories": {
+    "phd":     { "chip": "PhD & MSc",   "tag": "PhD & MSc" },
+    "postdoc": { "chip": "Postdoc",     "tag": "Postdoc" },
+    "intern":  { "chip": "Internships", "tag": "Internship" },
+    "ind":     { "chip": "Industry",    "tag": "Industry" },
+    "fac":     { "chip": "Faculty",     "tag": "Faculty" },
+    "other":   { "chip": "Other",       "tag": "Other" }
+  },
+  "cta": {
+    "title": "An opportunity to share?",
+    "body": "Professors, labs, companies and community members can submit an opportunity. It will be published after review."
+  },
+  "form": {
+    "title": "Share an opportunity",
+    "sub": "Your submission will be reviewed by GAMA before publication.",
+    "required_note": "Required field",
+    "op_title": "Title",
+    "organization": "Organization or university",
+    "location": "Location",
+    "location_ph": "E.g. Montreal, Canada, or hybrid",
+    "category": "Category",
+    "category_none": "Choose…",
+    "field": "Field",
+    "deadline": "Deadline",
+    "url": "Link to the offer",
+    "description": "Description",
+    "description_hint": "One or two sentences, {{max}} characters at most.",
+    "email": "Your email",
+    "consent": "I accept the <terms>Terms of Use</terms> and the <privacy>Privacy Policy</privacy>. I allow Gama Institute to publish this opportunity on its site, without my email.",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "submitting": "Sending…",
+    "error": "Something went wrong. Please try again.",
+    "ok_title": "Thanks for sharing",
+    "ok_body": "The GAMA team will review the opportunity before publishing it.",
+    "close": "Close",
+    "errors": {
+      "required": "Required",
+      "email": "Invalid email",
+      "url": "Invalid link (start with https://)"
+    }
+  }
+}
