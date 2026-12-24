@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
 ### Changed
 
+- Home: the "chercheurs & collaborateurs" / "researchers & collaborators" figure now counts the people on the Team page by itself (9 today, shown as "09+") instead of a fixed "02+"
 - Header: Research Summaries and Opportunities are grouped under a "Communauté" / "Community" menu, each with a one-line description; in the mobile menu they appear under a "Communauté" heading
 - Privacy Policy: describes the opportunity sharing form (what it collects, that only the opportunity is published, never the sender's email, and how long it's kept)
 - WeekPaper: publishing an episode is now one entry at the top of `src/content/weekpaper/episodes.json`, for both languages, instead of four blocks in the two `weekpaper.json` files; the newest entry is the featured episode and the subject of the email alert, and a malformed entry fails the build with a list of what's wrong

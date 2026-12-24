@@ -31,6 +31,7 @@ export default function TeamPage() {
   const instructors  = team.section('instructors', lang)
   const staff        = team.section('staff', lang)
   // TODO: hidden pending real researchers/contributors — restore along with the RESEARCHERS and CONTRIBUTORS sections below
+  // (and add them to SHOWN_SECTIONS in @/content/team, which the home page counts)
   // const researchers  = team.section('researchers', lang)
   // const contributors = team.section('contributors', lang)
   const joinItems    = t('join.items',            { returnObjects: true }) as JoinItem[]

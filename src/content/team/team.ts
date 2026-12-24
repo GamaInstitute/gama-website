@@ -39,6 +39,8 @@ export type Member = {
 export type TeamCatalogue = {
   /** The section's members, in the file's order */
   section(section: TeamSection, lang: Lang): Member[]
+  /** How many different people the sections list (someone in two sections counts once) */
+  headcount(sections: readonly TeamSection[]): number
 }
 
 export function loadTeam(data: unknown): TeamCatalogue {
@@ -49,6 +51,7 @@ export function loadTeam(data: unknown): TeamCatalogue {
       const text = lang === 'en' ? en : fr
       return { ...facts, ...text, affiliation: text.affiliation ?? facts.affiliation }
     }),
+    headcount: list => new Set(list.flatMap(section => sections[section].map(m => m.name))).size,
   }
 }
 

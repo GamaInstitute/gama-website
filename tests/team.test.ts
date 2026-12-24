@@ -44,3 +44,10 @@ test('every kind of mistake is reported, and loadTeam refuses the data', () => {
     assert.throws(() => loadTeam(data), /team\.json/)
   }
 })
+
+test('headcount counts each person once across the sections asked for', () => {
+  const team = loadTeam({ ...sections([m('A'), m('B')]), instructors: [m('A'), m('C')], staff: [m('D')] })
+  assert.equal(team.headcount(['leadership', 'instructors']), 3)
+  assert.equal(team.headcount(['leadership', 'instructors', 'staff']), 4)
+  assert.equal(team.headcount([]), 0)
+})

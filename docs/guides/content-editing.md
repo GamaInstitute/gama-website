@@ -42,7 +42,7 @@ Several sections are arrays of objects in the JSON, one entry per card. To add, 
 
 | Section | File | Array path | Fields |
 |---|---|---|---|
-| Home: metrics bar | `home.json` | `metrics` | `value`, `label`, `caption`, `color` |
+| Home: metrics bar | `home.json` | `metrics` | `value`, `label`, `caption`, `color` (the researchers & collaborators tile has `"count": "team"` instead of `value`: it counts the people on the Team page by itself) |
 | Home: news cards | `home.json` | `news.items` | `tag`, `tagVariant`, `date`, `title`, `excerpt`, `link` |
 | Home: research areas | `home.json` | `research.areas` | `no`, `title`, `desc` |
 | Home: featured papers | `home.json` | `research.papers` | `tag`, `tagVariant`, `venue`, `title`, `excerpt`, `link` |
