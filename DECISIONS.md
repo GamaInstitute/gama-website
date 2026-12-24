@@ -188,6 +188,8 @@ When a supplied photo doesn't meet spec (e.g. a tall full-body portrait instead 
 
 **Why:** Validated summaries are read on the site itself (`/research-summaries/:id`), like articles on freeCodeCamp, rather than linked elsewhere. The listing data (title, author, axis, date, original publication) stays in `items[]` of `research.json`, which the list page already reads and which needs a translated title; the text, several hundred words with headings and tables, is Markdown in `src/content/research-summaries/<id>/en.md`, rendered by the D-19 renderer. Summaries are written in English (Publication Guidelines), so `fr.md` is optional and the French site falls back to the English text with a note. Pages are prerendered via vite-react-ssg's `getStaticPaths`, with ids read from `research.json`.
 
+**Update (2026-12-24):** the listing data moved out of `items[]` of both `research.json` files into `src/content/research-summaries/summaries.json`: one record per summary, the language-neutral facts once and a `fr`/`en` block for the title, description, bio and papers, read through `loadSummaries()` (`catalogue.ts`). Same pattern and reasons as the WeekPaper episodes (D-24): the facts were copied by hand in two files, the route's ids came from the French file alone, and a summary without its Markdown only failed at runtime; now the build fails.
+
 **Alternative considered:** one Markdown file per summary with all metadata in front matter, the list built from the files. One place per summary, but the list page would then have to load every text (or a build step would have to extract the front matter), and the French title would need its own field anyway.
 
 **Revisit when:** there are more than a few dozen summaries. The texts are imported eagerly into the summary page's chunk, so it grows with each one; switch to a non-eager `import.meta.glob` loaded in the route's `lazy`, or to a content collection.
@@ -199,6 +201,8 @@ When a supplied photo doesn't meet spec (e.g. a tall full-body portrait instead 
 **Alternative considered:** one neutral style for every topic tag, relying on the text alone. Calmer, but visitors lose the at-a-glance cue, and the brand palette has exactly five colours for the five topics.
 
 **Revisit when:** a sixth topic is added; the palette then needs a sixth colour that stays distinct from the others in both themes.
+
+**Update (2026-12-24):** the colours live in `src/constants/brand.ts` with the light-theme text shades (`TOPIC_TEXT_LIGHT`), and the newsletter emails read them from there instead of keeping a copy. `TopicTag`'s classes still spell the shades out, because Tailwind only generates classes it finds written in the source; `tests/brand.test.ts` fails when they differ from `brand.ts`.
 
 ## D-22. Browser-only state (saved language, theme, today's date) is applied after hydration, not during the first render
 
@@ -214,7 +218,26 @@ When a supplied photo doesn't meet spec (e.g. a tall full-body portrait instead 
 
 **Alternative considered:** a GitHub Actions cron every Thursday (decoupled from the deploy, but GitHub cron runs late and would fire even when no episode was published); a Cloudflare Worker cron (a second deployable just for this); pressing "Send" in the Resend dashboard each week (no code, but easy to forget and to get wrong). Per-language emails would need the language recorded at signup, which existing subscribers don't have.
 
+**Send rules (2026-12-24):** every decision of `scripts/newsletter.mjs` (which flags combine, staging only for tests, the 3-day window, missing secrets) is made by `planSend()` in `scripts/newsletter-plan.ts`, with the clock passed in, and covered by `tests/newsletter-plan.test.ts`; the script and the workflows only carry it out.
+
 **Links (2026-11-13):** every link and image in these emails points to the site, never straight to YouTube: an episode is `/week-paper#ep-N` (its card in the paginated grid, outlined), a summary `/research-summaries/<id>`. Links follow the environment that sends the email (`siteUrlFor`, `--env`); subscribers only ever get production links. The site has no page per episode; the anchor keeps old emails pointing at the right episode after it stops being featured.
 
 **Revisit when:** the signup form records each subscriber's language (then send one language per contact), or more than one email a week goes out (then a digest or a schedule may beat per-episode Broadcasts).
 
+## D-24. WeekPaper episodes live in one file for both languages, read through one catalogue module
+
+**Why:** Each episode used to be written four times: the `featured` block and an `episodes.items` entry, in both `weekpaper.json` files. The date, video, duration and topic were copied by hand, and three readers (the page, the alert, the recap) each worked out the episode number from a label string with their own regex. Nothing checked that the copies agreed, and the alert emails every subscriber. Now `src/content/weekpaper/episodes.json` holds one record per episode, with the language-neutral facts once and `fr`/`en` title and body. `src/content/weekpaper/episodes.ts` (`loadEpisodes`) derives the featured episode (the newest), the labels, the anchor and a month's episodes, and refuses a malformed file, which fails the build and `npm test`. It is import-free and erasable-only, so `functions/_lib/newsletter.ts` can import it under Node as well as in the Worker bundle; that file's old "no imports" rule became "only relative `.ts` imports of files under the same rules". This is an exception to "all copy in i18n JSON" (like D-19 and D-20): an episode's text sits with its facts so publishing is one edit.
+
+**Alternative considered:** keep the text in `weekpaper.json` and only move the facts out: an episode would then span three files instead of four blocks. Derive `featured` from `episodes.items[0]` without moving anything: still a copy per language.
+
+**Update (2026-12-24, later the same day):** each catalogue is now checked once per load and handed around loaded: `src/content/weekpaper/index.ts` (`episodes`) and `src/content/research-summaries/summaries.ts` (`summaries`) for the pages, `loadContent()` for the emails, which then render from catalogues instead of raw JSON. The checks both catalogues share (dates, topics, newest first) are in `src/content/checks.ts`. `routes.tsx` still reads the raw summary ids, to keep the checks out of the main bundle.
+
+**Revisit when:** episodes get a page of their own, or a CMS.
+
+## D-25. Team members live in one file for both languages, like the episodes
+
+**Why:** Every member was written twice, in `fr/team.json` and `en/team.json`, at the same array index. Only the role and bio differ between languages (and one affiliation, Concordia), yet a photo, a LinkedIn link or an affiliation had to be changed in both files, and a missing entry in one language left a blank card. `src/content/team/team.json` now holds one record per member per section: the facts once and a `fr`/`en` block for the role, the bio and, when its name is translated, the affiliation. `loadTeam()` (`team.ts`) checks it and gives each section in one language; the headings, hero and Join us cards stay in the `team` namespace. Same exception to "all copy in i18n JSON" as D-24, for the same reason. The members also left the main bundle (they were in a namespace loaded on every page).
+
+**Alternative considered:** one record per person, with sections listing ids (Dr. Foalem is in two sections). Fewer copies of a photo path, but a member then spans two places in the file and each section still needs its own role; not worth it for one person.
+
+**Revisit when:** members get pages of their own, or the same person appears in many sections.

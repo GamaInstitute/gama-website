@@ -2,7 +2,7 @@ import { useRef, useState, useMemo, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { makeContactFormSchema, type ContactFormPayload, type ContactSubject } from '@/types/contact'
+import { makeContactFormSchema, ContactSubject, type ContactFormPayload } from '@/types/contact'
 import { useTurnstileToken } from '@/hooks/useTurnstileToken'
 import { FormField } from './FormField'
 import { Button } from '@/components/ui/Button'
@@ -15,12 +15,15 @@ interface ContactFormProps {
 }
 
 export function ContactForm({ defaultSubject }: ContactFormProps) {
-  const { i18n } = useTranslation('common')
-  const lang = i18n.language?.startsWith('en') ? 'en' : 'fr'
+  const { t: tc, i18n } = useTranslation('common')
+  const t = (key: string) => tc(`contact_form.${key}`)
   const [formState, setFormState] = useState<FormState>('idle')
   const turnstileRef = useRef<HTMLDivElement>(null)
 
-  const schema = useMemo(() => makeContactFormSchema(lang), [lang])
+  const schema = useMemo(
+    () => makeContactFormSchema({ required: t('errors.required'), email: t('errors.email'), messageEmpty: t('errors.message_empty') }),
+    [i18n.language],
+  )
 
   const {
     register,
@@ -34,7 +37,7 @@ export function ContactForm({ defaultSubject }: ContactFormProps) {
 
   useEffect(() => {
     if (isSubmitted) trigger()
-  }, [lang, isSubmitted, trigger])
+  }, [i18n.language, isSubmitted, trigger])
 
   const getToken = useTurnstileToken(turnstileRef)
 
@@ -58,12 +61,10 @@ export function ContactForm({ defaultSubject }: ContactFormProps) {
     return (
       <div className="bg-surface border border-hairline rounded-lg p-[clamp(24px,3vw,36px)] text-center">
         <p className="font-display text-[1.4rem] font-semibold text-ink">
-          {lang === 'fr' ? 'Message envoyé ✓' : 'Message sent ✓'}
+          {t('success_title')}
         </p>
         <p className="text-ink-soft mt-2">
-          {lang === 'fr'
-            ? 'Merci ! Nous vous répondrons sous deux jours ouvrables.'
-            : 'Thank you! We\'ll reply within two business days.'}
+          {t('success_body')}
         </p>
       </div>
     )
@@ -76,37 +77,35 @@ export function ContactForm({ defaultSubject }: ContactFormProps) {
       noValidate
     >
       <h2 className="font-display text-[1.5rem] font-semibold text-ink mb-1.5">
-        {lang === 'fr' ? 'Écrivez-nous' : 'Send us a message'}
+        {t('title')}
       </h2>
       <p className="text-ink-soft mb-6">
-        {lang === 'fr'
-          ? 'Dites-nous comment nous pouvons vous aider.'
-          : 'Tell us how we can help.'}
+        {t('intro')}
       </p>
 
       <div className="grid grid-cols-2 gap-[18px] max-[620px]:grid-cols-1">
         <FormField
           id="fn"
-          label={lang === 'fr' ? 'Prénom' : 'First name'}
+          label={t('first_name')}
           type="text"
-          placeholder={lang === 'fr' ? 'Marie' : 'Marie'}
+          placeholder={t('first_name_placeholder')}
           error={errors.firstName?.message}
           {...register('firstName')}
         />
         <FormField
           id="ln"
-          label={lang === 'fr' ? 'Nom' : 'Last name'}
+          label={t('last_name')}
           type="text"
-          placeholder={lang === 'fr' ? 'Tremblay' : 'Smith'}
+          placeholder={t('last_name_placeholder')}
           error={errors.lastName?.message}
           {...register('lastName')}
         />
         <FormField
           id="em"
           as="input"
-          label={lang === 'fr' ? 'Courriel' : 'Email'}
+          label={t('email')}
           type="email"
-          placeholder={lang === 'fr' ? 'marie@exemple.com' : 'marie@example.com'}
+          placeholder={t('email_placeholder')}
           fullWidth
           error={errors.email?.message}
           {...register('email')}
@@ -114,25 +113,20 @@ export function ContactForm({ defaultSubject }: ContactFormProps) {
         <FormField
           id="sub"
           as="select"
-          label={lang === 'fr' ? 'Sujet' : 'Subject'}
+          label={t('subject')}
           fullWidth
           error={errors.subject?.message}
           {...register('subject')}
         >
-          <option value="research">{lang === 'fr' ? 'Collaboration de recherche' : 'Research collaboration'}</option>
-          <option value="supervision">{lang === 'fr' ? 'Supervision étudiante' : 'Student supervision'}</option>
-          <option value="university">{lang === 'fr' ? 'Partenariat universitaire' : 'University partnership'}</option>
-          <option value="industry">{lang === 'fr' ? 'Partenariat industriel' : 'Industry partnership'}</option>
-          <option value="training">{lang === 'fr' ? 'Formation & Cours' : 'Training & courses'}</option>
-          <option value="weekpaper">WeekPaper</option>
-          <option value="press">{lang === 'fr' ? 'Presse & Médias' : 'Press & media'}</option>
-          <option value="other">{lang === 'fr' ? 'Autre' : 'Other'}</option>
+          {ContactSubject.options.map(subject => (
+            <option key={subject} value={subject}>{t(`subjects.${subject}`)}</option>
+          ))}
         </FormField>
         <FormField
           id="msg"
           as="textarea"
-          label={lang === 'fr' ? 'Message' : 'Message'}
-          placeholder={lang === 'fr' ? 'Décrivez votre demande…' : 'Tell us about your request…'}
+          label={t('message')}
+          placeholder={t('message_placeholder')}
           fullWidth
           error={errors.message?.message}
           {...register('message')}
@@ -144,15 +138,13 @@ export function ContactForm({ defaultSubject }: ContactFormProps) {
 
       {formState === 'error' && (
         <p className="text-red-600 text-[0.9rem] mt-3">
-          {lang === 'fr' ? 'Une erreur est survenue. Réessayez.' : 'Something went wrong. Please try again.'}
+          {t('error')}
         </p>
       )}
 
       <div className="mt-[22px] flex items-center gap-4 flex-wrap">
         <Button type="submit" variant="accent" disabled={formState === 'submitting'}>
-          {formState === 'submitting'
-            ? (lang === 'fr' ? 'Envoi…' : 'Sending…')
-            : (lang === 'fr' ? 'Envoyer le message →' : 'Send message →')}
+          {formState === 'submitting' ? t('sending') : t('send')}
         </Button>
       </div>
 

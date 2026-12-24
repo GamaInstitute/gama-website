@@ -9,33 +9,9 @@ export const ANIM = {
   MODAL_DURATION: 0.2,
 } as const
 
-export const BRAND_GRADIENT = 'linear-gradient(110deg, #B56418 0%, #D8942A 28%, #8EA57A 54%, #2A8C8A 76%, #165C71 100%)'
-
-export const GRAD_STOPS = [
-  { offset: 0,   hex: '#B56418' },
-  { offset: 0.28, hex: '#D8942A' },
-  { offset: 0.54, hex: '#8EA57A' },
-  { offset: 0.76, hex: '#2A8C8A' },
-  { offset: 1,   hex: '#165C71' },
-] as const
-
-// One colour per research topic, taken from the brand gradient, so a topic looks the same
-// on every page (WeekPaper, Research Summaries, Training). TopicTag holds the text shades.
+// Gradient, topic colours and social links: in brand.ts, which the emails load too
+export { BRAND_GRADIENT, GRAD_STOPS, TOPIC_COLORS, TOPIC_TEXT_LIGHT, SOCIAL_LINKS } from './brand'
 export type { Topic }
-export const TOPIC_COLORS: Record<Topic, string> = {
-  ai:    '#B56418',
-  se:    '#D8942A',
-  cloud: '#8EA57A',
-  rai:   '#2A8C8A',
-  sec:   '#165C71',
-}
-
-export const SOCIAL_LINKS = {
-  linkedin: 'https://www.linkedin.com/company/gamainstitute',
-  facebook: 'https://www.facebook.com/profile.php?id=61592239571013',
-  youtube:  'https://www.youtube.com/@gamainstitut',
-  github:   'https://github.com/GamaInstitute',
-} as const
 
 export const CONTACT_EMAIL = {
   general: 'contact@gamainstitute.ca',

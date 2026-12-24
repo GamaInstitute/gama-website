@@ -1,0 +1,246 @@
+{
+  "leadership": [
+    {
+      "name": "Dr. Patrick Loic Foalem",
+      "photo": "/team/patrick-foalem.jpg",
+      "linkedin": "https://ca.linkedin.com/in/foalem",
+      "fr": {
+        "role": "Fondateur et Chercheur Principal",
+        "bio": "Docteur en génie logiciel de Polytechnique Montréal, spécialiste de l'ingénierie des systèmes d'apprentissage automatique et de la fiabilité des logiciels basés sur l'IA."
+      },
+      "en": {
+        "role": "Founder and Principal Research Scientist",
+        "bio": "PhD in software engineering from Polytechnique Montréal, specializing in machine learning systems engineering and AI software reliability."
+      }
+    },
+    {
+      "name": "Pr. Foutse Khomh",
+      "affiliation": "Polytechnique Montréal",
+      "photo": "/team/foutse-khomh.webp",
+      "linkedin": "https://ca.linkedin.com/in/khomh",
+      "fr": {
+        "role": "Conseiller Scientifique",
+        "bio": "Professeur titulaire en génie logiciel à Polytechnique Montréal et titulaire de la Chaire en IA Canada-CIFAR sur la fiabilité des systèmes d'apprentissage automatique."
+      },
+      "en": {
+        "role": "Scientific Advisor",
+        "bio": "Professor of software engineering at Polytechnique Montréal and Canada CIFAR AI Chair on trustworthy machine learning systems."
+      }
+    },
+    {
+      "name": "Pr. Mohammad Hamdaqa",
+      "affiliation": "Polytechnique Montréal",
+      "photo": "/team/mohammad-hamdaqa.webp",
+      "linkedin": "https://www.linkedin.com/in/hamdaqa/",
+      "fr": {
+        "role": "Conseiller Scientifique",
+        "bio": "Professeur à Polytechnique Montréal."
+      },
+      "en": {
+        "role": "Scientific Advisor",
+        "bio": "Professor at Polytechnique Montréal."
+      }
+    },
+    {
+      "name": "Pr. Heng Li",
+      "affiliation": "Polytechnique Montréal",
+      "photo": "/team/heng-li.webp",
+      "linkedin": "https://www.linkedin.com/in/heng-li-9b91611b/",
+      "fr": {
+        "role": "Conseiller Scientifique",
+        "bio": "Professeur à Polytechnique Montréal, travaille sur la performance et la fiabilité des systèmes logiciels modernes."
+      },
+      "en": {
+        "role": "Scientific Advisor",
+        "bio": "Professor at Polytechnique Montréal, working on the performance and reliability of modern software systems."
+      }
+    },
+    {
+      "name": "Pr. Emad Shihab",
+      "photo": "/team/emad-shihab.webp",
+      "linkedin": "https://www.linkedin.com/in/emad-shihab-8099523/",
+      "fr": {
+        "role": "Conseiller Scientifique",
+        "bio": "Professeur à l’Université Concordia, travaille sur la qualité logicielle.",
+        "affiliation": "Université Concordia"
+      },
+      "en": {
+        "role": "Scientific Advisor",
+        "bio": "Professor at Concordia University, working on software quality.",
+        "affiliation": "Concordia University"
+      }
+    }
+  ],
+  "instructors": [
+    {
+      "name": "Dr. Patrick Loic Foalem",
+      "photo": "/team/patrick-foalem.jpg",
+      "linkedin": "https://ca.linkedin.com/in/foalem",
+      "fr": {
+        "role": "Formateur"
+      },
+      "en": {
+        "role": "Instructor"
+      }
+    },
+    {
+      "name": "Dr. Dmytro Humeniuk",
+      "affiliation": "SkyReach Aerospace",
+      "photo": "/team/dmytro-humeniuk.webp",
+      "linkedin": "https://www.linkedin.com/in/dmytro-humeniuk-ai/",
+      "fr": {
+        "role": "Formateur"
+      },
+      "en": {
+        "role": "Instructor"
+      }
+    }
+  ],
+  "staff": [
+    {
+      "name": "Jordy Nouala",
+      "photo": "/team/jordy-nouala.webp",
+      "linkedin": "https://www.linkedin.com/in/jordy-nouala-b33a4b14a/",
+      "fr": {
+        "role": "Coordonnateur des Opérations"
+      },
+      "en": {
+        "role": "Operations Coordinator"
+      }
+    },
+    {
+      "name": "Armand Meppa",
+      "photo": "/team/armand-meppa.webp",
+      "linkedin": "https://www.linkedin.com/in/armand-meppa-482450216/",
+      "fr": {
+        "role": "Responsable Web"
+      },
+      "en": {
+        "role": "Web Lead"
+      }
+    },
+    {
+      "name": "Christian Ngatchou",
+      "photo": "/team/christian-ngatchou.webp",
+      "linkedin": "https://www.linkedin.com/in/christian-ngatchou/",
+      "fr": {
+        "role": "Responsable Éditorial"
+      },
+      "en": {
+        "role": "Editorial Lead"
+      }
+    }
+  ],
+  "researchers": [
+    {
+      "name": "J. Park",
+      "photo": "https://randomuser.me/api/portraits/men/2.jpg",
+      "fr": {
+        "role": "IA responsable",
+        "bio": "Alignement et gouvernance des modèles génératifs."
+      },
+      "en": {
+        "role": "Responsible AI",
+        "bio": "Alignment and governance of generative models."
+      }
+    },
+    {
+      "name": "L. Moreau",
+      "photo": "https://randomuser.me/api/portraits/women/3.jpg",
+      "fr": {
+        "role": "Génie logiciel",
+        "bio": "Méthodes formelles et vérification à grande échelle."
+      },
+      "en": {
+        "role": "Software engineering",
+        "bio": "Formal methods and verification at scale."
+      }
+    },
+    {
+      "name": "R. Singh",
+      "photo": "https://randomuser.me/api/portraits/men/3.jpg",
+      "fr": {
+        "role": "Infonuagique",
+        "bio": "Systèmes distribués et infrastructure de calcul pour l'IA."
+      },
+      "en": {
+        "role": "Cloud computing",
+        "bio": "Distributed systems and compute infrastructure for AI."
+      }
+    },
+    {
+      "name": "N. Haddad",
+      "photo": "https://randomuser.me/api/portraits/women/4.jpg",
+      "fr": {
+        "role": "Cybersécurité",
+        "bio": "Sécurité des chaînes logicielles et robustesse adverse."
+      },
+      "en": {
+        "role": "Cybersecurity",
+        "bio": "Software supply-chain security and adversarial robustness."
+      }
+    }
+  ],
+  "contributors": [
+    {
+      "name": "É. Dubois",
+      "photo": "https://randomuser.me/api/portraits/men/4.jpg",
+      "fr": {
+        "role": "Ingénieur en résidence"
+      },
+      "en": {
+        "role": "Engineer in residence"
+      }
+    },
+    {
+      "name": "K. Yamamoto",
+      "photo": "https://randomuser.me/api/portraits/women/5.jpg",
+      "fr": {
+        "role": "Doctorante invitée"
+      },
+      "en": {
+        "role": "Visiting PhD"
+      }
+    },
+    {
+      "name": "T. Bélanger",
+      "photo": "https://randomuser.me/api/portraits/men/5.jpg",
+      "fr": {
+        "role": "Contributeur open source"
+      },
+      "en": {
+        "role": "Open-source contributor"
+      }
+    },
+    {
+      "name": "M. Rossi",
+      "photo": "https://randomuser.me/api/portraits/women/6.jpg",
+      "fr": {
+        "role": "Ingénieure de recherche"
+      },
+      "en": {
+        "role": "Research engineer"
+      }
+    },
+    {
+      "name": "O. Nkemelu",
+      "photo": "https://randomuser.me/api/portraits/men/6.jpg",
+      "fr": {
+        "role": "Stagiaire de recherche"
+      },
+      "en": {
+        "role": "Research intern"
+      }
+    },
+    {
+      "name": "C. Gauthier",
+      "photo": "https://randomuser.me/api/portraits/women/7.jpg",
+      "fr": {
+        "role": "Coordination communauté"
+      },
+      "en": {
+        "role": "Community lead"
+      }
+    }
+  ]
+}

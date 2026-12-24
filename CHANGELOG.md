@@ -11,9 +11,25 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 - Newsletter: a monthly recap email, "Le mois en recherche" / "The Month in Research", sent to all subscribers from Actions → Newsletter (email `recap`): the month's infographic and links to each of that month's WeekPaper episodes. Sent once per month
 - Team: the leadership section is now the Comité de pilotage (steering committee), with three new Scientific Advisors, Pr. Mohammad Hamdaqa, Pr. Heng Li and Pr. Emad Shihab; a new Formateurs (instructors) section below it; team cards now show each member's university or organization under their name
 
+### Changed
+
+- WeekPaper: publishing an episode is now one entry at the top of `src/content/weekpaper/episodes.json`, for both languages, instead of four blocks in the two `weekpaper.json` files; the newest entry is the featured episode and the subject of the email alert, and a malformed entry fails the build with a list of what's wrong
+- Research Summaries: a published summary is one record in `src/content/research-summaries/summaries.json`, for both languages, instead of an entry in each `research.json`; a malformed record, or one without its `en.md` text, fails the build
+- Research Summary and WeekPaper submission forms: when the server refuses a file, the message now appears under that file's field, not only as a general error
+- Team: a member is one entry in `src/content/team/team.json`, for both languages, instead of an entry at the same position in each `team.json`; a malformed entry fails the build
+- `npm test` runs unit tests: episode data checks and the newsletter emails, compared with saved snapshots
+
 ### Fixed
 
+- Newsletter: the plain-text version of the welcome email now ends, like the other emails, with why the reader gets it (it only had the unsubscribe line)
+- Newsletter: `node scripts/newsletter.mjs <email> --test=` with an empty address is refused; it used to be read as no test address, which would have scheduled the email to every subscriber
+- Newsletter: the deploy job's alert step skips quietly when the Resend secrets are missing, before checking that the email's images are online, instead of failing on the images first
+- WeekPaper: a link with a malformed episode address (such as `/week-paper#ep-%E0`) no longer leaves the page blank; it shows the episodes as usual
 - Newsletter: people who subscribe on the site are now added to the newsletter's Resend segment, so they actually receive the newsletter emails
+
+### Security
+
+- Contact, newsletter and submission forms: when Cloudflare's Turnstile check can't be reached or gives an unreadable answer, the form is refused (403 `turnstile_failed`), and the reason is logged; it used to end in an unhandled error
 
 ## [1.2.0] - 2026-11-15
 

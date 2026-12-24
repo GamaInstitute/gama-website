@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { DOWNLOADS, publicUrl, type DownloadKey } from '@/constants'
+import type { Block, CalloutKind, MarkdownDoc } from './parseMarkdown'
 
 /*
  * Small Markdown renderer for the publication guidelines (src/content/publication-guidelines/).
@@ -20,24 +21,9 @@ import { DOWNLOADS, publicUrl, type DownloadKey } from '@/constants'
  * `#anchor` / `mailto:` → plain anchor, anything else opens in a new tab.
  */
 
-export type Heading = { id: string; text: string; level: 2 | 3 }
+export { parseMarkdown, slugify, type Heading, type MarkdownDoc } from './parseMarkdown'
 
 const LINK_CLS = 'font-semibold text-[var(--link)] underline underline-offset-2 decoration-[color-mix(in_srgb,currentColor_35%,transparent)] hover:decoration-current'
-
-export function slugify(text: string) {
-  return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-}
-
-function parseHeading(raw: string, level: 2 | 3): Heading {
-  const m = raw.match(/^(.*?)\s*\{#([\w-]+)\}\s*$/)
-  return m ? { text: m[1], id: m[2], level } : { text: raw, id: slugify(raw), level }
-}
-
-export function headings(md: string): Heading[] {
-  return md.split('\n')
-    .filter(l => l.startsWith('## ') || l.startsWith('### '))
-    .map(l => l.startsWith('## ') ? parseHeading(l.slice(3), 2) : parseHeading(l.slice(4), 3))
-}
 
 function MdLink({ href, children }: { href: string; children: ReactNode }) {
   if (href.startsWith('/')) return <Link to={href} className={LINK_CLS}>{children}</Link>
@@ -65,8 +51,6 @@ function Inline({ text }: { text: string }) {
   )
 }
 
-const cells = (row: string) => row.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim())
-
 // `compact` tones down the h2 for article pages (Research Summaries): no rule or large gap between parts.
 const H2_CLS = {
   guide:   'font-display font-semibold text-[1.75rem] tracking-[-0.02em] text-ink mt-20 pt-10 border-t border-hairline mb-1 scroll-mt-[96px] first:mt-0 first:pt-0 first:border-t-0',
@@ -74,7 +58,6 @@ const H2_CLS = {
 }
 
 // A rule must stand out from tips and examples: thicker accent border, stronger tint, an icon.
-type CalloutKind = 'note' | 'rule' | 'tip' | 'example'
 const CALLOUT_CLS: Record<CalloutKind, string> = {
   note:    'border-l-[3px] border-[var(--accent)] bg-[color:color-mix(in_srgb,var(--accent)_6%,transparent)]',
   rule:    'border border-l-[5px] border-[color:color-mix(in_srgb,var(--accent)_45%,transparent)] border-l-[color:var(--accent)] bg-[color:color-mix(in_srgb,var(--accent)_13%,transparent)]',
@@ -82,89 +65,41 @@ const CALLOUT_CLS: Record<CalloutKind, string> = {
   example: 'border-l-[3px] border-hairline-2 bg-bg-alt',
 }
 
-export function Markdown({ source, compact = false }: { source: string; compact?: boolean }) {
-  const lines = source.split('\n')
-  const out: ReactNode[] = []
-  let i = 0
-  const key = () => out.length
+/** Renders a parsed document (parseMarkdown), the same one the page's table of contents lists. */
+export function Markdown({ doc, compact = false }: { doc: MarkdownDoc; compact?: boolean }) {
+  return <>{doc.blocks.map((b, i) => <BlockView key={i} block={b} compact={compact} />)}</>
+}
 
-  while (i < lines.length) {
-    const line = lines[i]
-    const trimmed = line.trim()
-
-    if (!trimmed) { i++; continue }
-
-    if (trimmed.startsWith('```')) {
-      const code: string[] = []
-      i++
-      while (i < lines.length && !lines[i].trim().startsWith('```')) code.push(lines[i++])
-      i++
-      out.push(
-        <pre key={key()} className="mt-4 overflow-x-auto rounded-md border border-hairline bg-bg-alt px-4 py-3 text-[0.86rem] leading-[1.7] text-ink">
-          <code className="font-mono">{code.join('\n')}</code>
-        </pre>,
+function BlockView({ block: b, compact }: { block: Block; compact: boolean }) {
+  switch (b.type) {
+    case 'code':
+      return (
+        <pre className="mt-4 overflow-x-auto rounded-md border border-hairline bg-bg-alt px-4 py-3 text-[0.86rem] leading-[1.7] text-ink">
+          <code className="font-mono">{b.code}</code>
+        </pre>
       )
-      continue
-    }
-
-    if (trimmed.startsWith('## ')) {
-      const h = parseHeading(trimmed.slice(3), 2)
-      out.push(
-        <h2 key={key()} id={h.id} className={H2_CLS[compact ? 'compact' : 'guide']}>
-          <Inline text={h.text} />
-        </h2>,
+    case 'heading':
+      if (b.level === 2) return <h2 id={b.id} className={H2_CLS[compact ? 'compact' : 'guide']}><Inline text={b.text} /></h2>
+      if (b.level === 3) return <h3 id={b.id} className="font-display font-semibold text-[1.3rem] tracking-[-0.015em] text-ink mt-12 scroll-mt-[96px]"><Inline text={b.text} /></h3>
+      return <h4 className="font-display font-semibold text-[1.08rem] text-ink mt-8"><Inline text={b.text} /></h4>
+    case 'figure':
+      return (
+        <figure className="mt-6">
+          <img src={publicUrl(b.src)} alt={b.alt} width={b.width} height={b.height} loading="lazy" className="w-full h-auto rounded-md border border-hairline" />
+          {b.caption && <figcaption className="mt-2 text-[0.84rem] text-ink-muted"><Inline text={b.caption} /></figcaption>}
+        </figure>
       )
-      i++
-      continue
-    }
-
-    if (trimmed.startsWith('### ')) {
-      const h = parseHeading(trimmed.slice(4), 3)
-      out.push(
-        <h3 key={key()} id={h.id} className="font-display font-semibold text-[1.3rem] tracking-[-0.015em] text-ink mt-12 scroll-mt-[96px]">
-          <Inline text={h.text} />
-        </h3>,
-      )
-      i++
-      continue
-    }
-
-    if (trimmed.startsWith('#### ')) {
-      out.push(<h4 key={key()} className="font-display font-semibold text-[1.08rem] text-ink mt-8"><Inline text={trimmed.slice(5)} /></h4>)
-      i++
-      continue
-    }
-
-    const img = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)(?:\{(\d+)x(\d+)\})?$/)
-    if (img) {
-      const [, alt, src, caption, width, height] = img
-      out.push(
-        <figure key={key()} className="mt-6">
-          <img src={publicUrl(src)} alt={alt} width={width} height={height} loading="lazy" className="w-full h-auto rounded-md border border-hairline" />
-          {caption && <figcaption className="mt-2 text-[0.84rem] text-ink-muted"><Inline text={caption} /></figcaption>}
-        </figure>,
-      )
-      i++
-      continue
-    }
-
-    if (trimmed.startsWith('|')) {
-      const rows: string[][] = []
-      while (i < lines.length && lines[i].trim().startsWith('|')) {
-        if (!/^\|[\s:|-]*-[\s:|-]*\|$/.test(lines[i].trim())) rows.push(cells(lines[i]))
-        i++
-      }
-      const [head, ...body] = rows
-      out.push(
-        <div key={key()} className="mt-5 overflow-x-auto rounded-md border border-hairline">
+    case 'table':
+      return (
+        <div className="mt-5 overflow-x-auto rounded-md border border-hairline">
           <table className="w-full text-[0.92rem] border-collapse">
-            {head.some(Boolean) && (
+            {b.head.some(Boolean) && (
               <thead className="bg-bg-alt text-left">
-                <tr>{head.map((c, j) => <th key={j} className="px-4 py-2.5 font-semibold text-ink border-b border-hairline"><Inline text={c} /></th>)}</tr>
+                <tr>{b.head.map((c, j) => <th key={j} className="px-4 py-2.5 font-semibold text-ink border-b border-hairline"><Inline text={c} /></th>)}</tr>
               </thead>
             )}
             <tbody>
-              {body.map((r, j) => (
+              {b.body.map((r, j) => (
                 <tr key={j} className="border-b border-hairline last:border-b-0 align-top">
                   {/* The first column is a label: kept on one line when short, wrapped when it is a sentence */}
                   {r.map((c, k) => <td key={k} className={`px-4 py-2.5 ${k === 0 ? `font-semibold text-ink ${c.length <= 30 ? 'whitespace-nowrap' : 'min-w-[16ch]'}` : ''}`}><Inline text={c} /></td>)}
@@ -172,46 +107,26 @@ export function Markdown({ source, compact = false }: { source: string; compact?
               ))}
             </tbody>
           </table>
-        </div>,
+        </div>
       )
-      continue
-    }
-
-    if (trimmed.startsWith('> ')) {
-      const quote: string[] = []
-      while (i < lines.length && lines[i].trim().startsWith('>')) quote.push(lines[i++].trim().replace(/^>\s?/, ''))
-      const kind = (quote[0].match(/^\[!(rule|tip|example)\]\s*/)?.[1] ?? 'note') as CalloutKind
-      if (kind !== 'note') quote[0] = quote[0].replace(/^\[!\w+\]\s*/, '')
-      out.push(
-        <aside key={key()} className={`mt-6 rounded-md px-5 py-4 text-ink ${CALLOUT_CLS[kind]}`}>
-          {kind === 'rule' && (
+    case 'callout':
+      return (
+        <aside className={`mt-6 rounded-md px-5 py-4 text-ink ${CALLOUT_CLS[b.kind]}`}>
+          {b.kind === 'rule' && (
             <span aria-hidden="true" className="float-left mr-3 mt-[2px] grid place-items-center w-[22px] h-[22px] rounded-full bg-[var(--accent)] text-white text-[0.8rem] font-bold">!</span>
           )}
-          {quote.join('\n').split(/\n\s*\n/).map((p, j) => <p key={j} className="mt-2 first:mt-0"><Inline text={p.replace(/\n/g, ' ')} /></p>)}
-        </aside>,
+          {b.paragraphs.map((p, j) => <p key={j} className="mt-2 first:mt-0"><Inline text={p} /></p>)}
+        </aside>
       )
-      continue
-    }
-
-    if (/^(- |\d+\. )/.test(trimmed)) {
-      const ordered = /^\d+\. /.test(trimmed)
-      const items: string[] = []
-      while (i < lines.length && /^(- |\d+\. )/.test(lines[i].trim())) {
-        items.push(lines[i++].trim().replace(/^(- |\d+\. )/, ''))
-      }
-      const Tag = ordered ? 'ol' : 'ul'
-      out.push(
-        <Tag key={key()} className={`mt-3 pl-5 grid gap-1.5 ${ordered ? 'list-decimal marker:font-semibold' : 'list-disc'} marker:text-[var(--accent)]`}>
-          {items.map((it, j) => <li key={j}><Inline text={it} /></li>)}
-        </Tag>,
+    case 'list': {
+      const Tag = b.ordered ? 'ol' : 'ul'
+      return (
+        <Tag className={`mt-3 pl-5 grid gap-1.5 ${b.ordered ? 'list-decimal marker:font-semibold' : 'list-disc'} marker:text-[var(--accent)]`}>
+          {b.items.map((it, j) => <li key={j}><Inline text={it} /></li>)}
+        </Tag>
       )
-      continue
     }
-
-    const para: string[] = []
-    while (i < lines.length && lines[i].trim() && !/^(#{2,4} |```|\||> |- |\d+\. |!\[)/.test(lines[i].trim())) para.push(lines[i++].trim())
-    out.push(<p key={key()} className="mt-4"><Inline text={para.join(' ')} /></p>)
+    case 'paragraph':
+      return <p className="mt-4"><Inline text={b.text} /></p>
   }
-
-  return <>{out}</>
 }

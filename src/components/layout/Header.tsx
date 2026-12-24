@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { useTheme } from '@/hooks/useTheme'
 import { useScrolled } from '@/hooks/useScrolled'
 import { LS_KEYS } from '@/constants'
+import { toLang } from '@/types/lang'
 
 const NAV_ITEMS = [
   { key: 'home',      to: '/' },
@@ -65,7 +66,7 @@ export function Header() {
     try { localStorage.setItem(LS_KEYS.lang, lang) } catch (_) {}
   }
 
-  const currentLang = i18n.language?.startsWith('en') ? 'en' : 'fr'
+  const currentLang = toLang(i18n.language)
 
   return (
     <header

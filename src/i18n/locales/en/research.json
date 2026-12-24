@@ -46,36 +46,6 @@
     "sec": "Cybersecurity",
     "rai": "Responsible AI"
   },
-  "items": [
-    {
-      "id": "ai-teammates-se3",
-      "no": "RS. 1",
-      "axis": "se",
-      "title": "From AI coding assistants to AI teammates: is software engineering 3.0 already here?",
-      "description": "Research Summary of two papers: the vision of AI-native software engineering 3.0, and AIDev, 456,535 pull requests opened by autonomous coding agents on GitHub.",
-      "date_iso": "2026-11-06",
-      "author": "Patrick Loic Foalem",
-      "initials": "PF",
-      "color": "c1",
-      "bio": "Founder and Principal Research Scientist at GAMA Institute. PhD in software engineering and artificial intelligence from Polytechnique Montréal, specializing in machine learning systems engineering and AI software reliability.",
-      "photo": "/team/patrick-foalem.jpg",
-      "linkedin": "https://ca.linkedin.com/in/foalem",
-      "papers": [
-        {
-          "title": "Towards AI-Native Software Engineering (SE 3.0): A Vision and a Challenge Roadmap",
-          "authors": "Ahmed E. Hassan, Gustavo A. Oliva, Dayi Lin, Boyuan Chen, Zhen Ming (Jack) Jiang",
-          "venue": "arXiv preprint arXiv:2410.06107 [cs.SE], 2024",
-          "url": "https://arxiv.org/abs/2410.06107"
-        },
-        {
-          "title": "The Rise of AI Teammates in Software Engineering (SE) 3.0: How Autonomous Coding Agents Are Reshaping Software Engineering",
-          "authors": "Hao Li, Haoxiang Zhang, Ahmed E. Hassan (Queen's University)",
-          "venue": "arXiv preprint arXiv:2507.15003 [cs.SE], 2025",
-          "url": "https://arxiv.org/abs/2507.15003"
-        }
-      ]
-    }
-  ],
   "article": {
     "subscribe_h": "Get the next summaries",
     "subscribe_body": "New Research Summaries and the new WeekPaper episode every week, by email. Unsubscribe in one click.",
@@ -126,11 +96,11 @@
     "bio_ph": "E.g. master's student in computer science at Université de Montréal, working on RAG systems.",
     "bio_hint": "One or two sentences, shown with your summary.",
     "photo": "Photo (optional)",
-    "photo_hint": "JPG or PNG, 5 MB max. Shown with your summary.",
+    "photo_hint": "JPG or PNG, {{max}} max. Shown with your summary.",
     "paper_title": "Original paper title",
     "paper_url": "Link to the original paper",
     "summary": "Your summary",
-    "summary_hint": "Word document or PDF, 10 MB max, written following the",
+    "summary_hint": "Word document or PDF, {{max}} max, written following the",
     "summary_guide": "Publication Guidelines",
     "consent": "I accept the <terms>Terms of Use</terms> and the <privacy>Privacy Policy</privacy>. I confirm I wrote this summary and, if it is accepted, I authorize Gama Institute to publish it with my name, bio, institution and photo, under a CC BY 4.0 licence (<openaccess>Open Access Policy</openaccess>).",
     "cancel": "Cancel",
@@ -145,9 +115,9 @@
       "email": "Invalid email",
       "url": "Invalid link (start with https://)",
       "summary_type": "Upload a Word (.doc, .docx) or PDF document",
-      "summary_size": "The file is larger than 10 MB",
+      "summary_size": "The file is larger than {{max}}",
       "photo_type": "Upload a JPG or PNG image",
-      "photo_size": "The image is larger than 5 MB"
+      "photo_size": "The image is larger than {{max}}"
     }
   }
 }

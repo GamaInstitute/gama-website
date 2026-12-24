@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next'
 
 import { Eyebrow }        from '@/components/ui/Eyebrow'
 import { Button }         from '@/components/ui/Button'
-import { Markdown, headings } from '@/components/guides/Markdown'
+import { Markdown, parseMarkdown } from '@/components/guides/Markdown'
 import frSource           from '@/content/publication-guidelines/fr.md?raw'
 import enSource           from '@/content/publication-guidelines/en.md?raw'
+import { toLang } from '@/types/lang'
 
 // Both languages are bundled into this page's lazy chunk (a few KB gzipped), so
 // the SSG pass can render synchronously and the language toggle switches instantly.
@@ -27,9 +28,11 @@ function parse(raw: string): { meta: Meta; body: string } {
 
 export default function PublicationGuidelinesPage() {
   const { t, i18n } = useTranslation('common')
-  const lang = i18n.language?.startsWith('en') ? 'en' : 'fr'
+  const lang = toLang(i18n.language)
   const { meta, body } = parse(SOURCES[lang])
-  const toc = headings(body)
+  // Parsed once: the text and its table of contents
+  const doc = parseMarkdown(body)
+  const toc = doc.headings
 
   // Scrollspy: the last heading above the header line is the current one. The sidebar
   // follows it so the reader always sees where they are; on small screens, where the
@@ -119,7 +122,7 @@ export default function PublicationGuidelinesPage() {
             </nav>
 
             <article className="max-w-[72ch] text-ink-soft text-[1rem] leading-[1.7]">
-              <Markdown source={body} />
+              <Markdown doc={doc} />
 
               <div className="mt-16 p-[22px] rounded-lg border bg-ink border-ink dark:bg-surface-2 dark:border-hairline-2">
                 <p className="m-0 font-display font-semibold text-[1.15rem] text-white dark:text-ink">{t('guides.ready')}</p>

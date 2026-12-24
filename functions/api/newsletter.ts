@@ -1,12 +1,14 @@
 import { Resend } from 'resend'
 import type { PagesFunction } from '@cloudflare/workers-types'
-import { z } from 'zod'
-import { verifyTurnstile } from '../_lib/turnstile'
-import { renderWelcome, pickThumbnail, siteUrlFor, NEWSLETTER_SEGMENT_ID, type Content } from '../_lib/newsletter'
+import { turnstileFor } from '../_lib/turnstile'
+import { handleSignup, type SignupDeps } from '../_lib/signup'
+import { renderWelcome, pickThumbnail, siteUrlFor, featuredEpisode, loadContent, NEWSLETTER_SEGMENT_ID } from '../_lib/newsletter'
 import frWeekpaper from '../../src/i18n/locales/fr/weekpaper.json'
 import enWeekpaper from '../../src/i18n/locales/en/weekpaper.json'
 import frResearch  from '../../src/i18n/locales/fr/research.json'
 import enResearch  from '../../src/i18n/locales/en/research.json'
+import episodes    from '../../src/content/weekpaper/episodes.json'
+import summaries   from '../../src/content/research-summaries/summaries.json'
 
 interface Env {
   TURNSTILE_SECRET_KEY: string
@@ -23,95 +25,46 @@ interface Env {
   SITE_URL?: string
 }
 
-const schema = z.object({
-  email: z.string().email().max(254),
-  turnstileToken: z.string().min(1),
-})
-
-const content: Content = {
+// Checked once, when the Function loads
+const content = loadContent({
   fr: { weekpaper: frWeekpaper, research: frResearch },
   en: { weekpaper: enWeekpaper, research: enResearch },
-}
+  episodes,
+  summaries,
+})
 
-function json(data: unknown, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  })
-}
-
-// The welcome email is a single email, not a Broadcast, so it has no per-contact
-// unsubscribe link: it asks people to reply instead (unsubscribe: 'reply').
-/** Adds an existing contact to the newsletter segment. Already a member, or a failure: logged, never fails the signup. */
-async function addToSegment(resend: Resend, email: string, segmentId: string) {
-  const { error } = await resend.contacts.segments.add({ email, segmentId })
-  if (error) console.error('[newsletter] Could not add contact to segment', error)
-}
-
-async function sendWelcome(resend: Resend, env: Env, to: string, siteUrl: string) {
-  const thumbnailUrl = await pickThumbnail(content.fr.weekpaper.featured.video_url)
-  const email = renderWelcome(content, { siteUrl, thumbnailUrl, unsubscribe: 'reply', existing: false })
-  const replyTo = env.NEWSLETTER_REPLY_TO || env.EDITORIAL_EMAIL_TO
-  const { error } = await resend.emails.send({
-    from: env.NEWSLETTER_FROM || env.CONTACT_EMAIL_FROM,
-    to,
-    ...(replyTo ? { replyTo } : {}),
-    subject: email.subject,
-    html: email.html,
-    text: email.text,
-  })
-  if (error) console.error('[newsletter] Welcome email not sent', error)
-}
-
-export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
-  let body: unknown
-  try {
-    body = await request.json()
-  } catch {
-    return json({ error: 'invalid_json' }, 400)
-  }
-
-  const parsed = schema.safeParse(body)
-  if (!parsed.success) {
-    return json({ error: 'validation_failed', details: parsed.error.flatten() }, 422)
-  }
-
-  const ip = request.headers.get('CF-Connecting-IP') ?? ''
-  const verified = await verifyTurnstile(parsed.data.turnstileToken, env.TURNSTILE_SECRET_KEY, ip)
-  if (!verified) {
-    return json({ error: 'turnstile_failed' }, 403)
-  }
-
+/** The production adapter: Resend Contacts in the newsletter segment, and the welcome email. */
+function signupDeps(env: Env, siteUrl: string, waitUntil: (work: Promise<unknown>) => void): SignupDeps {
   const resend = new Resend(env.RESEND_API_KEY)
-  const email = parsed.data.email
-
-  // Every case answers the same `{ ok: true }`, so the form never reveals whether an
-  // address is already on the list. Behind it:
-  // - already subscribed: nothing to do, and no second welcome email;
-  // - had unsubscribed: this form is a new, explicit request, so subscribe them again;
-  // - unknown (or the lookup failed): create the contact, as before.
-  // Every signup also joins the newsletter segment, the one Broadcasts go to.
   const segmentId = NEWSLETTER_SEGMENT_ID
-  const { data: existing } = await resend.contacts.get({ email })
-
-  if (existing && !existing.unsubscribed) {
-    // Subscribed before the segment existed: add them now (no welcome email, they already had one)
-    await addToSegment(resend, email, segmentId)
-    return json({ ok: true })
+  return {
+    verifyTurnstile: turnstileFor(env),
+    findContact: async email => (await resend.contacts.get({ email })).data ?? null,
+    createContact: email => resend.contacts.create({ email, segments: [{ id: segmentId }] }),
+    resubscribe: email => resend.contacts.update({ email, unsubscribed: false }),
+    addToSegment: async email => {
+      const { error } = await resend.contacts.segments.add({ email, segmentId })
+      if (error) console.error('[newsletter] Could not add contact to segment', error)
+    },
+    // A single email, not a Broadcast, so it has no per-contact unsubscribe link:
+    // it asks people to reply instead (unsubscribe: 'reply').
+    sendWelcome: async to => {
+      const thumbnailUrl = await pickThumbnail(featuredEpisode(content).video_url)
+      const email = renderWelcome(content, { siteUrl, thumbnailUrl, unsubscribe: 'reply', existing: false })
+      const replyTo = env.NEWSLETTER_REPLY_TO || env.EDITORIAL_EMAIL_TO
+      const { error } = await resend.emails.send({
+        from: env.NEWSLETTER_FROM || env.CONTACT_EMAIL_FROM,
+        to,
+        ...(replyTo ? { replyTo } : {}),
+        subject: email.subject,
+        html: email.html,
+        text: email.text,
+      })
+      if (error) console.error('[newsletter] Welcome email not sent', error)
+    },
+    afterResponse: waitUntil,
   }
-
-  const { error } = existing
-    ? await resend.contacts.update({ email, unsubscribed: false })
-    : await resend.contacts.create({ email, segments: [{ id: segmentId }] })
-
-  if (error) {
-    console.error('[newsletter] Resend error', error)
-    return json({ error: 'subscribe_failed' }, 500)
-  }
-  if (existing) await addToSegment(resend, email, segmentId)
-
-  // After the response: a slow or failed welcome email never fails the signup
-  waitUntil(sendWelcome(resend, env, email, siteUrlFor(request.url, env.SITE_URL)))
-
-  return json({ ok: true })
 }
+
+export const onRequestPost: PagesFunction<Env> = ({ request, env, waitUntil }) =>
+  handleSignup(request, signupDeps(env, siteUrlFor(request.url, env.SITE_URL), waitUntil))

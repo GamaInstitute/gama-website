@@ -67,13 +67,11 @@ jobs:
       - name: Send
         run: |
           set -euo pipefail
+          # Only maps the inputs to flags: every rule (an empty test address is refused, --force
+          # only matters for a send, staging only for tests) is in scripts/newsletter-plan.ts
           ARGS=("$EMAIL" "--env=$SITE")
-          if [ "$MODE" = "test" ]; then
-            if [ -z "$TEST_TO" ]; then echo "Test mode needs an address in 'test_to'." >&2; exit 1; fi
-            ARGS+=("--test=$TEST_TO")
-          elif [ "$FORCE" = "true" ]; then
-            ARGS+=("--force")
-          fi
+          if [ "$MODE" = "test" ]; then ARGS+=("--test=$TEST_TO"); fi
+          if [ "$FORCE" = "true" ]; then ARGS+=("--force"); fi
           if [ -n "$RECAP" ]; then ARGS+=("--recap=$RECAP"); fi
           node scripts/newsletter.mjs "${ARGS[@]}"
         env:

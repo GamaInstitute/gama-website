@@ -9,17 +9,9 @@
     "link_youtube": "Watch on YouTube"
   },
   "featured": {
-    "ep": "Episode 10",
-    "tag": "Cybersecurity",
-    "topic": "sec",
-    "title": "Are you downloading a model, or running someone else's code?",
-    "body": "We look at MalHug, an approach that detects malicious code hidden in pre-trained models and dataset loading scripts. Depending on their format (Pickle, Keras Lambda layers), these artifacts can run code as soon as they are loaded. Monitoring an industrial Hugging Face mirror for over three months (705,991 models, 176,386 datasets), the study identified and confirmed 100 malicious artifacts: 91 models and 9 loading scripts.",
     "date_prefix": "Aired",
-    "date_iso": "2026-12-10",
-    "duration": "28:20",
     "cta": "Watch the episode",
-    "video_label": "Play featured episode",
-    "video_url": "https://youtu.be/4rmb9ZSft_c"
+    "video_label": "Play featured episode"
   },
   "episodes": {
     "eyebrow": "Recent episodes",
@@ -31,99 +23,7 @@
     "pagination_label": "Episode pages",
     "prev": "« Newer episodes",
     "next": "Older episodes »",
-    "filters_label": "Filter by topic",
-    "items": [
-      {
-        "no": "EP. 10",
-        "topic": "sec",
-        "tag": "Cybersecurity",
-        "title": "Are you downloading a model, or running someone else's code?",
-        "date_iso": "2026-12-10",
-        "duration": "28:20",
-        "video_url": "https://youtu.be/4rmb9ZSft_c"
-      },
-      {
-        "no": "EP. 9",
-        "topic": "rai",
-        "tag": "Responsible AI",
-        "title": "Every fairness test passes. Why is the system still unfair?",
-        "date_iso": "2026-11-26",
-        "duration": "29:07",
-        "video_url": "https://youtu.be/SMecwgP50zM"
-      },
-      {
-        "no": "EP. 8",
-        "topic": "rai",
-        "tag": "Responsible AI",
-        "title": "Can an AI spot what's missing from a GDPR contract?",
-        "date_iso": "2026-11-19",
-        "duration": "23:05",
-        "video_url": "https://youtu.be/LzBXFDzQXUg"
-      },
-      {
-        "no": "EP. 7",
-        "topic": "ai",
-        "tag": "AI",
-        "title": "Can an AI really debug like a developer?",
-        "date_iso": "2026-11-12",
-        "duration": "29:04",
-        "video_url": "https://youtu.be/np3TjkqV2JQ"
-      },
-      {
-        "no": "EP. 6",
-        "topic": "cloud",
-        "tag": "Cloud computing",
-        "title": "AI generates your cloud infrastructure: can you trust it?",
-        "date_iso": "2026-11-05",
-        "duration": "24:47",
-        "video_url": "https://youtu.be/eD7nbIhkRQ8"
-      },
-      {
-        "no": "EP. 5",
-        "topic": "sec",
-        "tag": "Cybersecurity",
-        "title": "When a simple prompt can attack your database",
-        "date_iso": "2026-10-29",
-        "duration": "31:27",
-        "video_url": "https://youtu.be/fc_XkwO7kCk"
-      },
-      {
-        "no": "EP. 4",
-        "topic": "rai",
-        "tag": "Responsible AI",
-        "title": "How do you build a responsible AI system?",
-        "date_iso": "2026-10-22",
-        "duration": "30:55",
-        "video_url": "https://youtu.be/yX2MjNb4Nbk"
-      },
-      {
-        "no": "EP. 3",
-        "topic": "ai",
-        "tag": "AI",
-        "title": "An AI that tests code and finds bugs on its own",
-        "date_iso": "2026-10-15",
-        "duration": "18:53",
-        "video_url": "https://youtu.be/nzcUWRwPWgg"
-      },
-      {
-        "no": "EP. 2",
-        "topic": "ai",
-        "tag": "AI",
-        "title": "Why AI-generated code is more dangerous than you think",
-        "date_iso": "2026-10-08",
-        "duration": "22:09",
-        "video_url": "https://youtu.be/kl2gaCSaAK8"
-      },
-      {
-        "no": "EP. 1",
-        "topic": "se",
-        "tag": "Software eng.",
-        "title": "Toward a new vision for software engineering",
-        "date_iso": "2026-10-01",
-        "duration": "23:31",
-        "video_url": "https://youtu.be/lFz45XSy_dk"
-      }
-    ]
+    "filters_label": "Filter by topic"
   },
   "filters": {
     "all": "All",
@@ -245,14 +145,14 @@
     "bio": "Short bio",
     "bio_hint": "A few sentences about your background and interests.",
     "photo": "Profile photo",
-    "photo_hint": "JPG or PNG, 5 MB max. Used in the video thumbnail, even if your face does not appear.",
+    "photo_hint": "JPG or PNG, {{max}} max. Used in the video thumbnail, even if your face does not appear.",
     "paper_title": "Original paper title",
     "paper_authors": "Authors",
     "paper_url": "Link to the paper",
     "video_url": "Link to the video",
     "video_hint": "Google Drive, OneDrive, Dropbox or WeTransfer. Presentation in French.",
     "slides": "Editable slides",
-    "slides_hint": "PowerPoint (.pptx), 15 MB max, made with the GAMA template, in English.",
+    "slides_hint": "PowerPoint (.pptx), {{max}} max, made with the GAMA template, in English.",
     "yt_title": "Proposed YouTube title",
     "yt_desc": "YouTube description (in French)",
     "yt_desc_hint": "The topic, what viewers will learn, the paper reference and link.",
@@ -280,9 +180,9 @@
       "email": "Invalid email",
       "url": "Invalid link (start with https://)",
       "slides_type": "Upload a PowerPoint file (.pptx or .ppt)",
-      "slides_size": "The file is larger than 15 MB",
+      "slides_size": "The file is larger than {{max}}",
       "photo_type": "Upload a JPG or PNG image",
-      "photo_size": "The image is larger than 5 MB"
+      "photo_size": "The image is larger than {{max}}"
     }
   }
 }

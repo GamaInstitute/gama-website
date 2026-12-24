@@ -36,7 +36,7 @@ Client-side validation happens first purely for fast feedback — the server-sid
 
 ## Scenario 2: Visitor subscribes to the newsletter
 
-Structurally identical to Scenario 1 — same Turnstile-then-Resend pattern, same shared `functions/_lib/turnstile.ts` helper — except it calls `resend.contacts.create({ email })` instead of sending an email, and there's no visible error message on failure (see [docs/pages/README.md](../pages/README.md#newsletter) for that specific gap). This endpoint gained Turnstile protection on 2026-09-09; before that it had no bot protection at all — see [11 — Risks and Technical Debt](11-risks-and-technical-debt.md) for the history.
+Structurally identical to Scenario 1 — same Turnstile-then-Resend pattern, same shared `functions/_lib/jsonForm.ts` intake and `functions/_lib/turnstile.ts` helper — except that it registers the address as a Resend Contact (looked up first: created in the newsletter segment, re-subscribed if it had unsubscribed, or only added to the segment if already subscribed) and then sends the welcome email after the response, except to someone already subscribed, and there's no visible error message on failure (see [docs/pages/README.md](../pages/README.md#newsletter) for that specific gap). This endpoint gained Turnstile protection on 2026-09-09; before that it had no bot protection at all — see [11 — Risks and Technical Debt](11-risks-and-technical-debt.md) for the history.
 
 ## Scenario 3: Visitor switches language
 

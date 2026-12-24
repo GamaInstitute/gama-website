@@ -11,7 +11,9 @@ import { Modal }          from '@/components/ui/Modal'
 import { SummaryForm }    from '@/components/research/SummaryForm'
 import { formatEpisodeDate } from '@/lib/formatDate'
 import { ResourceList, type ResourceItem } from '@/components/guides/ResourceList'
-import type { SummaryItem } from '@/content/research-summaries'
+// The catalogue alone, not '@/content/research-summaries', which bundles every summary's Markdown
+import { summaries as catalogue, type SummaryItem } from '@/content/research-summaries/summaries'
+import { toLang } from '@/types/lang'
 import { topicTagCls, NumberBadge } from '@/components/ui/Tag'
 import { Pagination }     from '@/components/ui/Pagination'
 
@@ -54,7 +56,8 @@ export default function ResearchSummariesPage() {
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
 
-  const items = t('items',                 { returnObjects: true }) as SummaryItem[]
+  const lang  = toLang(i18n.language)
+  const items = useMemo<SummaryItem[]>(() => catalogue.all(lang), [lang])
   const axes  = t('axes',                  { returnObjects: true }) as Record<string, string>
   const steps = t('hero.steps',            { returnObjects: true }) as string[]
   const files = t('contribute.files',      { returnObjects: true }) as ResourceItem[]
