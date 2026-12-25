@@ -11,6 +11,8 @@ export const ContactSubject = z.enum([
   'other',
 ])
 export type ContactSubject = z.infer<typeof ContactSubject>
+/** Each subject's label, in common.json contact_form.subjects (the form's options; the French one titles the email) */
+export type ContactSubjectLabels = Record<ContactSubject, string>
 
 // Full schema — used server-side (includes Turnstile token)
 export const contactSchema = z.object({
@@ -22,12 +24,11 @@ export const contactSchema = z.object({
   turnstileToken: z.string().min(1, 'Required'),
 })
 
-// Client form schema — localized messages, omits turnstileToken
-export function makeContactFormSchema(lang: 'fr' | 'en') {
-  const m = lang === 'fr'
-    ? { required: 'Requis', email: 'Courriel invalide', messageEmpty: 'Le message ne doit pas être vide' }
-    : { required: 'Required', email: 'Invalid email',   messageEmpty: 'Message should not be empty' }
+/** The schema's error messages, from common.json contact_form.errors */
+export type ContactFormMessages = { required: string; email: string; messageEmpty: string }
 
+// Client form schema: localized messages, omits turnstileToken. Same limits as contactSchema.
+export function makeContactFormSchema(m: ContactFormMessages) {
   return z.object({
     firstName: z.string().min(1, m.required).max(100),
     lastName:  z.string().min(1, m.required).max(100),

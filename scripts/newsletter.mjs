@@ -17,7 +17,11 @@
 //
 // Env: RESEND_API_KEY, NEWSLETTER_FROM ("Gama Institute <infolettre@…>"),
 //      optional NEWSLETTER_REPLY_TO, SITE_URL (overrides --env),
-//      SEND_AT (Resend schedule, default "in 1 hour" for alerts, "in 10 minutes" otherwise).
+//      SEND_AT (Resend schedule, default "in 10 minutes" for welcome-existing, "in 1 hour" otherwise).
+//
+// Every decision (which flags combine, which site, whether the alert is due, what's missing)
+// is made by planSend() in scripts/newsletter-plan.ts, tested in tests/newsletter-plan.test.ts.
+// This file only carries the plan out.
 //
 // Safe to re-run: each Broadcast is named after its content (weekpaper-ep-07,
 // welcome-existing-subscribers) and is never created twice. See DECISIONS.md D-23.
@@ -25,71 +29,44 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Resend } from 'resend'
-import { renderWeekpaperAlert, renderWelcome, renderMonthlyRecap, NEWSLETTER_SEGMENT_ID, pickThumbnail, recapEpisodes, recapImageUrl, SITE_URLS } from '../functions/_lib/newsletter.ts'
+import { renderWeekpaperAlert, renderWelcome, renderMonthlyRecap, NEWSLETTER_SEGMENT_ID, UNSUBSCRIBE_PLACEHOLDER, featuredEpisode, pickThumbnail, recapEpisodes, recapImageUrl, loadContent } from '../functions/_lib/newsletter.ts'
+import { planSend } from './newsletter-plan.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const MAX_EPISODE_AGE_DAYS = 3
-
-const args = process.argv.slice(2)
-const command = args.find(a => !a.startsWith('--'))
-const flag = name => args.some(a => a === `--${name}`)
-const option = name => args.find(a => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=')
-
-const env = process.env
-const testTo = option('test')
-const dryRun = flag('dry-run')
-// Environment the email's links and images point to: production (default) or staging
-const siteEnv = option('env') || 'production'
-if (!(siteEnv in SITE_URLS)) fail(`--env must be one of: ${Object.keys(SITE_URLS).join(', ')}`)
-const SITE_URL = (env.SITE_URL || SITE_URLS[siteEnv]).replace(/\/$/, '')
-// Subscribers only ever get production links: staging is for test emails and dry runs
-if (SITE_URL !== SITE_URLS.production && !testTo && !dryRun) {
-  fail(`A send to subscribers must use production links (got ${SITE_URL}). Use --test=<email> or --dry-run to try another environment.`)
-}
-console.log(`• Links and images: ${SITE_URL}`)
 
 function fail(msg) { console.error(`✗ ${msg}`); process.exit(1) }
 function readJson(rel) { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')) }
 
-const content = Object.fromEntries(['fr', 'en'].map(lang => [lang, {
-  weekpaper: readJson(`src/i18n/locales/${lang}/weekpaper.json`),
-  research:  readJson(`src/i18n/locales/${lang}/research.json`),
-}]))
+// Checked once: a malformed episodes.json or summaries.json stops here, naming the entry
+let content
+try { content = loadContent({
+  ...Object.fromEntries(['fr', 'en'].map(lang => [lang, {
+    weekpaper: readJson(`src/i18n/locales/${lang}/weekpaper.json`),
+    research:  readJson(`src/i18n/locales/${lang}/research.json`),
+  }])),
+  episodes: readJson('src/content/weekpaper/episodes.json'),
+  summaries: readJson('src/content/research-summaries/summaries.json'),
+}) } catch (e) { fail(e.message) }
 
-if (!['alert', 'recap', 'welcome-existing'].includes(command)) fail('Usage: node scripts/newsletter.mjs <alert|recap|welcome-existing> [--dry-run] [--test=<email>] [--force]')
-
-// Monthly recap (recap, or optional in welcome-existing): the images must be in public/email/recap/
-// and the month must have episodes. `recap` defaults to last month.
-const lastMonth = () => { const d = new Date(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7) }
-const recapMonth = option('recap') || (command === 'recap' ? lastMonth() : undefined)
-let recap
-if (recapMonth) {
-  if (command === 'alert') fail('--recap only applies to recap and welcome-existing')
-  if (!/^\d{4}-\d{2}$/.test(recapMonth)) fail('--recap must look like 2026-10')
-  recap = { month: recapMonth }
-  for (const lang of ['fr', 'en']) {
-    if (!fs.existsSync(path.join(ROOT, `public/email/recap/${recapMonth}-${lang}.jpg`))) fail(`Missing public/email/recap/${recapMonth}-${lang}.jpg`)
-  }
-  if (recapEpisodes(content, recap, 'fr').length === 0) fail(`No WeekPaper episode dated ${recapMonth} in weekpaper.json`)
-}
+// ── Decide (scripts/newsletter-plan.ts) ─────────────────────────────
+const plan = planSend({
+  argv: process.argv.slice(2),
+  env: process.env,
+  now: new Date(),
+  content,
+  recapImageExists: (month, lang) => fs.existsSync(path.join(ROOT, `public/email/recap/${month}-${lang}.jpg`)),
+})
+if (plan.siteUrl) console.log(`• Links and images: ${plan.siteUrl}`)
+if (plan.action === 'refuse') fail(plan.message)
+if (plan.action === 'skip') { console.log(`• ${plan.message}`); process.exit(0) }
+const { command, mode, siteUrl: SITE_URL, recap } = plan
 
 // ── Render ──────────────────────────────────────────────────────────
-const featured = content.fr.weekpaper.featured
-const thumbnailUrl = command === 'recap' ? null : await pickThumbnail(featured.video_url)
+const thumbnailUrl = command === 'recap' ? null : await pickThumbnail(featuredEpisode(content).video_url)
 const unsubscribe = 'broadcast'
-let email
-if (command === 'alert') {
-  const ageDays = (Date.now() - Date.parse(`${featured.date_iso}T00:00:00Z`)) / 86_400_000
-  if (!flag('force') && !dryRun && !testTo && (ageDays > MAX_EPISODE_AGE_DAYS || ageDays < -1)) {
-    console.log(`• Featured episode (${featured.ep}, ${featured.date_iso}) isn't new: ${ageDays.toFixed(1)} days old. No alert sent (use --force to override).`)
-    process.exit(0)
-  }
-  email = renderWeekpaperAlert(content, { siteUrl: SITE_URL, thumbnailUrl, unsubscribe })
-} else if (command === 'recap') {
-  email = renderMonthlyRecap(content, { siteUrl: SITE_URL, unsubscribe, recap })
-} else {
-  email = renderWelcome(content, { siteUrl: SITE_URL, thumbnailUrl, unsubscribe, existing: true, recap })
-}
+const email = command === 'alert' ? renderWeekpaperAlert(content, { siteUrl: SITE_URL, thumbnailUrl, unsubscribe })
+  : command === 'recap' ? renderMonthlyRecap(content, { siteUrl: SITE_URL, unsubscribe, recap })
+  : renderWelcome(content, { siteUrl: SITE_URL, thumbnailUrl, unsubscribe, existing: true, recap })
 console.log(`• ${email.name}: "${email.subject}"`)
 if (recap) console.log(`• Recap ${recap.month}: ${recapEpisodes(content, recap, 'fr').map(e => e.no).join(', ')}`)
 
@@ -106,11 +83,11 @@ for (const url of images) {
 }
 if (missingImages.length) {
   const msg = `Image(s) not reachable, they would show as broken in the email:\n  ${missingImages.join('\n  ')}`
-  if (dryRun || testTo) console.warn(`! ${msg}`)
+  if (!plan.imagesMustBeOnline) console.warn(`! ${msg}`)
   else fail(`${msg}\nDeploy the site first (or set SITE_URL), then send again.`)
 }
 
-if (dryRun) {
+if (mode === 'dry-run') {
   const out = path.join(ROOT, 'newsletter-out')
   fs.mkdirSync(out, { recursive: true })
   fs.writeFileSync(path.join(out, `${email.name}.html`), email.html)
@@ -120,25 +97,20 @@ if (dryRun) {
 }
 
 // ── Send ────────────────────────────────────────────────────────────
-const missing = ['RESEND_API_KEY', 'NEWSLETTER_FROM'].filter(k => !env[k])
-if (missing.length) {
-  if (flag('skip-if-unconfigured')) { console.log(`• Newsletter not configured (missing ${missing.join(', ')}). Skipping.`); process.exit(0) }
-  fail(`Missing environment variables: ${missing.join(', ')}`)
-}
-const resend = new Resend(env.RESEND_API_KEY)
-const replyTo = env.NEWSLETTER_REPLY_TO || undefined
+const resend = new Resend(process.env.RESEND_API_KEY)
+const { from, replyTo } = plan
 
-if (testTo) {
+if (mode === 'test') {
   // A plain email has no per-contact unsubscribe link: point it at the site instead
   const unsub = `${SITE_URL}/#newsletter-test-unsubscribe`
   const { data, error } = await resend.emails.send({
-    from: env.NEWSLETTER_FROM, to: testTo, replyTo,
+    from, to: plan.testTo, replyTo,
     subject: `[TEST] ${email.subject}`,
-    html: email.html.replaceAll('{{{RESEND_UNSUBSCRIBE_URL}}}', unsub),
-    text: email.text.replaceAll('{{{RESEND_UNSUBSCRIBE_URL}}}', unsub),
+    html: email.html.replaceAll(UNSUBSCRIBE_PLACEHOLDER, unsub),
+    text: email.text.replaceAll(UNSUBSCRIBE_PLACEHOLDER, unsub),
   })
   if (error) fail(`Resend refused the test email: ${error.message ?? JSON.stringify(error)}`)
-  console.log(`✓ Test sent to ${testTo} (${data.id}). No Broadcast created.`)
+  console.log(`✓ Test sent to ${plan.testTo} (${data.id}). No Broadcast created.`)
   process.exit(0)
 }
 
@@ -160,9 +132,9 @@ if (existing) {
   process.exit(0)
 }
 
-const scheduledAt = env.SEND_AT || (command === 'welcome-existing' ? 'in 10 minutes' : 'in 1 hour')
+const { scheduledAt } = plan
 const payload = {
-  name: email.name, from: env.NEWSLETTER_FROM, replyTo,
+  name: email.name, from, replyTo,
   subject: email.subject, html: email.html, text: email.text,
   send: true, scheduledAt,
 }

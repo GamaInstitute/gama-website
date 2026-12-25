@@ -18,7 +18,11 @@
     "about": "About",
     "training": "Training",
     "weekpaper": "WeekPaper",
+    "community": "Community",
     "research": "Research Summaries",
+    "research_desc": "Research explained by the community",
+    "opportunities": "Opportunities",
+    "opportunities_desc": "PhD, MSc, internships, postdoc, industry",
     "team": "Team",
     "contact": "Contact"
   },
@@ -32,6 +36,7 @@
     "training": "Training",
     "weekpaper": "WeekPaper",
     "research_summaries": "Research Summaries",
+    "opportunities": "Opportunities",
     "team": "Team",
     "careers": "Careers",
     "partners": "Partners",
@@ -61,6 +66,39 @@
     "consent_required": "You must accept to submit",
     "privacy_notice": "We use this information only to handle your request. It passes through our service providers Cloudflare and Resend, which may store it outside Quebec. Details and access rights: <privacy>Privacy Policy</privacy>.",
     "newsletter_notice": "By subscribing, you agree to receive emails from Gama Institute (new episodes and Institute news). Unsubscribe at any time. <privacy>Privacy Policy</privacy>."
+  },
+  "contact_form": {
+    "title": "Send us a message",
+    "intro": "Tell us how we can help.",
+    "first_name": "First name",
+    "first_name_placeholder": "Marie",
+    "last_name": "Last name",
+    "last_name_placeholder": "Smith",
+    "email": "Email",
+    "email_placeholder": "marie@example.com",
+    "subject": "Subject",
+    "subjects": {
+      "research": "Research collaboration",
+      "supervision": "Student supervision",
+      "university": "University partnership",
+      "industry": "Industry partnership",
+      "training": "Training & courses",
+      "weekpaper": "WeekPaper",
+      "press": "Press & media",
+      "other": "Other"
+    },
+    "message": "Message",
+    "message_placeholder": "Tell us about your request…",
+    "errors": {
+      "required": "Required",
+      "email": "Invalid email",
+      "message_empty": "Message should not be empty"
+    },
+    "error": "Something went wrong. Please try again.",
+    "send": "Send message →",
+    "sending": "Sending…",
+    "success_title": "Message sent ✓",
+    "success_body": "Thank you! We'll reply within two business days."
   },
   "legal": {
     "privacy": "Privacy Policy",

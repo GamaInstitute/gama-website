@@ -16,8 +16,13 @@ import { MailIcon } from '@/components/ui/icons'
 import { Reveal, revealContainer, revealItem } from '@/components/ui/Reveal'
 import { SOCIAL_LINKS, publicUrl } from '@/constants'
 import type { TagVariant }  from '@/types/course'
+import { team, SHOWN_SECTIONS } from '@/content/team'
 
-type Metric     = { value: string; label: string; caption: string; color: string }
+// "09+": two digits, like the other metrics
+const countLabel = (n: number) => `${String(n).padStart(2, '0')}+`
+
+// A metric shows `value`, or a number counted from the content: "team", the people on the Team page
+type Metric     = { value?: string; count?: 'team'; label: string; caption: string; color: string }
 type NewsItem   = { tag: string; tagVariant: string; date: string; title: string; excerpt: string; link: string; url?: string; icon?: string }
 type Area       = { no: string; title: string; desc: string }
 // TODO: hidden pending the dedicated Research page — restore along with the FEATURED PAPERS section below, or move there instead
@@ -102,7 +107,7 @@ export default function HomePage() {
               {metrics.map((m, i) => (
                 <motion.div key={i} variants={revealItem} className="flex flex-col gap-1">
                   <span className="w-2 h-2 rounded-full" style={{ background: m.color }} aria-hidden="true" />
-                  <strong className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-none text-ink mt-1">{m.value}</strong>
+                  <strong className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-none text-ink mt-1">{m.count === 'team' ? countLabel(team.headcount(SHOWN_SECTIONS)) : m.value}</strong>
                   <span className="text-ink text-[0.9rem] font-medium leading-snug">{m.label}</span>
                   <span className="text-ink-muted text-[0.78rem] leading-snug">{m.caption}</span>
                 </motion.div>

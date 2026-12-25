@@ -18,6 +18,8 @@ const variantCls: Record<TagVariant, string> = {
 
 // Tinted with TOPIC_COLORS; the text shades are darker (light theme) or lighter (dark theme)
 // versions of the same colour, chosen for at least 4.5:1 contrast on the tag background.
+// The light text shades must equal TOPIC_TEXT_LIGHT (src/constants/brand.ts), which the emails
+// use: Tailwind needs these classes written out, so tests/brand.test.ts checks they agree.
 const topicCls: Record<Topic, string> = {
   ai:    'text-[#8E4D11] bg-[rgba(181,100,24,.10)] border-[rgba(181,100,24,.28)] dark:text-[#F2995A] dark:bg-[rgba(181,100,24,.14)] dark:border-[rgba(242,153,90,.35)]',
   se:    'text-[#6B5A0A] bg-[rgba(216,148,42,.12)] border-[rgba(216,148,42,.38)] dark:text-[#E9C46A] dark:bg-[rgba(216,148,42,.12)] dark:border-[rgba(233,196,106,.35)]',

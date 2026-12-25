@@ -9,10 +9,11 @@ import { SectionWrapper } from '@/components/ui/SectionWrapper'
 import { Reveal, revealContainer, revealItem } from '@/components/ui/Reveal'
 import { MemberCard }     from '@/components/team/MemberCard'
 import type { ContactSubject } from '@/types/contact'
+import { team } from '@/content/team'
+import { toLang } from '@/types/lang'
 // TODO: hidden pending real researchers/contributors — restore along with the RESEARCHERS and CONTRIBUTORS sections below
 // import { AdvisorRow }     from '@/components/team/AdvisorRow'
 
-type Member    = { name: string; role: string; affiliation?: string; bio?: string; photo?: string; photoPosition?: string; linkedin?: string }
 type JoinItem  = { no: string; title: string; body: string; link: string }
 
 const JOIN_SUBJECTS: Record<string, ContactSubject> = {
@@ -22,14 +23,17 @@ const JOIN_SUBJECTS: Record<string, ContactSubject> = {
 }
 
 export default function TeamPage() {
-  const { t } = useTranslation('team')
+  const { t, i18n } = useTranslation('team')
+  const lang = toLang(i18n.language)
 
-  const leadership   = t('leadership.members',   { returnObjects: true }) as Member[]
-  const instructors  = t('instructors.members',  { returnObjects: true }) as Member[]
-  const staff        = t('staff.members',        { returnObjects: true }) as Member[]
+  // Members: src/content/team/team.json; section headings: the team locale namespace
+  const leadership   = team.section('leadership', lang)
+  const instructors  = team.section('instructors', lang)
+  const staff        = team.section('staff', lang)
   // TODO: hidden pending real researchers/contributors — restore along with the RESEARCHERS and CONTRIBUTORS sections below
-  // const researchers  = t('researchers.members',  { returnObjects: true }) as Member[]
-  // const contributors = t('contributors.members', { returnObjects: true }) as Member[]
+  // (and add them to SHOWN_SECTIONS in @/content/team, which the home page counts)
+  // const researchers  = team.section('researchers', lang)
+  // const contributors = team.section('contributors', lang)
   const joinItems    = t('join.items',            { returnObjects: true }) as JoinItem[]
 
   return (

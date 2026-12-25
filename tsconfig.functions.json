@@ -19,5 +19,5 @@
       "@/*": ["src/*"]
     }
   },
-  "include": ["functions", "src/types"]
+  "include": ["functions", "src/types", "scripts/newsletter-plan.ts"]
 }

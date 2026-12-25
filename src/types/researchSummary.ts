@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { FileSlot } from './submissionFiles.ts'
 
 // Submissions go out as Resend email attachments (see functions/api/research-summary.ts).
 // Resend caps a whole email at 40MB after base64 encoding, so these stay well under it.
@@ -33,7 +34,7 @@ export const aiDisclosureField = (msg: string) => z.string().trim().min(1, msg).
 export type FieldMessages = { required: string; email: string; url: string; consent: string }
 
 // Text fields + consent only — the two files travel alongside as multipart parts and are
-// checked against SUMMARY_FILE / PHOTO_FILE on both sides.
+// checked against RESEARCH_SUMMARY_FILES on both sides (fileProblem in submissionFiles.ts).
 export function makeResearchSummarySchema(m: FieldMessages) {
   return z.object({
     name:        z.string().trim().min(1, m.required).max(120),
@@ -72,3 +73,9 @@ export function isAllowedSummaryFile(file: { name: string; type: string }): bool
 export function isAllowedPhotoFile(file: { name: string; type: string }): boolean {
   return (PHOTO_FILE.types as readonly string[]).includes(file.type)
 }
+
+// The files of a Research Summary submission: the summary is required, the photo optional
+export const RESEARCH_SUMMARY_FILES: readonly FileSlot[] = [
+  { key: 'summary', required: true,  ...SUMMARY_FILE, isAllowed: isAllowedSummaryFile },
+  { key: 'photo',   required: false, ...PHOTO_FILE,   isAllowed: isAllowedPhotoFile },
+]

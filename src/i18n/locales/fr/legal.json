@@ -12,7 +12,7 @@
     },
     "eyebrow": "Légal",
     "title": "Politique de confidentialité",
-    "updated_iso": "2026-11-04",
+    "updated_iso": "2026-12-24",
     "intro": [
       "Gama Institute (« Gama », « nous ») respecte votre vie privée. Cette politique explique quels renseignements personnels nous recueillons sur gamainstitute.ca, pourquoi, avec qui nous les partageons, combien de temps nous les conservons et comment exercer vos droits.",
       "Elle s'appuie sur la Loi sur la protection des renseignements personnels dans le secteur privé du Québec (Loi 25) et, lorsqu'elle s'applique, sur la loi fédérale canadienne (LPRPDE)."
@@ -36,6 +36,7 @@
           "**Infolettre** : adresse courriel.",
           "**Proposition de Research Summary** : nom, courriel, établissement, profil LinkedIn (facultatif), courte biographie, photo (facultative), titre et lien de l'article, fichier de votre résumé, déclaration d'utilisation de l'IA.",
           "**Proposition WeekPaper** : nom, courriel, établissement, profil LinkedIn (facultatif), biographie, photo, informations sur l'article, lien vers votre vidéo (qui contient votre voix et, si vous le choisissez, votre image), diapositives, titre et description YouTube, préférence de publication, déclaration d'utilisation de l'IA.",
+          "**Partage d'une opportunité** : votre courriel et les informations sur l'opportunité (titre, organisation, lieu, catégorie, domaine, date limite, lien et description).",
           "**Données techniques** : adresse IP, type de navigateur et signaux techniques traités par Cloudflare pour héberger le site et détecter les robots (Turnstile). Nous ne les utilisons pas pour vous identifier ni pour vous profiler."
         ],
         "p_after": [
@@ -60,7 +61,7 @@
         "id": "consentement",
         "h": "Consentement",
         "p": [
-          "En envoyant un formulaire, vous consentez à l'utilisation de vos renseignements aux fins indiquées. Pour les propositions de Research Summary et WeekPaper, une case distincte, non cochée par défaut, recueille votre consentement explicite à la publication.",
+          "En envoyant un formulaire, vous consentez à l'utilisation de vos renseignements aux fins indiquées. Pour les propositions de Research Summary et WeekPaper et le partage d'une opportunité, une case distincte, non cochée par défaut, recueille votre consentement explicite à la publication.",
           "Vous pouvez retirer votre consentement en tout temps (voir [Vos droits](#droits)). Le retrait vaut pour l'avenir.",
           "Si vous avez moins de 14 ans, le consentement d'un parent ou d'un tuteur est requis avant de nous transmettre des renseignements."
         ]
@@ -69,7 +70,7 @@
         "id": "publication",
         "h": "Ce qui devient public",
         "p": [
-          "Si votre contribution est publiée, les éléments suivants deviennent publics : votre nom, votre biographie, votre établissement, votre photo et le contenu de la contribution. Pour WeekPaper, la vidéo (votre voix et, si vous l'avez choisi, votre image) est publiée sur YouTube et, selon votre préférence, partagée sur LinkedIn.",
+          "Si votre contribution est publiée, les éléments suivants deviennent publics : votre nom, votre biographie, votre établissement, votre photo et le contenu de la contribution. Pour WeekPaper, la vidéo (votre voix et, si vous l'avez choisi, votre image) est publiée sur YouTube et, selon votre préférence, partagée sur LinkedIn. Pour une opportunité partagée, seules les informations sur l'opportunité sont publiées, jamais votre courriel.",
           "Votre courriel n'est jamais publié. Une fois en ligne, un contenu peut être copié ou indexé par des tiers ; nous retirons nos propres publications sur demande, mais nous ne contrôlons pas ces copies."
         ]
       },
@@ -82,7 +83,7 @@
         "list": [
           "**Cloudflare, Inc.** (États-Unis) : hébergement du site, traitement des formulaires et protection anti-robots Turnstile.",
           "**Resend** (États-Unis) : acheminement des formulaires vers notre boîte courriel, gestion de la liste de l'infolettre et envoi de l'infolettre.",
-          "**Notre fournisseur de messagerie**, qui héberge les boîtes contact@gamainstitute.ca (formulaire de contact) et editoriale@gamainstitute.ca (propositions WeekPaper et Research Summaries) où arrivent les messages et les pièces jointes.",
+          "**Notre fournisseur de messagerie**, qui héberge les boîtes contact@gamainstitute.ca (formulaire de contact) et editoriale@gamainstitute.ca (propositions WeekPaper et Research Summaries, opportunités partagées) où arrivent les messages et les pièces jointes.",
           "**YouTube (Google)** : diffusion des épisodes WeekPaper. Le lecteur intégré ne se charge que lorsque vous cliquez sur Lecture, en mode de confidentialité renforcée. Dans l'infolettre, la miniature de l'épisode est chargée depuis les serveurs de YouTube à l'ouverture du courriel, comme toute image en ligne.",
           "**LinkedIn** : partage des épisodes, si vous l'avez choisi.",
           "**Google Drive, Wikimedia Commons et sites de partenaires** : certaines images (photos de l'équipe, logos) sont chargées depuis leurs serveurs ; votre navigateur leur transmet alors votre adresse IP, comme pour toute image en ligne."
@@ -99,6 +100,7 @@
           "**Messages de contact** : le temps de traiter votre demande, puis au plus 2 ans.",
           "**Infolettre** : jusqu'à votre désabonnement.",
           "**Propositions non retenues** : supprimées au plus tard 12 mois après notre décision.",
+          "**Opportunités publiées** : jusqu'à leur date limite, puis retirées du site ; le courriel de la personne qui l'a partagée est supprimé au plus tard 12 mois après notre décision.",
           "**Contributions publiées** : tant qu'elles sont en ligne, ou jusqu'à ce que vous demandiez leur retrait.",
           "**Données techniques** : selon les durées de conservation de Cloudflare."
         ],

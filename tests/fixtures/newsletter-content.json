@@ -1,0 +1,231 @@
+{
+ "fr": {
+  "weekpaper": {
+   "filters": {
+    "all": "Tous",
+    "ai": "IA",
+    "rai": "IA responsable",
+    "sec": "Cybersécurité",
+    "se": "Génie logiciel",
+    "cloud": "Infonuagique"
+   }
+  },
+  "research": {
+   "axes": {
+    "all": "Tous les axes",
+    "ai": "IA",
+    "se": "Génie logiciel",
+    "cloud": "Infonuagique",
+    "sec": "Cybersécurité",
+    "rai": "IA responsable"
+   }
+  }
+ },
+ "en": {
+  "weekpaper": {
+   "filters": {
+    "all": "All",
+    "ai": "AI",
+    "rai": "Responsible AI",
+    "sec": "Cybersecurity",
+    "se": "Software eng.",
+    "cloud": "Cloud computing"
+   }
+  },
+  "research": {
+   "axes": {
+    "all": "All areas",
+    "ai": "AI",
+    "se": "Software eng.",
+    "cloud": "Cloud computing",
+    "sec": "Cybersecurity",
+    "rai": "Responsible AI"
+   }
+  }
+ },
+ "episodes": [
+  {
+   "n": 10,
+   "date_iso": "2026-12-10",
+   "duration": "28:20",
+   "video_url": "https://youtu.be/4rmb9ZSft_c",
+   "topic": "sec",
+   "fr": {
+    "title": "Téléchargez-vous un modèle, ou exécutez-vous le code de quelqu'un d'autre ?",
+    "body": "Nous analysons MalHug, une approche qui détecte le code malveillant caché dans les modèles préentraînés et les scripts de chargement de datasets. Selon leur format (Pickle, couches Lambda de Keras), ces artefacts peuvent exécuter du code dès leur chargement. En surveillant plus de trois mois un miroir industriel de Hugging Face (705 991 modèles, 176 386 datasets), l'étude a identifié et validé 100 artefacts malveillants : 91 modèles et 9 scripts de chargement."
+   },
+   "en": {
+    "title": "Are you downloading a model, or running someone else's code?",
+    "body": "We look at MalHug, an approach that detects malicious code hidden in pre-trained models and dataset loading scripts. Depending on their format (Pickle, Keras Lambda layers), these artifacts can run code as soon as they are loaded. Monitoring an industrial Hugging Face mirror for over three months (705,991 models, 176,386 datasets), the study identified and confirmed 100 malicious artifacts: 91 models and 9 loading scripts."
+   }
+  },
+  {
+   "n": 9,
+   "date_iso": "2026-11-26",
+   "duration": "29:07",
+   "video_url": "https://youtu.be/SMecwgP50zM",
+   "topic": "rai",
+   "fr": {
+    "title": "Tous les tests d'équité passent. Pourquoi le système reste-t-il injuste ?"
+   },
+   "en": {
+    "title": "Every fairness test passes. Why is the system still unfair?"
+   }
+  },
+  {
+   "n": 8,
+   "date_iso": "2026-11-19",
+   "duration": "23:05",
+   "video_url": "https://youtu.be/LzBXFDzQXUg",
+   "topic": "rai",
+   "fr": {
+    "title": "Une IA peut-elle détecter ce qui manque dans un contrat RGPD ?"
+   },
+   "en": {
+    "title": "Can an AI spot what's missing from a GDPR contract?"
+   }
+  },
+  {
+   "n": 7,
+   "date_iso": "2026-11-12",
+   "duration": "29:04",
+   "video_url": "https://youtu.be/np3TjkqV2JQ",
+   "topic": "ai",
+   "fr": {
+    "title": "Une IA peut-elle vraiment déboguer comme un développeur ?"
+   },
+   "en": {
+    "title": "Can an AI really debug like a developer?"
+   }
+  },
+  {
+   "n": 6,
+   "date_iso": "2026-11-05",
+   "duration": "24:47",
+   "video_url": "https://youtu.be/eD7nbIhkRQ8",
+   "topic": "cloud",
+   "fr": {
+    "title": "L'IA génère votre infrastructure Cloud : peut-on lui faire confiance ?"
+   },
+   "en": {
+    "title": "AI generates your cloud infrastructure: can you trust it?"
+   }
+  },
+  {
+   "n": 5,
+   "date_iso": "2026-10-29",
+   "duration": "31:27",
+   "video_url": "https://youtu.be/fc_XkwO7kCk",
+   "topic": "sec",
+   "fr": {
+    "title": "Quand un simple prompt peut attaquer votre base de données"
+   },
+   "en": {
+    "title": "When a simple prompt can attack your database"
+   }
+  },
+  {
+   "n": 4,
+   "date_iso": "2026-10-22",
+   "duration": "30:55",
+   "video_url": "https://youtu.be/yX2MjNb4Nbk",
+   "topic": "rai",
+   "fr": {
+    "title": "Comment construire un système d'IA responsable ?"
+   },
+   "en": {
+    "title": "How do you build a responsible AI system?"
+   }
+  },
+  {
+   "n": 3,
+   "date_iso": "2026-10-15",
+   "duration": "18:53",
+   "video_url": "https://youtu.be/nzcUWRwPWgg",
+   "topic": "ai",
+   "fr": {
+    "title": "Une IA qui teste du code et découvre des bugs toute seule"
+   },
+   "en": {
+    "title": "An AI that tests code and finds bugs on its own"
+   }
+  },
+  {
+   "n": 2,
+   "date_iso": "2026-10-08",
+   "duration": "22:09",
+   "video_url": "https://youtu.be/kl2gaCSaAK8",
+   "topic": "ai",
+   "fr": {
+    "title": "Pourquoi le code généré par l'IA est plus dangereux qu'on le pense"
+   },
+   "en": {
+    "title": "Why AI-generated code is more dangerous than you think"
+   }
+  },
+  {
+   "n": 1,
+   "date_iso": "2026-10-01",
+   "duration": "23:31",
+   "video_url": "https://youtu.be/lFz45XSy_dk",
+   "topic": "se",
+   "fr": {
+    "title": "Vers une nouvelle vision du génie logiciel"
+   },
+   "en": {
+    "title": "Toward a new vision for software engineering"
+   }
+  }
+ ],
+ "summaries": [
+  {
+   "id": "ai-teammates-se3",
+   "n": 1,
+   "axis": "se",
+   "date_iso": "2026-11-06",
+   "author": "Patrick Loic Foalem",
+   "initials": "PF",
+   "color": "c1",
+   "photo": "/team/patrick-foalem.jpg",
+   "linkedin": "https://ca.linkedin.com/in/foalem",
+   "fr": {
+    "title": "Des assistants de codage IA aux coéquipiers IA : le génie logiciel 3.0 est-il déjà là ?",
+    "description": "Research Summary de deux articles : la vision du génie logiciel 3.0 natif de l'IA, et AIDev, 456 535 pull requests ouvertes par des agents de codage autonomes sur GitHub.",
+    "bio": "Fondateur et chercheur principal de GAMA Institute. Docteur en génie logiciel et intelligence artificielle de Polytechnique Montréal, spécialiste de l'ingénierie des systèmes d'apprentissage automatique et de la fiabilité des logiciels basés sur l'IA.",
+    "papers": [
+     {
+      "title": "Towards AI-Native Software Engineering (SE 3.0): A Vision and a Challenge Roadmap",
+      "authors": "Ahmed E. Hassan, Gustavo A. Oliva, Dayi Lin, Boyuan Chen, Zhen Ming (Jack) Jiang",
+      "venue": "Prépublication arXiv:2410.06107 [cs.SE], 2024",
+      "url": "https://arxiv.org/abs/2410.06107"
+     },
+     {
+      "title": "The Rise of AI Teammates in Software Engineering (SE) 3.0: How Autonomous Coding Agents Are Reshaping Software Engineering",
+      "authors": "Hao Li, Haoxiang Zhang, Ahmed E. Hassan (Université Queen's)",
+      "venue": "Prépublication arXiv:2507.15003 [cs.SE], 2025",
+      "url": "https://arxiv.org/abs/2507.15003"
+     }
+    ]
+   },
+   "en": {
+    "title": "From AI coding assistants to AI teammates: is software engineering 3.0 already here?",
+    "description": "Research Summary of two papers: the vision of AI-native software engineering 3.0, and AIDev, 456,535 pull requests opened by autonomous coding agents on GitHub.",
+    "bio": "Founder and Principal Research Scientist at GAMA Institute. PhD in software engineering and artificial intelligence from Polytechnique Montréal, specializing in machine learning systems engineering and AI software reliability.",
+    "papers": [
+     {
+      "title": "Towards AI-Native Software Engineering (SE 3.0): A Vision and a Challenge Roadmap",
+      "authors": "Ahmed E. Hassan, Gustavo A. Oliva, Dayi Lin, Boyuan Chen, Zhen Ming (Jack) Jiang",
+      "venue": "arXiv preprint arXiv:2410.06107 [cs.SE], 2024",
+      "url": "https://arxiv.org/abs/2410.06107"
+     },
+     {
+      "title": "The Rise of AI Teammates in Software Engineering (SE) 3.0: How Autonomous Coding Agents Are Reshaping Software Engineering",
+      "authors": "Hao Li, Haoxiang Zhang, Ahmed E. Hassan (Queen's University)",
+      "venue": "arXiv preprint arXiv:2507.15003 [cs.SE], 2025",
+      "url": "https://arxiv.org/abs/2507.15003"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,10 +1,11 @@
 # Team page
 
-_Last verified: 2026-12-14_
+_Last verified: 2026-12-24_
 
 - **Route:** `/team`
 - **File:** [src/pages/TeamPage.tsx](../../src/pages/TeamPage.tsx)
-- **i18n namespace:** `team` → [src/i18n/locales/{fr,en}/team.json](../../src/i18n/locales/fr/team.json)
+- **i18n namespace:** `team` → [src/i18n/locales/{fr,en}/team.json](../../src/i18n/locales/fr/team.json): headings, hero and Join us cards
+- **Members:** [src/content/team/team.json](../../src/content/team/team.json), one file for both languages, one array per section, read through `team.section(key, lang)` (`src/content/team/`, checked by `loadTeam()` in `team.ts`: a malformed entry fails the build and `npm test`)
 - **Shared components used:** see [README.md](README.md) for `PageHero`, `Reveal`/`revealContainer`/`revealItem`, `SectionWrapper`, `Eyebrow` — only what's specific to Team is covered below.
 
 Two of this page's five member-listing sections (Researchers, Contributors) are currently hidden. Read [Hidden sections](#hidden-sections--the-part-worth-understanding-first) before editing team data.
@@ -14,11 +15,11 @@ Two of this page's five member-listing sections (Researchers, Contributors) are 
 | # | Section | Anchor id | Live? | Component | Data |
 |---|---|---|---|---|---|
 | 1 | Hero | — | Yes | `PageHero` | `hero.*` |
-| 2 | Steering committee (Comité de pilotage) | — | Yes | `MemberCard` grid | `leadership.members[]` |
-| 2b | Instructors (Formateurs) | — | Yes | `MemberCard` grid | `instructors.members[]` |
-| 3 | Technical staff | — | Yes | `MemberCard` grid | `staff.members[]` |
-| 4 | Researchers | — | **No** (commented out) | `AdvisorRow` grid | `researchers.members[]` (placeholder data) |
-| 5 | Contributors | — | **No** (commented out) | `AdvisorRow` grid | `contributors.members[]` (placeholder data) |
+| 2 | Steering committee (Comité de pilotage) | — | Yes | `MemberCard` grid | `leadership[]` |
+| 2b | Instructors (Formateurs) | — | Yes | `MemberCard` grid | `instructors[]` |
+| 3 | Technical staff | — | Yes | `MemberCard` grid | `staff[]` |
+| 4 | Researchers | — | **No** (commented out) | `AdvisorRow` grid | `researchers[]` (placeholder data) |
+| 5 | Contributors | — | **No** (commented out) | `AdvisorRow` grid | `contributors[]` (placeholder data) |
 | 6 | Join us | `#join` | Yes | inline cards | `join.items[]` |
 
 ### 1. Hero
@@ -27,15 +28,15 @@ Standard `PageHero`, no page-specific behavior.
 
 ### 2. Steering committee (Comité de pilotage)
 
-`SectionWrapper alt`. A 3-column grid (collapsing to 2, then 1) of `MemberCard`s, `revealContainer`/`revealItem` staggered. Data: `leadership.members[]`, typed `{ name, role, affiliation?, bio?, photo?, photoPosition?, linkedin? }`. `affiliation` (university or organization) shows in small muted text right under the name; leave it out for members without one. The JSON key is still `leadership`, but the heading reads "Le comité de pilotage" / "The steering committee": the founder and the four Scientific Advisors. **`bio` is read into the data type but never actually rendered by `MemberCard`** — it's reserved for a possible future detail view/modal, not a bug in the current card.
+`SectionWrapper alt`. A 3-column grid (collapsing to 2, then 1) of `MemberCard`s, `revealContainer`/`revealItem` staggered. Data: `leadership` in `team.json`, each `{ name, affiliation?, photo?, photoPosition?, linkedin?, fr: { role, bio?, affiliation? }, en: { role, bio?, affiliation? } }`: the facts once, the role and bio per language. `affiliation` (university or organization) shows in small muted text right under the name; leave it out for members without one. Give it once at the top when it reads the same in both languages, or as `fr.affiliation` and `en.affiliation` when the name is translated ("Université Concordia" / "Concordia University"). The JSON key is still `leadership`, but the heading reads "Le comité de pilotage" / "The steering committee": the founder and the four Scientific Advisors. **`bio` is read into the data type but never actually rendered by `MemberCard`** — it's reserved for a possible future detail view/modal, not a bug in the current card.
 
 ### 2b. Instructors (Formateurs)
 
-`SectionWrapper` (no `alt`). Same grid, `MemberCard` and `Member` shape as the steering committee; data: `instructors.members[]`. A person can appear in both sections (Dr. Foalem does): each section has its own entry, with the `role` that fits that section ("Formateur" / "Instructor" here). There used to be a hidden Advisory board (`advisory.members`); it was removed on 2026-12-14 in favour of these two sections.
+`SectionWrapper` (no `alt`). Same grid, `MemberCard` and `Member` shape as the steering committee; data: `instructors` in `team.json`. A person can appear in both sections (Dr. Foalem does): each section has its own entry, with the `role` that fits that section ("Formateur" / "Instructor" here). There used to be a hidden Advisory board (`advisory.members`); it was removed on 2026-12-14 in favour of these two sections.
 
 ### 3. Technical staff
 
-`SectionWrapper alt` (backgrounds alternate: Steering committee alt, Instructors plain, Staff alt, Join plain). Same grid and `MemberCard` as Leadership; data: `staff.members[]`, same `Member` shape. Photos are 400×400 `.webp` in `public/team/`. To add someone, add an entry to `staff.members` in both locale files (the `role` is translated).
+`SectionWrapper alt` (backgrounds alternate: Steering committee alt, Instructors plain, Staff alt, Join plain). Same grid and `MemberCard` as Leadership; data: `staff` in `team.json`, same shape. Photos are 400×400 `.webp` in `public/team/`. To add someone, add an entry to `staff` in `team.json`, with the role in `fr` and `en`.
 
 ### 6. Join us
 
@@ -59,7 +60,7 @@ Standard `PageHero`, no page-specific behavior.
 
 Unlike Home or WeekPaper (where a hidden section is blocked on content that doesn't exist yet), Team's two hidden sections are in a different state — worth checking before assuming "just uncomment and fill in the JSON":
 
-| Section | Hook commented out? | JSX commented out? | Data in `team.json` today | Renders with |
+| Section | Hook commented out? | JSX commented out? | Data in `src/content/team/team.json` today | Renders with |
 |---|---|---|---|---|
 | Researchers | Yes | Yes | 4 entries present, but placeholder (generic single-initial names, `randomuser.me` stock photos) | `AdvisorRow` |
 | Contributors | Yes | Yes | 6 entries present, same kind of placeholder data | `AdvisorRow` |
@@ -68,7 +69,7 @@ Unlike Home or WeekPaper (where a hidden section is blocked on content that does
 1. Uncomment the `AdvisorRow` import.
 2. Uncomment both hooks (`researchers`, `contributors`).
 3. Uncomment both `SectionWrapper` JSX blocks (they sit together in one comment block — Researchers first without `alt`, Contributors second with it, preserving the alternating-background rhythm with Technical staff (alt) above and Join (plain) below — see `SectionWrapper`'s `alt` prop in [README.md](README.md)).
-4. **Replace the placeholder data first** — `researchers.members` and `contributors.members` in both locale files currently hold fake single-initial names with `randomuser.me` stock photos, not real people. Don't ship this section with that data live.
+4. **Replace the placeholder data first** — `researchers` and `contributors` in `src/content/team/team.json` currently hold fake single-initial names with `randomuser.me` stock photos, not real people. Don't ship this section with that data live.
 5. Once every placeholder `randomuser.me` photo is replaced with a real one, remove `https://randomuser.me` from the `img-src` directive in `public/_headers` — it's only there for these dev placeholders (see D-10 in [DECISIONS.md](../../DECISIONS.md)).
 
 ## Components specific to this page
@@ -91,6 +92,6 @@ The documented convention ([D-10 in DECISIONS.md](../../DECISIONS.md)) is: host 
 
 ## How-to recipes
 
-**Add a Leadership member:** add `{ name, role, bio?, photo?, photoPosition?, linkedin? }` to `leadership.members` in both locale files, same array index. No code change needed. Grid is `grid-cols-3` — an odd count leaves a gap in the last row, not auto-balanced, which is fine but worth expecting.
+**Add a Leadership member:** add `{ name, affiliation?, photo?, photoPosition?, linkedin?, fr: { role, bio?, affiliation? }, en: { role, bio?, affiliation? } }` to `leadership` in `src/content/team/team.json`. No code change needed. Grid is `grid-cols-3` — an odd count leaves a gap in the last row, not auto-balanced, which is fine but worth expecting.
 
 **Add a Join Us card:** add `{ no, title, body, link }` to `join.items` in both locale files, and add a matching entry to `JOIN_SUBJECTS` keyed by that same `no` string (see [Join us](#6-join-us) above) — otherwise the new card's contact link silently falls through to the generic `other` subject.

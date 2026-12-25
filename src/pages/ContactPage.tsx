@@ -5,10 +5,11 @@ import { ContactForm } from '@/components/forms/ContactForm'
 import { SectionWrapper } from '@/components/ui/SectionWrapper'
 import { CONTACT_EMAIL } from '@/constants'
 import { ContactSubject } from '@/types/contact'
+import { toLang } from '@/types/lang'
 
 export default function ContactPage() {
   const { t, i18n } = useTranslation('common')
-  const lang = i18n.language?.startsWith('en') ? 'en' : 'fr'
+  const lang = toLang(i18n.language)
   const [searchParams] = useSearchParams()
   const subjectParam = ContactSubject.safeParse(searchParams.get('subject'))
   const defaultSubject = subjectParam.success ? subjectParam.data : undefined

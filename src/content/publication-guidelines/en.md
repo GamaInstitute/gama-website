@@ -1,7 +1,7 @@
 ---
 title: GAMA Institute Publication Guidelines
-description: How to contribute to GAMA Institute: Research Summaries, research-based tutorials and GAMA WeekPaper presentations, how to find a paper, our editorial standards and our policy on generative AI.
-lead: Research Summaries, research-based tutorials and GAMA WeekPaper. What we publish, how to find a paper, the standards we apply, and how to use generative AI responsibly. Version 1.1, November 2026.
+description: How to contribute to GAMA Institute: Research Summaries (research-based tutorials included) and GAMA WeekPaper presentations, how to find a paper, our editorial standards and our policy on generative AI.
+lead: Research Summaries (research-based tutorials included) and GAMA WeekPaper. What we publish, how to find a paper, the standards we apply, and how to use generative AI responsibly. Version 1.1, November 2026.
 ---
 
 ## 1. Our mission and editorial principles {#introduction}

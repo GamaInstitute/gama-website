@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useReducer, useState } from 'react'
 import { Helmet }         from 'react-helmet-async'
 import { useTranslation } from 'react-i18next'
 import { motion }         from 'framer-motion'
@@ -19,17 +19,9 @@ import { ResourceList, type ResourceItem } from '@/components/guides/ResourceLis
 import { formatEpisodeDate, formatRelativeEpisodeDate } from '@/lib/formatDate'
 import { useHydrated } from '@/hooks/useHydrated'
 import { Pagination }     from '@/components/ui/Pagination'
-import type { Topic } from '@/constants'
-
-type EpisodeItem = {
-  no: string
-  topic: Topic
-  tag: string
-  title: string
-  date_iso: string
-  duration: string
-  video_url: string
-}
+import { episodes as catalogue, parseEpisodeAnchor, episodeAnchor, type Episode } from '@/content/weekpaper'
+import { episodeGrid, gridReducer, initialGridState } from '@/components/weekpaper/episodeGrid'
+import { toLang } from '@/types/lang'
 
 type FormatItem   = { label: string; value: string }
 type StepItem     = { title: string; desc: string }
@@ -41,10 +33,6 @@ type PlaylistItem = {
   duration: string
   icon: string
 }
-
-// Episodes listed in the grid, newest first. Older ones stay in weekpaper.json so their
-// links (/week-paper#ep-3, from past newsletter emails) still open them, as an archive box.
-const MAX_EPISODES = 10
 
 // Columns of the episode grid at each width; keep in sync with its grid-cols classes below
 const EPISODE_COLUMNS: [query: string, columns: number][] = [['(max-width: 560px)', 1], ['(max-width: 900px)', 2]]
@@ -68,11 +56,6 @@ function useEpisodeColumns(): { columns: number; ready: boolean } {
   return { columns, ready }
 }
 
-/** Address of one episode on this page: /week-paper#ep-7. Newsletter emails link here (episodeAnchor in functions/_lib/newsletter.ts). */
-export function episodeAnchor(no: string): string {
-  return `ep-${Number(no.match(/\d+/)?.[0] ?? 0)}`
-}
-
 export default function WeekPaperPage() {
   const { t, i18n } = useTranslation('weekpaper')
   // "il y a 3 jours" depends on today's date: the prerendered HTML (and so the hydration
@@ -86,24 +69,18 @@ export default function WeekPaperPage() {
   const closeSubmit = useCallback(() => setSubmitOpen(false), [])
 
   // Filter keys come from `filters` in weekpaper.json ('all' plus one per episode topic)
-  const [filter, setFilter] = useState('all')
-  const [page, setPage] = useState(1)
-  const episodes  = t('episodes.items',   { returnObjects: true }) as EpisodeItem[]
+  const lang = toLang(i18n.language)
+  const episodes  = catalogue.all(lang)
+  const featured  = catalogue.featured(lang)
   const filters   = t('filters',          { returnObjects: true }) as Record<string, string>
-  const recent  = episodes.slice(0, MAX_EPISODES)
-  const visible = recent.filter(ep => filter === 'all' || ep.topic === filter)
-  // Only topics that have a listed episode get a filter chip
-  const filterKeys = Object.keys(filters).filter(key => key === 'all' || recent.some(ep => ep.topic === key))
-  // Two rows of the grid per page: 3 columns → 6 episodes, 2 → 4, 1 → 2 (see EPISODE_COLUMNS)
+  // The grid's state and what it shows: src/components/weekpaper/episodeGrid.ts
+  const [grid, dispatch] = useReducer(gridReducer, initialGridState)
   const { columns, ready: columnsReady } = useEpisodeColumns()
-  const pageSize = columns * 2
-  const pageCount = Math.max(1, Math.ceil(visible.length / pageSize))
-  const current = Math.min(page, pageCount)
-  const pageEpisodes = visible.slice((current - 1) * pageSize, current * pageSize)
-  const card = (ep: EpisodeItem) => (
+  const { chips, matching, page, pageCount, pageEpisodes, archived, highlight } = episodeGrid(episodes, Object.keys(filters), grid, columns)
+  const card = (ep: Episode) => (
     <EpisodeCard
       no={ep.no}
-      tag={ep.tag}
+      tag={filters[ep.topic]}
       topic={ep.topic}
       title={ep.title}
       date={airDate(ep.date_iso)}
@@ -116,47 +93,39 @@ export default function WeekPaperPage() {
     />
   )
   function goToPage(n: number) {
-    setPage(n)
+    dispatch({ type: 'page', page: n })
     document.getElementById('episodes')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  // Link to one episode (/week-paper#ep-7, used by the newsletter): show all episodes, open the
-  // page of the grid that holds it, scroll to its card and highlight it.
-  const [target, setTarget] = useState<string | null>(null)
-  const [pendingScroll, setPendingScroll] = useState(false)
+  // Link to one episode (/week-paper#ep-7, used by the newsletter)
   useEffect(() => {
     const readHash = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1))
-      if (!/^ep-\d+$/.test(id)) return
-      setTarget(id); setFilter('all'); setPendingScroll(true)
+      const n = parseEpisodeAnchor(window.location.hash)
+      if (n !== null) dispatch({ type: 'follow', n })
     }
     readHash()
     window.addEventListener('hashchange', readHash)
     return () => window.removeEventListener('hashchange', readHash)
   }, [])
+  // Open the page that holds the target: when a link is followed or the page size changes,
+  // not on every render, so the reader can still change page
   useEffect(() => {
-    if (!target || !columnsReady) return
-    const i = recent.findIndex(ep => episodeAnchor(ep.no) === target)
-    if (i >= 0) setPage(Math.floor(i / pageSize) + 1)
-    // Only when a link is followed or the page size changes, so the reader can still change page
+    if (columnsReady) dispatch({ type: 'place', episodes, columns })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [target, columnsReady, pageSize])
-  const archived = target && !recent.some(ep => episodeAnchor(ep.no) === target)
-    ? episodes.find(ep => episodeAnchor(ep.no) === target) ?? null
-    : null
+  }, [grid.target, columnsReady, columns])
   function leaveArchive() {
-    setTarget(null)
+    dispatch({ type: 'leave-archive' })
     // Drop #ep-N from the address, so a reload shows the recent episodes
     window.history.replaceState(null, '', window.location.pathname + window.location.search)
     document.getElementById('episodes')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
   useEffect(() => {
-    if (!pendingScroll || !columnsReady || !target) return
-    const el = document.getElementById(target)
+    if (!grid.scrollPending || !columnsReady || grid.target === null) return
+    const el = document.getElementById(episodeAnchor(grid.target))
     if (!el) return
     el.scrollIntoView({ block: 'center' })
-    setPendingScroll(false)
-  }, [pendingScroll, columnsReady, target, current])
+    dispatch({ type: 'scrolled' })
+  }, [grid.scrollPending, columnsReady, grid.target, page])
   const playlists = t('playlists.items',  { returnObjects: true }) as PlaylistItem[]
   const format    = t('contribute.format',    { returnObjects: true }) as FormatItem[]
   const structure = t('contribute.structure', { returnObjects: true }) as StepItem[]
@@ -189,29 +158,29 @@ export default function WeekPaperPage() {
             <Reveal className="grid grid-cols-[1fr_1fr] gap-[clamp(28px,4vw,56px)] items-start max-[840px]:grid-cols-1">
               <VideoPlayer
                 label={t('featured.video_label')}
-                url={t('featured.video_url')}
-                duration={t('featured.duration')}
+                url={featured.video_url}
+                duration={featured.duration}
                 placeholder={tCommon('video_placeholder')}
                 gradient
               />
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Tag variant="copper">{t('featured.ep')}</Tag>
-                  <TopicTag topic={t('featured.topic') as Topic}>{t('featured.tag')}</TopicTag>
+                  <Tag variant="copper">{featured.label}</Tag>
+                  <TopicTag topic={featured.topic}>{filters[featured.topic]}</TopicTag>
                 </div>
                 <h2 className="font-display font-semibold text-[clamp(1.5rem,2.4vw,2.1rem)] tracking-[-0.02em] text-ink m-0">
-                  {t('featured.title')}
+                  {featured.title}
                 </h2>
-                <p className="text-ink-soft text-base leading-[1.6] m-0">{t('featured.body')}</p>
+                <p className="text-ink-soft text-base leading-[1.6] m-0">{featured.body}</p>
                 <DateWithTooltip
-                  dateTime={t('featured.date_iso')}
-                  full={formatEpisodeDate(t('featured.date_iso'), i18n.language)}
+                  dateTime={featured.date_iso}
+                  full={formatEpisodeDate(featured.date_iso, i18n.language)}
                   className="text-ink-muted text-[0.85rem] self-start"
                 >
-                  {t('featured.date_prefix')} {airDate(t('featured.date_iso'))}
+                  {t('featured.date_prefix')} {airDate(featured.date_iso)}
                 </DateWithTooltip>
                 <div className="pt-1">
-                  <Button as="a" href={t('featured.video_url')} target="_blank" rel="noopener noreferrer" variant="accent">
+                  <Button as="a" href={featured.video_url} target="_blank" rel="noopener noreferrer" variant="accent">
                     {t('featured.cta')} <span aria-hidden="true">→</span>
                   </Button>
                 </div>
@@ -233,13 +202,13 @@ export default function WeekPaperPage() {
 
               {/* Filter chips */}
               <div role="group" aria-label={t('episodes.filters_label')} className="flex flex-wrap gap-2">
-                {filterKeys.map(key => (
+                {chips.map(key => (
                   <button
                     key={key}
-                    onClick={() => { setFilter(key); setPage(1); setTarget(null) }}
-                    aria-pressed={filter === key}
+                    onClick={() => dispatch({ type: 'filter', key })}
+                    aria-pressed={grid.filter === key}
                     className={`px-[0.9em] py-[0.45em] rounded-pill text-[0.85rem] font-medium border transition-colors ${
-                      filter === key
+                      grid.filter === key
                         ? 'bg-ink text-bg border-ink'
                         : 'border-hairline-2 text-ink-soft hover:border-ink-soft'
                     }`}
@@ -252,7 +221,7 @@ export default function WeekPaperPage() {
 
             {/* A link to an episode no longer listed (/week-paper#ep-3) shows it here, outlined */}
             {archived && (
-              <div id={episodeAnchor(archived.no)} className="mb-[clamp(28px,3vw,40px)] p-[clamp(18px,2.5vw,28px)] rounded-xl border border-hairline bg-surface scroll-mt-[96px] outline outline-2 outline-offset-4 outline-[var(--accent)]">
+              <div id={archived.anchor} className="mb-[clamp(28px,3vw,40px)] p-[clamp(18px,2.5vw,28px)] rounded-xl border border-hairline bg-surface scroll-mt-[96px] outline outline-2 outline-offset-4 outline-[var(--accent)]">
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-[18px]">
                   <p className="m-0 text-[0.76rem] font-bold tracking-[0.13em] uppercase text-[var(--accent-ink)]">{t('episodes.archive_label')}</p>
                   <button type="button" onClick={leaveArchive} className="text-[0.88rem] font-semibold text-[var(--link)] hover:underline">
@@ -263,9 +232,9 @@ export default function WeekPaperPage() {
               </div>
             )}
 
-            {visible.length > 0 ? (
+            {matching.length > 0 ? (
               <motion.div
-                key={`${filter}-${current}`}
+                key={`${grid.filter}-${page}`}
                 className="grid grid-cols-3 auto-rows-fr gap-[clamp(18px,2.5vw,32px)] max-[900px]:grid-cols-2 max-[560px]:grid-cols-1"
                 variants={revealContainer}
                 initial="hidden"
@@ -274,10 +243,10 @@ export default function WeekPaperPage() {
               >
                 {pageEpisodes.map(ep => (
                   <motion.div
-                    key={ep.no}
-                    id={episodeAnchor(ep.no)}
+                    key={ep.n}
+                    id={ep.anchor}
                     variants={revealItem}
-                    className={`h-full rounded-lg scroll-mt-[96px] ${episodeAnchor(ep.no) === target ? 'outline outline-2 outline-offset-4 outline-[var(--accent)]' : ''}`}
+                    className={`h-full rounded-lg scroll-mt-[96px] ${ep.n === highlight ? 'outline outline-2 outline-offset-4 outline-[var(--accent)]' : ''}`}
                   >
                     {card(ep)}
                   </motion.div>
@@ -288,7 +257,7 @@ export default function WeekPaperPage() {
             )}
 
             <Pagination
-              page={current}
+              page={page}
               pageCount={pageCount}
               onChange={goToPage}
               labels={{ nav: t('episodes.pagination_label'), prev: t('episodes.prev'), next: t('episodes.next') }}

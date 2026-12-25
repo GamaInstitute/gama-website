@@ -7,9 +7,10 @@ import { useOpenNewsletter } from '@/components/newsletter/NewsletterProvider'
 import { TopicTag, NumberBadge } from '@/components/ui/Tag'
 import { LinkedInIcon }   from '@/components/ui/icons'
 import { Avatar }         from '@/components/team/Avatar'
-import { Markdown, headings } from '@/components/guides/Markdown'
+import { Markdown, parseMarkdown } from '@/components/guides/Markdown'
 import { formatEpisodeDate } from '@/lib/formatDate'
-import { summaryText, type SummaryItem } from '@/content/research-summaries'
+import { summaries, summaryText } from '@/content/research-summaries'
+import { toLang } from '@/types/lang'
 
 const BACK_CLS = 'inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-ink-muted hover:text-ink transition-colors'
 
@@ -18,12 +19,13 @@ export default function ResearchSummaryPage() {
   const { id = '' } = useParams()
   const { t, i18n } = useTranslation('research')
   const openNewsletter = useOpenNewsletter()
-  const lang = i18n.language?.startsWith('en') ? 'en' : 'fr'
+  const lang = toLang(i18n.language)
 
-  const items = t('items', { returnObjects: true }) as SummaryItem[]
   const axes  = t('axes',  { returnObjects: true }) as Record<string, string>
-  const item  = items.find(it => it.id === id)
+  const item  = summaries.get(id, lang)
   const text  = item && summaryText(item.id, lang)
+  // Parsed once: the article and its table of contents
+  const doc   = text ? parseMarkdown(text.source) : null
 
   const back = (
     <Link to="/research-summaries#summaries" className={BACK_CLS}>
@@ -31,7 +33,7 @@ export default function ResearchSummaryPage() {
     </Link>
   )
 
-  if (!item || !text) {
+  if (!item || !text || !doc) {
     return (
       <main id="main" className="wrap py-[clamp(52px,7vw,96px)]">
         {back}
@@ -125,7 +127,7 @@ export default function ResearchSummaryPage() {
             <nav aria-label={t('article.toc')} className="mb-10 p-[22px] rounded-lg border border-hairline bg-surface">
               <p className="text-[0.72rem] font-bold tracking-[0.13em] uppercase text-ink-muted mb-3">{t('article.toc')}</p>
               <ol lang={text.lang} className="list-none m-0 p-0 grid gap-1.5 text-[0.92rem]">
-                {headings(text.source).map(h => (
+                {doc.headings.map(h => (
                   <li key={h.id} className={h.level === 3 ? 'pl-4' : ''}>
                     <a href={`#${h.id}`} className="font-semibold text-[var(--link)] underline-offset-2 hover:underline">{h.text}</a>
                   </li>
@@ -134,7 +136,7 @@ export default function ResearchSummaryPage() {
             </nav>
 
             <article lang={text.lang} className="text-ink-soft text-[1.02rem] leading-[1.75]">
-              <Markdown source={text.source} compact />
+              <Markdown doc={doc} compact />
             </article>
 
             {/* Readers who reach the end are the likeliest subscribers */}

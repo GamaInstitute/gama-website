@@ -9,17 +9,9 @@
     "link_youtube": "Voir sur YouTube"
   },
   "featured": {
-    "ep": "Épisode 10",
-    "tag": "Cybersécurité",
-    "topic": "sec",
-    "title": "Téléchargez-vous un modèle, ou exécutez-vous le code de quelqu'un d'autre ?",
-    "body": "Nous analysons MalHug, une approche qui détecte le code malveillant caché dans les modèles préentraînés et les scripts de chargement de datasets. Selon leur format (Pickle, couches Lambda de Keras), ces artefacts peuvent exécuter du code dès leur chargement. En surveillant plus de trois mois un miroir industriel de Hugging Face (705 991 modèles, 176 386 datasets), l'étude a identifié et validé 100 artefacts malveillants : 91 modèles et 9 scripts de chargement.",
     "date_prefix": "Diffusé",
-    "date_iso": "2026-12-10",
-    "duration": "28:20",
     "cta": "Regarder l'épisode",
-    "video_label": "Lire la vidéo, épisode vedette",
-    "video_url": "https://youtu.be/4rmb9ZSft_c"
+    "video_label": "Lire la vidéo, épisode vedette"
   },
   "episodes": {
     "eyebrow": "Épisodes récents",
@@ -31,99 +23,7 @@
     "pagination_label": "Pages d'épisodes",
     "prev": "« Épisodes plus récents",
     "next": "Épisodes plus anciens »",
-    "filters_label": "Filtres par thème",
-    "items": [
-      {
-        "no": "EP. 10",
-        "topic": "sec",
-        "tag": "Cybersécurité",
-        "title": "Téléchargez-vous un modèle, ou exécutez-vous le code de quelqu'un d'autre ?",
-        "date_iso": "2026-12-10",
-        "duration": "28:20",
-        "video_url": "https://youtu.be/4rmb9ZSft_c"
-      },
-      {
-        "no": "EP. 9",
-        "topic": "rai",
-        "tag": "IA responsable",
-        "title": "Tous les tests d'équité passent. Pourquoi le système reste-t-il injuste ?",
-        "date_iso": "2026-11-26",
-        "duration": "29:07",
-        "video_url": "https://youtu.be/SMecwgP50zM"
-      },
-      {
-        "no": "EP. 8",
-        "topic": "rai",
-        "tag": "IA responsable",
-        "title": "Une IA peut-elle détecter ce qui manque dans un contrat RGPD ?",
-        "date_iso": "2026-11-19",
-        "duration": "23:05",
-        "video_url": "https://youtu.be/LzBXFDzQXUg"
-      },
-      {
-        "no": "EP. 7",
-        "topic": "ai",
-        "tag": "IA",
-        "title": "Une IA peut-elle vraiment déboguer comme un développeur ?",
-        "date_iso": "2026-11-12",
-        "duration": "29:04",
-        "video_url": "https://youtu.be/np3TjkqV2JQ"
-      },
-      {
-        "no": "EP. 6",
-        "topic": "cloud",
-        "tag": "Infonuagique",
-        "title": "L'IA génère votre infrastructure Cloud : peut-on lui faire confiance ?",
-        "date_iso": "2026-11-05",
-        "duration": "24:47",
-        "video_url": "https://youtu.be/eD7nbIhkRQ8"
-      },
-      {
-        "no": "EP. 5",
-        "topic": "sec",
-        "tag": "Cybersécurité",
-        "title": "Quand un simple prompt peut attaquer votre base de données",
-        "date_iso": "2026-10-29",
-        "duration": "31:27",
-        "video_url": "https://youtu.be/fc_XkwO7kCk"
-      },
-      {
-        "no": "EP. 4",
-        "topic": "rai",
-        "tag": "IA responsable",
-        "title": "Comment construire un système d'IA responsable ?",
-        "date_iso": "2026-10-22",
-        "duration": "30:55",
-        "video_url": "https://youtu.be/yX2MjNb4Nbk"
-      },
-      {
-        "no": "EP. 3",
-        "topic": "ai",
-        "tag": "IA",
-        "title": "Une IA qui teste du code et découvre des bugs toute seule",
-        "date_iso": "2026-10-15",
-        "duration": "18:53",
-        "video_url": "https://youtu.be/nzcUWRwPWgg"
-      },
-      {
-        "no": "EP. 2",
-        "topic": "ai",
-        "tag": "IA",
-        "title": "Pourquoi le code généré par l'IA est plus dangereux qu'on le pense",
-        "date_iso": "2026-10-08",
-        "duration": "22:09",
-        "video_url": "https://youtu.be/kl2gaCSaAK8"
-      },
-      {
-        "no": "EP. 1",
-        "topic": "se",
-        "tag": "Génie logiciel",
-        "title": "Vers une nouvelle vision du génie logiciel",
-        "date_iso": "2026-10-01",
-        "duration": "23:31",
-        "video_url": "https://youtu.be/lFz45XSy_dk"
-      }
-    ]
+    "filters_label": "Filtres par thème"
   },
   "filters": {
     "all": "Tous",
@@ -245,14 +145,14 @@
     "bio": "Courte biographie",
     "bio_hint": "Quelques phrases sur votre parcours et vos intérêts.",
     "photo": "Photo de profil",
-    "photo_hint": "JPG ou PNG, 5 Mo max. Utilisée dans la miniature de la vidéo, même si votre visage n'apparaît pas.",
+    "photo_hint": "JPG ou PNG, {{max}} max. Utilisée dans la miniature de la vidéo, même si votre visage n'apparaît pas.",
     "paper_title": "Titre de l'article original",
     "paper_authors": "Auteurs",
     "paper_url": "Lien vers l'article",
     "video_url": "Lien vers la vidéo",
     "video_hint": "Google Drive, OneDrive, Dropbox ou WeTransfer. Présentation en français.",
     "slides": "Diapositives modifiables",
-    "slides_hint": "PowerPoint (.pptx), 15 Mo max, réalisé avec le modèle GAMA, en anglais.",
+    "slides_hint": "PowerPoint (.pptx), {{max}} max, réalisé avec le modèle GAMA, en anglais.",
     "yt_title": "Titre YouTube proposé",
     "yt_desc": "Description YouTube (en français)",
     "yt_desc_hint": "Le sujet, ce que les spectateurs vont apprendre, la référence et le lien de l'article.",
@@ -280,9 +180,9 @@
       "email": "Courriel invalide",
       "url": "Lien invalide (commencez par https://)",
       "slides_type": "Envoyez un fichier PowerPoint (.pptx ou .ppt)",
-      "slides_size": "Le fichier dépasse 15 Mo",
+      "slides_size": "Le fichier dépasse {{max}}",
       "photo_type": "Envoyez une image JPG ou PNG",
-      "photo_size": "L'image dépasse 5 Mo"
+      "photo_size": "L'image dépasse {{max}}"
     }
   }
 }

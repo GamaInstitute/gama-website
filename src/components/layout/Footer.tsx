@@ -79,6 +79,7 @@ export function Footer() {
             {/* TODO: restore training footer link once the page ships */}
             <FooterLink to="/week-paper">{t('footer.weekpaper')}</FooterLink>
             <FooterLink to="/research-summaries">{t('footer.research_summaries')}</FooterLink>
+            <FooterLink to="/opportunities">{t('footer.opportunities')}</FooterLink>
             <button type="button" onClick={openNewsletter} className={`${FOOTER_LINK_CLS} text-left`}>{t('footer.newsletter')}</button>
           </div>
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { BrandMark } from '@/components/brand/BrandMark'
@@ -6,16 +6,137 @@ import { Button } from '@/components/ui/Button'
 import { useTheme } from '@/hooks/useTheme'
 import { useScrolled } from '@/hooks/useScrolled'
 import { LS_KEYS } from '@/constants'
+import { toLang } from '@/types/lang'
 
-const NAV_ITEMS = [
+type NavLink = { key: string; to: string }
+/** A dropdown on desktop; in the mobile menu, a heading above its links. Each link has a `nav.<key>_desc` line. */
+type NavGroup = { key: string; items: readonly NavLink[] }
+
+const NAV_ITEMS: readonly (NavLink | NavGroup)[] = [
   { key: 'home',      to: '/' },
   { key: 'about',     to: '/about' },
   // { key: 'training',  to: '/training' }, // TODO: restore once the Training page ships
   { key: 'weekpaper', to: '/week-paper' },
-  { key: 'research',  to: '/research-summaries' },
+  { key: 'community', items: [
+    { key: 'research',      to: '/research-summaries' },
+    { key: 'opportunities', to: '/opportunities' },
+  ] },
   { key: 'team',      to: '/team' },
   { key: 'contact',   to: '/contact' },
-] as const
+]
+
+const isActivePath = (pathname: string, to: string) => to === '/' ? pathname === '/' : pathname.startsWith(to)
+
+// Shared by top-level links and the group button (desktop look, then the mobile menu's)
+const ITEM_CLS = `
+  relative text-[0.95rem] font-medium px-[0.8em] py-[0.5em] rounded-sm whitespace-nowrap
+  transition-colors duration-[180ms]
+  max-[1080px]:py-[0.8em] max-[1080px]:px-[0.4em] max-[1080px]:text-[1.05rem]
+  max-[1080px]:border-b max-[1080px]:border-hairline max-[1080px]:last:border-b-0
+  group
+`
+
+function Underline({ active }: { active: boolean }) {
+  return active
+    ? <span className="absolute left-[0.8em] right-[0.8em] bottom-[0.12em] h-0.5 bg-[var(--copper)] rounded-sm max-[1080px]:hidden" />
+    : <span className="absolute left-[0.8em] right-[0.8em] bottom-[0.12em] h-0.5 bg-[var(--copper)] rounded-sm scale-x-0 origin-left transition-transform duration-[260ms] group-hover:scale-x-100 max-[1080px]:hidden" />
+}
+
+function ChevronIcon({ open }: { open: boolean }) {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+      className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  )
+}
+
+/**
+ * Desktop: a disclosure button that opens a panel of links with a description each (hover, click
+ * or keyboard; Escape, a click outside or leaving it closes it). Mobile menu: a small heading
+ * above the same links, always shown.
+ */
+function NavDropdown({ group, pathname, onNavigate }: { group: NavGroup; pathname: string; onNavigate: () => void }) {
+  const { t } = useTranslation('common')
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const panelId = `nav-${group.key}`
+  const active = group.items.some(item => isActivePath(pathname, item.to))
+
+  useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    return () => document.removeEventListener('pointerdown', onPointerDown)
+  }, [open])
+
+  return (
+    <div
+      ref={rootRef}
+      className="relative max-[1080px]:border-b max-[1080px]:border-hairline"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onKeyDown={e => {
+        if (e.key === 'Escape' && open) { setOpen(false); buttonRef.current?.focus() }
+      }}
+      onBlur={e => {
+        if (!rootRef.current?.contains(e.relatedTarget as Node | null)) setOpen(false)
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        // A mouse or tap has already opened it on hover, so a click only opens (closing is moving away
+        // or clicking outside); Enter or Space (detail 0) toggles it.
+        onClick={e => setOpen(v => e.detail === 0 ? !v : true)}
+        className={`${ITEM_CLS} inline-flex items-center gap-[0.35em] max-[1080px]:hidden ${active ? 'text-ink' : 'text-ink-soft hover:text-ink'}`}
+      >
+        {t(`nav.${group.key}`)}
+        <ChevronIcon open={open} />
+        <Underline active={active} />
+      </button>
+      <p aria-hidden="true" className="hidden max-[1080px]:block pt-[0.9em] pb-[0.2em] px-[0.4em] text-[0.72rem] font-bold tracking-[0.13em] uppercase text-ink-muted">
+        {t(`nav.${group.key}`)}
+      </p>
+
+      <div
+        id={panelId}
+        className={`
+          absolute left-0 top-full pt-2 z-[56] w-[300px]
+          ${open ? 'block' : 'hidden'}
+          max-[1080px]:static max-[1080px]:block max-[1080px]:w-auto max-[1080px]:pt-0 max-[1080px]:pb-2
+        `}
+      >
+        <ul className="list-none m-0 p-2 rounded-lg border border-hairline bg-surface shadow-2 max-[1080px]:p-0 max-[1080px]:border-0 max-[1080px]:shadow-none max-[1080px]:bg-transparent">
+          {group.items.map(item => {
+            const current = isActivePath(pathname, item.to)
+            return (
+              <li key={item.key}>
+                <Link
+                  to={item.to}
+                  onClick={() => { setOpen(false); onNavigate() }}
+                  aria-current={current ? 'page' : undefined}
+                  className="block rounded-md px-[14px] py-[12px] transition-colors duration-150 hover:bg-bg-alt focus-visible:outline-none focus-visible:shadow-[var(--ring)] max-[1080px]:px-[1em] max-[1080px]:py-[0.6em]"
+                >
+                  <b className={`block font-display font-semibold text-[1rem] max-[1080px]:font-sans max-[1080px]:font-medium max-[1080px]:text-[1.05rem] ${current ? 'text-[var(--accent-ink)]' : 'text-ink max-[1080px]:text-ink-soft'}`}>
+                    {t(`nav.${item.key}`)}
+                  </b>
+                  <span className="block mt-1 text-[0.86rem] leading-[1.4] text-ink-muted max-[1080px]:hidden">{t(`nav.${item.key}_desc`)}</span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
+  )
+}
 
 function MoonIcon() {
   return (
@@ -65,7 +186,7 @@ export function Header() {
     try { localStorage.setItem(LS_KEYS.lang, lang) } catch (_) {}
   }
 
-  const currentLang = i18n.language?.startsWith('en') ? 'en' : 'fr'
+  const currentLang = toLang(i18n.language)
 
   return (
     <header
@@ -125,32 +246,21 @@ export function Header() {
           `}
           aria-label={t('nav.home')}
         >
-          {NAV_ITEMS.map(({ key, to }) => {
-            const isActive = to === '/'
-              ? location.pathname === '/'
-              : location.pathname.startsWith(to)
+          {NAV_ITEMS.map(item => {
+            if ('items' in item) {
+              return <NavDropdown key={item.key} group={item} pathname={location.pathname} onNavigate={() => setMenuOpen(false)} />
+            }
+            const isActive = isActivePath(location.pathname, item.to)
             return (
               <Link
-                key={key}
-                to={to}
+                key={item.key}
+                to={item.to}
                 onClick={() => setMenuOpen(false)}
-                className={`
-                  relative text-[0.95rem] font-medium px-[0.8em] py-[0.5em] rounded-sm
-                  transition-colors duration-[180ms]
-                  max-[1080px]:py-[0.8em] max-[1080px]:px-[0.4em] max-[1080px]:text-[1.05rem]
-                  max-[1080px]:border-b max-[1080px]:border-hairline max-[1080px]:last:border-b-0
-                  ${isActive ? 'text-ink' : 'text-ink-soft hover:text-ink'}
-                  group
-                `}
+                className={`${ITEM_CLS} ${isActive ? 'text-ink' : 'text-ink-soft hover:text-ink'}`}
                 aria-current={isActive ? 'page' : undefined}
               >
-                {t(`nav.${key}`)}
-                {/* Animated underline */}
-                {isActive ? (
-                  <span className="absolute left-[0.8em] right-[0.8em] bottom-[0.12em] h-0.5 bg-[var(--copper)] rounded-sm max-[1080px]:hidden" />
-                ) : (
-                  <span className="absolute left-[0.8em] right-[0.8em] bottom-[0.12em] h-0.5 bg-[var(--copper)] rounded-sm scale-x-0 origin-left transition-transform duration-[260ms] group-hover:scale-x-100 max-[1080px]:hidden" />
-                )}
+                {t(`nav.${item.key}`)}
+                <Underline active={isActive} />
               </Link>
             )
           })}

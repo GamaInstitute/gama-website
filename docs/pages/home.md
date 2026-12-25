@@ -26,7 +26,7 @@ Plain `<section>` (not `SectionWrapper` — Home's hero has bespoke sizing, unli
 
 ### 2. Metrics bar
 
-Sits directly under the hero, inside the same `wrap` container but its own `motion.div` (uses `revealContainer`/`revealItem` directly rather than the `<Reveal>` wrapper component, since it needs a `grid` on the animated element itself). Data: `t('metrics', { returnObjects: true })` typed `{ value, label, caption, color }[]`. `color` is used as a raw inline CSS `background` on a small dot — it must be a valid CSS color string (hex, `rgb()`, etc.), not a Tailwind class name. Grid is 4 columns, collapsing to 2 then 1.
+Sits directly under the hero, inside the same `wrap` container but its own `motion.div` (uses `revealContainer`/`revealItem` directly rather than the `<Reveal>` wrapper component, since it needs a `grid` on the animated element itself). Data: `t('metrics', { returnObjects: true })` typed `{ value?, count?, label, caption, color }[]`. A tile with `"count": "team"` (researchers & collaborators) has no `value`: it shows how many different people the Team page lists, `team.headcount(SHOWN_SECTIONS)` from `@/content/team`, as two digits and a plus ("09+"), so it follows `team.json` without an edit here. `color` is used as a raw inline CSS `background` on a small dot — it must be a valid CSS color string (hex, `rgb()`, etc.), not a Tailwind class name. Grid is 4 columns, collapsing to 2 then 1.
 
 ### 3. Vision video
 

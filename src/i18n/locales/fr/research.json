@@ -46,36 +46,6 @@
     "sec": "Cybersécurité",
     "rai": "IA responsable"
   },
-  "items": [
-    {
-      "id": "ai-teammates-se3",
-      "no": "RS. 1",
-      "axis": "se",
-      "title": "Des assistants de codage IA aux coéquipiers IA : le génie logiciel 3.0 est-il déjà là ?",
-      "description": "Research Summary de deux articles : la vision du génie logiciel 3.0 natif de l'IA, et AIDev, 456 535 pull requests ouvertes par des agents de codage autonomes sur GitHub.",
-      "date_iso": "2026-11-06",
-      "author": "Patrick Loic Foalem",
-      "initials": "PF",
-      "color": "c1",
-      "bio": "Fondateur et chercheur principal de GAMA Institute. Docteur en génie logiciel et intelligence artificielle de Polytechnique Montréal, spécialiste de l'ingénierie des systèmes d'apprentissage automatique et de la fiabilité des logiciels basés sur l'IA.",
-      "photo": "/team/patrick-foalem.jpg",
-      "linkedin": "https://ca.linkedin.com/in/foalem",
-      "papers": [
-        {
-          "title": "Towards AI-Native Software Engineering (SE 3.0): A Vision and a Challenge Roadmap",
-          "authors": "Ahmed E. Hassan, Gustavo A. Oliva, Dayi Lin, Boyuan Chen, Zhen Ming (Jack) Jiang",
-          "venue": "Prépublication arXiv:2410.06107 [cs.SE], 2024",
-          "url": "https://arxiv.org/abs/2410.06107"
-        },
-        {
-          "title": "The Rise of AI Teammates in Software Engineering (SE) 3.0: How Autonomous Coding Agents Are Reshaping Software Engineering",
-          "authors": "Hao Li, Haoxiang Zhang, Ahmed E. Hassan (Université Queen's)",
-          "venue": "Prépublication arXiv:2507.15003 [cs.SE], 2025",
-          "url": "https://arxiv.org/abs/2507.15003"
-        }
-      ]
-    }
-  ],
   "article": {
     "subscribe_h": "Recevez les prochains résumés",
     "subscribe_body": "Les nouveaux Research Summaries et le nouvel épisode WeekPaper chaque semaine, par courriel. Désabonnement en un clic.",
@@ -126,11 +96,11 @@
     "bio_ph": "Ex. : étudiante à la maîtrise en informatique à l'Université de Montréal, s'intéresse aux systèmes RAG.",
     "bio_hint": "Une ou deux phrases, affichées avec votre résumé.",
     "photo": "Photo (facultative)",
-    "photo_hint": "JPG ou PNG, 5 Mo max. Affichée avec votre résumé.",
+    "photo_hint": "JPG ou PNG, {{max}} max. Affichée avec votre résumé.",
     "paper_title": "Titre du papier original",
     "paper_url": "Lien vers le papier original",
     "summary": "Votre résumé",
-    "summary_hint": "Document Word ou PDF, 10 Mo max, rédigé selon les",
+    "summary_hint": "Document Word ou PDF, {{max}} max, rédigé selon les",
     "summary_guide": "Publication Guidelines",
     "consent": "J'accepte les <terms>Conditions d'utilisation</terms> et la <privacy>Politique de confidentialité</privacy>. Je confirme être l'auteur·e de ce résumé et, s'il est retenu, j'autorise Gama Institute à le publier avec mon nom, ma biographie, mon établissement et ma photo, sous licence CC BY 4.0 (<openaccess>Politique de libre accès</openaccess>).",
     "cancel": "Annuler",
@@ -145,9 +115,9 @@
       "email": "Courriel invalide",
       "url": "Lien invalide (commencez par https://)",
       "summary_type": "Envoyez un document Word (.doc, .docx) ou PDF",
-      "summary_size": "Le fichier dépasse 10 Mo",
+      "summary_size": "Le fichier dépasse {{max}}",
       "photo_type": "Envoyez une image JPG ou PNG",
-      "photo_size": "L'image dépasse 5 Mo"
+      "photo_size": "L'image dépasse {{max}}"
     }
   }
 }

@@ -6,7 +6,7 @@ import { I18nextProvider } from 'react-i18next'
 import i18n from '@/i18n'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import research from '@/i18n/locales/fr/research.json'
+import summaryData from '@/content/research-summaries/summaries.json'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
 import { LS_KEYS } from '@/constants'
 import { NewsletterProvider } from '@/components/newsletter/NewsletterProvider'
@@ -69,9 +69,11 @@ export const routes: RouteRecord[] = [
       {
         path: 'research-summaries/:id',
         lazy: () => import('@/pages/ResearchSummaryPage').then(m => ({ Component: m.default })),
-        // One static page per published summary (ids from research.json, same in both languages)
-        getStaticPaths: () => research.items.map(it => `research-summaries/${it.id}`),
+        // One static page per published summary. Only the ids: the summary page's module checks the
+        // whole file (loadSummaries) when it loads during the build, and keeps the check out of this bundle
+        getStaticPaths: () => summaryData.map(s => `research-summaries/${s.id}`),
       },
+      { path: 'opportunities', lazy: () => import('@/pages/OpportunitiesPage').then(m => ({ Component: m.default })) },
       { path: 'team',       lazy: () => import('@/pages/TeamPage').then(m => ({ Component: m.default })) },
       { path: 'publication-guidelines', lazy: () => import('@/pages/PublicationGuidelinesPage').then(m => ({ Component: m.default })) },
       { path: 'privacy',    lazy: () => import('@/pages/PrivacyPage').then(m => ({ Component: m.default })) },

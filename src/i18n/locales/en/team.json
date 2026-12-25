@@ -10,99 +10,24 @@
   },
   "leadership": {
     "eyebrow": "Leadership",
-    "h2": "The steering committee",
-    "members": [
-      {
-        "name": "Dr. Patrick Loic Foalem",
-        "role": "Founder and Principal Research Scientist",
-        "bio": "PhD in software engineering from Polytechnique Montréal, specializing in machine learning systems engineering and AI software reliability.",
-        "photo": "/team/patrick-foalem.jpg",
-        "linkedin": "https://ca.linkedin.com/in/foalem"
-      },
-      {
-        "name": "Pr. Foutse Khomh",
-        "affiliation": "Polytechnique Montréal",
-        "role": "Scientific Advisor",
-        "bio": "Professor of software engineering at Polytechnique Montréal and Canada CIFAR AI Chair on trustworthy machine learning systems.",
-        "photo": "/team/foutse-khomh.webp",
-        "linkedin": "https://ca.linkedin.com/in/khomh"
-      },
-      {
-        "name": "Pr. Mohammad Hamdaqa",
-        "affiliation": "Polytechnique Montréal",
-        "role": "Scientific Advisor",
-        "bio": "Professor at Polytechnique Montréal.",
-        "photo": "/team/mohammad-hamdaqa.webp",
-        "linkedin": "https://www.linkedin.com/in/hamdaqa/"
-      },
-      {
-        "name": "Pr. Heng Li",
-        "affiliation": "Polytechnique Montréal",
-        "role": "Scientific Advisor",
-        "bio": "Professor at Polytechnique Montréal, working on the performance and reliability of modern software systems.",
-        "photo": "/team/heng-li.webp",
-        "linkedin": "https://www.linkedin.com/in/heng-li-9b91611b/"
-      },
-      {
-        "name": "Pr. Emad Shihab",
-        "affiliation": "Concordia University",
-        "role": "Scientific Advisor",
-        "bio": "Professor at Concordia University, working on software quality.",
-        "photo": "/team/emad-shihab.webp",
-        "linkedin": "https://www.linkedin.com/in/emad-shihab-8099523/"
-      }
-    ]
+    "h2": "The steering committee"
   },
   "instructors": {
     "eyebrow": "Training",
-    "h2": "The instructors",
-    "members": [
-      {
-        "name": "Dr. Patrick Loic Foalem",
-        "role": "Instructor",
-        "photo": "/team/patrick-foalem.jpg",
-        "linkedin": "https://ca.linkedin.com/in/foalem"
-      },
-      {
-        "name": "Dr. Dmytro Humeniuk",
-        "affiliation": "SkyReach Aerospace",
-        "role": "Instructor",
-        "photo": "/team/dmytro-humeniuk.webp",
-        "linkedin": "https://www.linkedin.com/in/dmytro-humeniuk-ai/"
-      }
-    ]
+    "h2": "The instructors"
   },
   "staff": {
     "eyebrow": "Technical staff",
-    "h2": "The team behind the scenes",
-    "members": [
-      { "name": "Jordy Nouala",       "role": "Operations Coordinator",  "photo": "/team/jordy-nouala.webp", "linkedin": "https://www.linkedin.com/in/jordy-nouala-b33a4b14a/" },
-      { "name": "Armand Meppa",       "role": "Web Lead",                "photo": "/team/armand-meppa.webp", "linkedin": "https://www.linkedin.com/in/armand-meppa-482450216/" },
-      { "name": "Christian Ngatchou", "role": "Editorial Lead",          "photo": "/team/christian-ngatchou.webp", "linkedin": "https://www.linkedin.com/in/christian-ngatchou/" }
-    ]
+    "h2": "The team behind the scenes"
   },
   "researchers": {
     "eyebrow": "Researchers",
-    "h2": "The research team",
-    "members": [
-      { "name": "J. Park",    "role": "Responsible AI",     "bio": "Alignment and governance of generative models.",             "photo": "https://randomuser.me/api/portraits/men/2.jpg" },
-      { "name": "L. Moreau", "role": "Software engineering","bio": "Formal methods and verification at scale.",                  "photo": "https://randomuser.me/api/portraits/women/3.jpg" },
-      { "name": "R. Singh",  "role": "Cloud computing",    "bio": "Distributed systems and compute infrastructure for AI.",      "photo": "https://randomuser.me/api/portraits/men/3.jpg" },
-      { "name": "N. Haddad", "role": "Cybersecurity",      "bio": "Software supply-chain security and adversarial robustness.",  "photo": "https://randomuser.me/api/portraits/women/4.jpg" }
-    ]
+    "h2": "The research team"
   },
   "contributors": {
     "eyebrow": "The next generation of researchers",
     "h2": "The people who move the work forward",
-    "lead": "Students, engineers-in-residence and volunteers who contribute to projects and community.",
-    "members": [
-      { "name": "É. Dubois",   "role": "Engineer in residence",    "photo": "https://randomuser.me/api/portraits/men/4.jpg" },
-      { "name": "K. Yamamoto", "role": "Visiting PhD",             "photo": "https://randomuser.me/api/portraits/women/5.jpg" },
-      { "name": "T. Bélanger", "role": "Open-source contributor",  "photo": "https://randomuser.me/api/portraits/men/5.jpg" },
-      { "name": "M. Rossi",    "role": "Research engineer",        "photo": "https://randomuser.me/api/portraits/women/6.jpg" },
-      { "name": "O. Nkemelu", "role": "Research intern",           "photo": "https://randomuser.me/api/portraits/men/6.jpg" },
-      { "name": "C. Gauthier", "role": "Community lead",           "photo": "https://randomuser.me/api/portraits/women/7.jpg" }
-    ]
+    "lead": "Students, engineers-in-residence and volunteers who contribute to projects and community."
   },
   "join": {
     "eyebrow": "Join us",

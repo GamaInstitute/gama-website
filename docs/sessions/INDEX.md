@@ -27,4 +27,5 @@ One sentence on the suggested starting point.
 
 ## Log
 
+- [2026-12-24](2026-12-24.md) — Architecture deepening, two reviews: content catalogues (episodes, summaries, team), every Function's intake behind passed-in deps, newsletter send plan and email frame, shared form hook, episode grid and Markdown parser as pure modules; `npm test` added
 - [2026-07-03](2026-07-03.md) — Applied brand sheet logo variants (BrandMark updated to full 15-node network, Footer STACKED); removed em dashes sitewide; set up project documentation

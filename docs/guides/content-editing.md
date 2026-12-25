@@ -23,7 +23,7 @@ Each page pulls from one namespace:
 | About | `about.json` |
 | Training | `training.json` |
 | WeekPaper | `weekpaper.json` |
-| Team | `team.json` |
+| Team | `team.json` (headings and Join us cards; members are in `src/content/team/team.json`) |
 | Contact / Header / Footer (shared) | `common.json` |
 
 ## Editing plain text (headings, paragraphs, buttons)
@@ -42,15 +42,15 @@ Several sections are arrays of objects in the JSON, one entry per card. To add, 
 
 | Section | File | Array path | Fields |
 |---|---|---|---|
-| Home: metrics bar | `home.json` | `metrics` | `value`, `label`, `caption`, `color` |
+| Home: metrics bar | `home.json` | `metrics` | `value`, `label`, `caption`, `color` (the researchers & collaborators tile has `"count": "team"` instead of `value`: it counts the people on the Team page by itself) |
 | Home: news cards | `home.json` | `news.items` | `tag`, `tagVariant`, `date`, `title`, `excerpt`, `link` |
 | Home: research areas | `home.json` | `research.areas` | `no`, `title`, `desc` |
 | Home: featured papers | `home.json` | `research.papers` | `tag`, `tagVariant`, `venue`, `title`, `excerpt`, `link` |
 | Home: partner logos | `home.json` | `partners.categories` | `label`, then `logos: [{ name, logo }]` — see [Logos and images](#logos-and-images) |
 | Home: newsletter perks | `home.json` | `newsletter.perks` | plain string list |
-| Team: each group | `team.json` | `leadership.members` (the Comité de pilotage), `instructors.members`, `staff.members`, `researchers.members`, `contributors.members` | `name`, `role`, `affiliation` (optional, university or organization shown under the name), `bio` (optional, not currently rendered), `photo` (optional — falls back to an initials avatar), `photoPosition` (optional), `linkedin` (optional) |
+| Team: each group | `src/content/team/team.json` (one file, both languages) | `leadership` (the Comité de pilotage), `instructors`, `staff`, `researchers`, `contributors` | `name`, `affiliation` (optional, university or organization shown under the name), `photo` (optional, falls back to an initials avatar), `photoPosition` (optional), `linkedin` (optional), then `fr` and `en`, each with `role` and `bio` (optional, not currently rendered) |
 | Team: "join us" cards | `team.json` | `join.items` | `no`, `title`, `body`, `link` |
-| WeekPaper: episodes | `weekpaper.json` | `episodes.items` | see existing entries for fields |
+| WeekPaper: episodes | `src/content/weekpaper/episodes.json` (one file, both languages) | top of the array | see existing entries; the newest needs a `body`, and publishing it emails subscribers ([weekpaper.md](../pages/weekpaper.md#how-to-recipes)) |
 | WeekPaper: playlists | `weekpaper.json` | `playlists.items` | see existing entries for fields |
 | Training: journey steps | `training.json` | `journey.steps` | see existing entries for fields |
 
@@ -58,13 +58,19 @@ Several sections are arrays of objects in the JSON, one entry per card. To add, 
 
 ### Example: adding a new team member
 
-In `src/i18n/locales/fr/team.json`, add an entry to the right group's `members` array:
+In `src/content/team/team.json`, add an entry to the right group's array. It holds both languages:
 
 ```json
-{ "name": "M. Tremblay", "role": "Chercheur postdoctoral", "bio": "Vision par ordinateur appliquée à la robotique.", "photo": "https://example.com/photo.jpg" }
+{
+  "name": "M. Tremblay",
+  "affiliation": "Polytechnique Montréal",
+  "photo": "/team/m-tremblay.webp",
+  "fr": { "role": "Chercheur postdoctoral", "bio": "Vision par ordinateur appliquée à la robotique." },
+  "en": { "role": "Postdoctoral researcher", "bio": "Computer vision applied to robotics." }
+}
 ```
 
-Then add the same entry (English `role`/`bio`) at the same array position in `en/team.json`. `bio` is optional, some groups (e.g. `contributors`) omit it, check the neighboring entries in that same array to see if the group uses it.
+`bio` is optional: some groups (e.g. `contributors`) omit it, check the neighboring entries. When the affiliation's name is translated, write it in each language instead (`"fr": { "role": "…", "affiliation": "Université Concordia" }`, `"en": { …, "affiliation": "Concordia University" }`). A missing role, a photo that isn't `/…` or `https://…`, or the same name twice in a group fails `npm run build` and `npm test`, with the list of problems.
 
 **Before you add someone to Researchers or Contributors: check whether that section is actually visible on the live page first.** As of this writing, the Comité de pilotage, Formateurs and technical staff are live; Researchers and Contributors are hidden behind commented-out JSX in `TeamPage.tsx` and hold placeholder data, pending real people to list. Editing their JSON won't show up on the site until the section is restored. See [docs/pages/team.md](../pages/team.md#hidden-sections--the-part-worth-understanding-first) for exactly what's hidden and how to restore each one.
 
@@ -83,6 +89,10 @@ To edit an existing course's text (title, description, etc.), you only need `tra
 
 Team photos and partner logos are plain URLs (`photo` / `logo` fields) pointing at external hosts (e.g. Wikimedia, randomuser.me placeholders). To swap an image, replace the URL string, there's no local image pipeline to run. If you want to use a locally-hosted image instead, drop the file in `public/` and reference it as `/your-file.png`.
 
+### The festive logo
+
+From 1 December to 6 January the header and footer show `public/logo-icon-festive.png` instead of `public/logo-icon.png`, every year, without a deploy. To change the dates, edit `FESTIVE_FROM` and `FESTIVE_TO` in `src/lib/season.ts`; to change the image, replace the file (a transparent PNG, about 240px wide). The favicon (browser tab) stays the usual logo.
+
 ## Publication guidelines and slide template
 
 The contributor guide ("GAMA Institute Publication Guidelines", `/publication-guidelines`) is a single web page. Its text is a plain Markdown file per language: `src/content/publication-guidelines/fr.md` and `en.md`. Edit both, like any other text. The supported formatting is listed in [docs/pages/publication-guidelines.md](../pages/publication-guidelines.md).
@@ -91,7 +101,11 @@ The only downloadable file is the PowerPoint slide template for WeekPaper, in `p
 
 ## Publishing a Research Summary
 
-Only validated summaries go on the site. Each one needs a Markdown file with its text (`src/content/research-summaries/<id>/en.md`) and an entry in `items[]` of both `research.json` files. Step-by-step: [docs/pages/research-summaries.md](../pages/research-summaries.md#recipes).
+Only validated summaries go on the site. Each one needs a Markdown file with its text (`src/content/research-summaries/<id>/en.md`) and one record at the top of `src/content/research-summaries/summaries.json`, for both languages. Step-by-step: [docs/pages/research-summaries.md](../pages/research-summaries.md#recipes).
+
+## Publishing an opportunity
+
+Each opportunity on `/opportunities` is one record in `src/content/opportunities/opportunities.json`, with both languages: category, organisation, link, deadline (or `"rolling"`), publication date, and the title, field, description and location in French and English. It disappears from the page by itself once its deadline has passed. Step-by-step: [docs/pages/opportunities.md](../pages/opportunities.md#recipes).
 
 ## Navigation, footer, and site-wide labels
 
@@ -112,6 +126,6 @@ Each page sets its browser tab title and search-engine description via `<Helmet>
 ## Common mistakes
 
 - **Editing only one language.** Always mirror the change in both `fr/` and `en/` files for the same namespace.
-- **Mismatched array lengths between languages.** If French has 4 team members in a group and English has 3, the page will either show blank text or crash for the missing entry when in English mode.
+- **Mismatched array lengths between languages.** In arrays of the locale files (e.g. `join.items`), if French has 4 entries and English has 3, the page shows blank text or crashes for the missing one in English. (Team members, episodes and summaries hold both languages in one entry, so they can't get out of step.)
 - **Inventing a new `tagVariant`.** Stick to variants already used elsewhere in the same file, they map to a fixed set of colors defined in the `Tag` component.
 - **Changing `id` values in `courses.ts` without updating `training.json`.** The `id` is the join key between the two files, if they don't match, that course's text won't render.

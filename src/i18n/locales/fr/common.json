@@ -18,7 +18,11 @@
     "about": "À propos",
     "training": "Formations",
     "weekpaper": "WeekPaper",
+    "community": "Communauté",
     "research": "Research Summaries",
+    "research_desc": "La recherche expliquée par la communauté",
+    "opportunities": "Opportunités",
+    "opportunities_desc": "PhD, MSc, stages, postdoc, industrie",
     "team": "Équipe",
     "contact": "Contact"
   },
@@ -32,6 +36,7 @@
     "training": "Formations",
     "weekpaper": "WeekPaper",
     "research_summaries": "Research Summaries",
+    "opportunities": "Opportunités",
     "team": "Équipe",
     "careers": "Carrières",
     "partners": "Partenaires",
@@ -61,6 +66,39 @@
     "consent_required": "Vous devez accepter pour soumettre",
     "privacy_notice": "Nous utilisons ces renseignements uniquement pour traiter votre demande. Ils sont transmis par nos prestataires Cloudflare et Resend, qui peuvent les héberger hors du Québec. Détails et droits d'accès : <privacy>Politique de confidentialité</privacy>.",
     "newsletter_notice": "En vous abonnant, vous acceptez de recevoir les courriels de Gama Institute (nouveaux épisodes et nouvelles de l'Institut). Désabonnement en tout temps. <privacy>Politique de confidentialité</privacy>."
+  },
+  "contact_form": {
+    "title": "Écrivez-nous",
+    "intro": "Dites-nous comment nous pouvons vous aider.",
+    "first_name": "Prénom",
+    "first_name_placeholder": "Marie",
+    "last_name": "Nom",
+    "last_name_placeholder": "Tremblay",
+    "email": "Courriel",
+    "email_placeholder": "marie@exemple.com",
+    "subject": "Sujet",
+    "subjects": {
+      "research": "Collaboration de recherche",
+      "supervision": "Supervision étudiante",
+      "university": "Partenariat universitaire",
+      "industry": "Partenariat industriel",
+      "training": "Formation & Cours",
+      "weekpaper": "WeekPaper",
+      "press": "Presse & Médias",
+      "other": "Autre"
+    },
+    "message": "Message",
+    "message_placeholder": "Décrivez votre demande…",
+    "errors": {
+      "required": "Requis",
+      "email": "Courriel invalide",
+      "message_empty": "Le message ne doit pas être vide"
+    },
+    "error": "Une erreur est survenue. Réessayez.",
+    "send": "Envoyer le message →",
+    "sending": "Envoi…",
+    "success_title": "Message envoyé ✓",
+    "success_body": "Merci ! Nous vous répondrons sous deux jours ouvrables."
   },
   "legal": {
     "privacy": "Politique de confidentialité",

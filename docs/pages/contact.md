@@ -36,21 +36,16 @@ const defaultSubject = parsed.success ? parsed.data : undefined
 
 A link like `/contact?subject=weekpaper` arrives with "WeekPaper" pre-selected in the dropdown; an invalid or missing `subject` param just leaves the dropdown at its default. This is exactly how the Team page's "Join us" cards and About's "Join CTA" button pick a subject — see [team.md](team.md#6-join-us) and [about.md](about.md).
 
-## The subject dropdown: three places kept in sync
+## The subject dropdown: one list, one label each
 
-There is no shared, generated source of truth between the client dropdown and the server — the options must be kept in sync by hand across three files. As of this writing, all three list exactly `research, supervision, university, industry, training, weekpaper, press, other`, same order, verified against each other directly:
-
-1. **[src/types/contact.ts](../../src/types/contact.ts)** — the Zod enum, `ContactSubject`. This is what validates the `?subject=` query param above, and what the server-side schema (`contactSchema`) is built from.
-2. **[src/components/forms/ContactForm.tsx](../../src/components/forms/ContactForm.tsx)** — the actual `<option>` list in the JSX, with FR/EN display labels.
-3. **[functions/api/contact.ts](../../functions/api/contact.ts)** — `SUBJECT_LABEL`, a French display-label record used to build the outbound email's subject line and body.
-
-**To add, remove, or rename a subject, edit all three in the same change**, and check whether anything deep-links to it via `?subject=` (Team's `JOIN_SUBJECTS`, About's Join CTA) that should be updated to point at the new value instead of falling back to `other`.
+The subjects are the Zod enum `ContactSubject` in [src/types/contact.ts](../../src/types/contact.ts): it validates the `?subject=` query param above, builds the server schema (`contactSchema`) and gives the dropdown its options, in order. Each subject's label is `contact_form.subjects.<key>` in `src/i18n/locales/{fr,en}/common.json`; the French one also titles the email to the inbox (the Function imports `fr/common.json`). `tests/contact.test.ts` fails if a subject lacks a label in either language.
 
 ## `ContactForm` — the full submit flow
 
 [src/components/forms/ContactForm.tsx](../../src/components/forms/ContactForm.tsx), props: `{ defaultSubject?: ContactSubject }`.
 
-- **Validation:** `react-hook-form` + Zod, via `makeContactFormSchema(lang)` from `src/types/contact.ts` — note the schema itself is regenerated (`useMemo`) whenever `lang` changes, because it bakes localized error messages (`'Requis'` vs `'Required'`) directly into the schema rather than looking them up separately. A `useEffect` re-triggers validation (`trigger()`) whenever `lang` changes after a first submit attempt, so error messages switch language live instead of staying stuck in whatever language was active at submit time.
+- **Copy:** every label, placeholder, message and button is `contact_form.*` in `common.json` (last verified 2026-12-24).
+- **Validation:** `react-hook-form` + Zod, via `makeContactFormSchema(messages)` from `src/types/contact.ts`, with the error messages of `contact_form.errors`. The schema is rebuilt (`useMemo`) whenever the language changes, because it bakes the localized messages in. A `useEffect` re-triggers validation (`trigger()`) whenever `lang` changes after a first submit attempt, so error messages switch language live instead of staying stuck in whatever language was active at submit time.
 - **Bot protection:** identical pattern to `NewsletterForm` — `useTurnstileToken(turnstileRef)`, resolved before the network request, appended to the POST body as `turnstileToken`. See [README.md](README.md#newsletter) for how the hook works.
 - **Submit:** `POST /api/contact` with `{ ...formData, turnstileToken }`.
 - **States:** `idle | submitting | error | success`.
@@ -59,13 +54,13 @@ There is no shared, generated source of truth between the client dropdown and th
 
 **`FormField`** ([src/components/forms/FormField.tsx](../../src/components/forms/FormField.tsx)) is what renders every field in this form, including the `subject` `<select>` — see [README.md](README.md#forms) for the component itself.
 
-## Server side (`functions/api/contact.ts`)
+## Server side (`functions/api/contact.ts` → `functions/_lib/contact.ts`)
 
-Not this page's code, but worth knowing what happens after submit: the Cloudflare Pages Function re-validates the body against `contactSchema` (which additionally requires `turnstileToken`, unlike the client-only `makeContactFormSchema`), verifies the Turnstile token server-side via `verifyTurnstile` (shared with the newsletter endpoint, see [README.md](README.md#newsletter)), then sends the message via Resend — `from`/`to` from env vars, `replyTo` set to the visitor's own email, HTML body built with every field escaped (`esc()`) before interpolation. Requires four Cloudflare Pages env vars: `TURNSTILE_SECRET_KEY`, `CONTACT_EMAIL_TO`, `CONTACT_EMAIL_FROM`, `RESEND_API_KEY` — see the environment table in [CLAUDE.md](../../CLAUDE.md).
+Not this page's code, but worth knowing what happens after submit: `handleContact` reads the body with `readJsonForm` (`functions/_lib/jsonForm.ts`, shared with the newsletter endpoint): 400 `invalid_json`, then `contactSchema` (which additionally requires `turnstileToken`, unlike the client-only `makeContactFormSchema`, 422 `validation_failed`), then Turnstile (403 `turnstile_failed`). It then sends the message via Resend (500 `email_failed` on a Resend error) in the same layout as the submission emails (`emailLayout`) — `from`/`to` from env vars, `replyTo` set to the visitor's own email, HTML body built with every field escaped (`esc()`) before interpolation. Requires four Cloudflare Pages env vars: `TURNSTILE_SECRET_KEY`, `CONTACT_EMAIL_TO`, `CONTACT_EMAIL_FROM`, `RESEND_API_KEY` — see the environment table in [CLAUDE.md](../../CLAUDE.md).
 
 ## How-to recipes
 
-**Add/remove/rename a subject option:** edit all three files listed in [The subject dropdown](#the-subject-dropdown-three-places-kept-in-sync) above, in the same change.
+**Add/remove/rename a subject option:** edit the `ContactSubject` enum and `contact_form.subjects` in both `common.json` files, in the same change, and check whether anything deep-links to it via `?subject=` (Team's `JOIN_SUBJECTS`, About's Join CTA) that should point at the new value instead of falling back to `other`.
 
 **Deep-link into the form with a subject pre-selected:** link to `/contact?subject=<value>`, where `<value>` is one of the `ContactSubject` enum values. An invalid value is safely ignored (`safeParse`), not an error.
 

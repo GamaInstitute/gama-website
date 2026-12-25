@@ -41,7 +41,7 @@ jobs:
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
 
   # Thursday WeekPaper alert. Runs after every successful production deploy, but only sends
-  # when the featured episode is new (at most 3 days old) and hasn't been sent before: other
+  # when the featured episode is new (MAX_EPISODE_AGE_DAYS, scripts/newsletter-plan.ts) and hasn't been sent before: other
   # deploys do nothing. The Broadcast is scheduled 1 hour ahead, so the team can still cancel
   # it in the Resend dashboard. Skipped until the Resend secrets exist. See DECISIONS.md D-23.
   weekpaper-alert:

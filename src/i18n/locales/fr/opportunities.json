@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Opportunités | Gama Institute",
+    "description": "Opportunités académiques et professionnelles en IA et en génie logiciel, partagées par la communauté et révisées par Gama Institute."
+  },
+  "hero": {
+    "eyebrow": "Communauté · Opportunités",
+    "title": "Opportunités académiques et professionnelles",
+    "lead": "Un espace pour découvrir et partager des opportunités en IA et en génie logiciel : études supérieures, postdoctorats, stages, industrie et postes de professeur.",
+    "cta": "Partager une opportunité"
+  },
+  "steps": {
+    "label": "Publication",
+    "submission": "Soumission",
+    "review": "Validation GAMA",
+    "publication": "Publication",
+    "note": "Chaque opportunité partagée est révisée par GAMA avant d'être publiée."
+  },
+  "list": {
+    "label": "Catégorie",
+    "all": "Toutes",
+    "location": "Lieu",
+    "deadline": "Date limite",
+    "rolling": "Candidatures continues",
+    "view": "Voir l'offre",
+    "empty": "Aucune opportunité dans cette catégorie pour l'instant.",
+    "none": "Aucune opportunité ouverte pour l'instant. Revenez bientôt, ou partagez-en une."
+  },
+  "categories": {
+    "phd":     { "chip": "PhD & MSc",    "tag": "PhD & MSc" },
+    "postdoc": { "chip": "Postdoctorat", "tag": "Postdoctorat" },
+    "intern":  { "chip": "Stages",       "tag": "Stage" },
+    "ind":     { "chip": "Industrie",    "tag": "Industrie" },
+    "fac":     { "chip": "Faculty",      "tag": "Faculty" },
+    "other":   { "chip": "Autres",       "tag": "Autre" }
+  },
+  "cta": {
+    "title": "Une opportunité à partager ?",
+    "body": "Professeurs, laboratoires, entreprises et membres de la communauté peuvent proposer une opportunité. Elle sera publiée après révision."
+  },
+  "form": {
+    "title": "Partager une opportunité",
+    "sub": "Votre soumission sera révisée par GAMA avant publication.",
+    "required_note": "Champ obligatoire",
+    "op_title": "Titre",
+    "organization": "Organisation ou université",
+    "location": "Lieu",
+    "location_ph": "Ex. : Montréal, Canada, ou hybride",
+    "category": "Catégorie",
+    "category_none": "Choisir…",
+    "field": "Domaine",
+    "deadline": "Date limite",
+    "url": "Lien vers l'offre",
+    "description": "Description",
+    "description_hint": "Une ou deux phrases, {{max}} caractères au plus.",
+    "email": "Votre courriel",
+    "consent": "J'accepte les <terms>Conditions d'utilisation</terms> et la <privacy>Politique de confidentialité</privacy>. J'autorise Gama Institute à publier cette opportunité sur son site, sans mon courriel.",
+    "cancel": "Annuler",
+    "submit": "Soumettre",
+    "submitting": "Envoi…",
+    "error": "Une erreur est survenue. Réessayez.",
+    "ok_title": "Merci pour votre partage",
+    "ok_body": "L'équipe GAMA révisera l'opportunité avant de la publier.",
+    "close": "Fermer",
+    "errors": {
+      "required": "Requis",
+      "email": "Courriel invalide",
+      "url": "Lien invalide (commencez par https://)"
+    }
+  }
+}

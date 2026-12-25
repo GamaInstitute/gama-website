@@ -1,5 +1,6 @@
-// Shared helpers for the submission endpoints (research-summary, weekpaper-submission):
-// HTML escaping, JSON responses, multipart file access and the team-notification email layout.
+// Shared helpers of the Functions: HTML escaping and JSON responses (every endpoint), multipart
+// file access and the team-notification email layout (submissions). Import-free, so
+// functions/_lib/newsletter.ts can use it under plain Node too.
 
 export function esc(str: string): string {
   return str
