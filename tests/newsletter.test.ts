@@ -63,7 +63,7 @@ test('every email carries the same footer in its HTML and its plain text', () =>
   for (const e of emails) {
     for (const why of ['abonné·e à l\'infolettre', 'you subscribed to the newsletter']) {
       assert.ok(e.text.includes(why), `${e.name} text: ${why}`)
-      assert.ok(e.html.includes(why.replace("'", '&#39;')) || e.html.includes(why), `${e.name} html: ${why}`)
+      assert.ok(e.html.includes(why.replace(/'/g, '&#39;')) || e.html.includes(why), `${e.name} html: ${why}`)
     }
     assert.ok(e.text.includes('----- English version -----'), `${e.name}: text has both languages`)
     assert.ok(e.text.trimEnd().endsWith('Gama Institute'), `${e.name}: text signed`)
